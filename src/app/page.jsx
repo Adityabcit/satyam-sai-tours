@@ -75,7 +75,7 @@ export default function HomePage() {
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-stretch">
             {/* Left 7-Col Image & Route Frame */}
-            <Reveal variant="clip" className="lg:col-span-7 flex flex-col justify-between bg-[#0d0f11] text-[#f5f3ef] rounded-[8px] overflow-hidden border border-[#262c34] atelier-card">
+            <Reveal variant="clip" className="lg:col-span-7 flex flex-col justify-between bg-white dark:bg-[#0d0f11] text-[#121517] dark:text-[#f5f3ef] rounded-[8px] overflow-hidden border border-[#121517]/10 dark:border-[#262c34] shadow-atelier atelier-card">
               <div className="relative aspect-[16/10] w-full overflow-hidden">
                 <Image
                   src={signaturePkg.heroImage}
@@ -84,7 +84,7 @@ export default function HomePage() {
                   sizes="(max-width: 1024px) 100vw, 58vw"
                   className="object-cover"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#0d0f11] via-[#0d0f11]/20 to-transparent" />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#0d0f11]/75 via-[#0d0f11]/15 to-transparent" />
                 <span className="absolute top-4 left-4 px-3 py-1 rounded-[4px] bg-[#0d0f11]/90 border border-[#e0aa3e]/40 text-[#e0aa3e] label-caps text-[10px]">
                   {signaturePkg.badge}
                 </span>
@@ -92,10 +92,10 @@ export default function HomePage() {
 
               <div className="p-6 sm:p-8 space-y-5">
                 <div>
-                  <p className="label-caps text-[10px] text-[#e0aa3e] mb-2">
+                  <p className="label-caps text-[10px] text-[#725b38] dark:text-[#e0aa3e] mb-2">
                     Scenic Circuit Route
                   </p>
-                  <p className="font-editorial text-xl sm:text-2xl text-[#f5f3ef]">
+                  <p className="font-editorial text-xl sm:text-2xl text-[#121517] dark:text-[#f5f3ef]">
                     {signaturePkg.route}
                   </p>
                 </div>
@@ -111,7 +111,7 @@ export default function HomePage() {
                   ].map((tag) => (
                     <span
                       key={tag}
-                      className="px-3 py-1 rounded-[4px] bg-[#171a1e] border border-[#262c34] text-[#a9adb5] label-caps text-[10px]"
+                      className="px-3 py-1 rounded-[4px] bg-[#f5f3ef] dark:bg-[#171a1e] border border-[#121517]/10 dark:border-[#262c34] text-[#44474a] dark:text-[#a9adb5] label-caps text-[10px]"
                     >
                       {tag}
                     </span>

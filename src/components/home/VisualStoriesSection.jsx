@@ -56,16 +56,16 @@ export default function VisualStoriesSection() {
   const [activeStory, setActiveStory] = useState(null);
 
   return (
-    <section className="py-20 lg:py-28 bg-[#0d0f11] text-[#f5f3ef]">
+    <section className="py-20 lg:py-28 bg-[#f5f3ef] dark:bg-[#0d0f11] text-[#121517] dark:text-[#f5f3ef] transition-colors">
       <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-16">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
           <div>
-            <p className="label-caps text-[#e0aa3e] mb-3">Visual Expedition Stories</p>
-            <h2 className="font-editorial text-3xl sm:text-5xl text-[#f5f3ef] tracking-tight">
-              Moments Along the <span className="italic text-[#e0aa3e]">Sacred Corridor</span>
+            <p className="label-caps text-[#725b38] dark:text-[#e0aa3e] mb-3">Visual Expedition Stories</p>
+            <h2 className="font-editorial text-3xl sm:text-5xl text-[#121517] dark:text-[#f5f3ef] tracking-tight">
+              Moments Along the <span className="italic text-[#725b38] dark:text-[#e0aa3e]">Sacred Corridor</span>
             </h2>
           </div>
-          <p className="text-sm text-[#a9adb5] max-w-md leading-relaxed">
+          <p className="text-sm text-[#44474a] dark:text-[#a9adb5] max-w-md leading-relaxed">
             Explore the signature chapters of a Satyam Sai journey—from Trikuta dawn
             clearances to Chenab mountain passes and twilight Shikara rides.
           </p>
@@ -77,7 +77,7 @@ export default function VisualStoriesSection() {
               key={story.id}
               type="button"
               onClick={() => setActiveStory(story)}
-              className="group text-left bg-[#171a1e] border border-[#262c34] hover:border-[#e0aa3e]/50 rounded-[8px] overflow-hidden transition-all duration-300 flex flex-col"
+              className="group text-left bg-white dark:bg-[#171a1e] border border-[#121517]/10 dark:border-[#262c34] hover:border-[#c5a880] dark:hover:border-[#e0aa3e]/60 rounded-[8px] overflow-hidden shadow-atelier transition-all duration-300 flex flex-col"
             >
               <div className="relative aspect-[4/5] w-full overflow-hidden">
                 <Image
@@ -98,8 +98,8 @@ export default function VisualStoriesSection() {
                   </h3>
                 </div>
               </div>
-              <div className="p-4 border-t border-[#262c34]">
-                <p className="text-xs text-[#a9adb5] leading-relaxed">{story.caption}</p>
+              <div className="p-4 border-t border-[#121517]/8 dark:border-[#262c34]">
+                <p className="text-xs text-[#44474a] dark:text-[#a9adb5] leading-relaxed">{story.caption}</p>
               </div>
             </button>
           ))}

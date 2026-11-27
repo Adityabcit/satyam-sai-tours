@@ -9,6 +9,7 @@ import {
   useCallback,
 } from "react";
 import { usePathname, useRouter } from "next/navigation";
+import Image from "next/image";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
@@ -22,32 +23,59 @@ export function usePageTransition() {
   return useContext(TransitionContext);
 }
 
-const SHUTTER_COLS = [0, 1, 2, 3, 4];
+const ROUTE_LABELS = {
+  "/": "Alpine Atelier",
+  "/packages": "Curated Circuits",
+  "/kashmir-yatra": "Kashmir & Divine Yatra",
+  "/destinations": "Sacred & Valley Hubs",
+  "/fleet": "Mountain Fleet",
+  "/services": "Pilgrimage Services",
+  "/about": "Our Katra Heritage",
+  "/contact": "24/7 Katra Desk",
+  "/booking": "Expedition Dossier",
+  "/booking/confirmation": "Booking Voucher",
+};
+
+function getRouteTitle(href) {
+  const clean = (href || "/").split("?")[0].split("#")[0];
+  if (ROUTE_LABELS[clean]) return ROUTE_LABELS[clean];
+  const seg = clean.split("/").filter(Boolean).pop() || "Journey";
+  return seg
+    .split("-")
+    .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
+    .join(" ");
+}
 
 export default function TransitionProvider({ children }) {
   const router = useRouter();
   const pathname = usePathname();
 
-  // 5-panel architectural shutter + horizon gold hairline
+  // GSAP SVG Bezier Mountain-Wave Curtain Refs
   const overlayWrapRef = useRef(null);
-  const shutterRefs = useRef([]);
-  const horizonLineRef = useRef(null);
+  const wavePathRef = useRef(null);
+  const goldRimRef = useRef(null);
+  const routeBadgeRef = useRef(null);
+  const badgeLineRef = useRef(null);
   const contentWrapRef = useRef(null);
 
-  // Smart Preloader refs
+  // Brand Emblem Site Loader Refs
   const preloaderRef = useRef(null);
-  const preColsRef = useRef([]);
-  const preRidgeRef = useRef(null);
+  const preStageRef = useRef(null);
+  const preEmblemRef = useRef(null);
+  const preRingRef = useRef(null);
   const preSubRef = useRef(null);
   const preTitleRef = useRef(null);
-  const preBarRef = useRef(null);
-  const preTextGroupRef = useRef(null);
-  const [prePercent, setPrePercent] = useState(0);
+  const preDescRef = useRef(null);
+  const preLineRef = useRef(null);
+
+  const [targetLabel, setTargetLabel] = useState("Alpine Atelier");
 
   const isTransitioningRef = useRef(false);
+  const coverCompleteRef = useRef(false);
+  const routeArrivedRef = useRef(false);
   const safetyTimerRef = useRef(null);
 
-  // Smart GSAP Site Loader (runs once per session)
+  // Brand-Matching Silk & Emblem Site Loader (once per session)
   useEffect(() => {
     const preloader = preloaderRef.current;
     if (!preloader) return;
@@ -58,7 +86,7 @@ export default function TransitionProvider({ children }) {
 
     let alreadyShown = false;
     try {
-      alreadyShown = sessionStorage.getItem("satyam_preloader_v7") === "1";
+      alreadyShown = sessionStorage.getItem("satyam_preloader_v9") === "1";
     } catch {
       alreadyShown = false;
     }
@@ -69,18 +97,18 @@ export default function TransitionProvider({ children }) {
     }
 
     try {
-      sessionStorage.setItem("satyam_preloader_v7", "1");
+      sessionStorage.setItem("satyam_preloader_v9", "1");
     } catch {
       // ignore
     }
 
-    const cols = preColsRef.current.filter(Boolean);
-    const ridge = preRidgeRef.current;
-    const progressObj = { pct: 0 };
-
-    if (ridge) {
-      const len = ridge.getTotalLength ? ridge.getTotalLength() : 320;
-      gsap.set(ridge, { strokeDasharray: len, strokeDashoffset: len });
+    const ring = preRingRef.current;
+    if (ring) {
+      const circumference = 2 * Math.PI * 44; // r=44
+      gsap.set(ring, {
+        strokeDasharray: circumference,
+        strokeDashoffset: circumference,
+      });
     }
 
     const tl = gsap.timeline({
@@ -90,64 +118,74 @@ export default function TransitionProvider({ children }) {
       },
     });
 
-    // Stage 1: Draw Himalayan ridge + count 0 -> 100% + masked typography
-    tl.to(
-      progressObj,
-      {
-        pct: 100,
-        duration: 0.72,
-        ease: "power2.inOut",
-        onUpdate: () => setPrePercent(Math.round(progressObj.pct)),
-      },
+    tl.fromTo(
+      preEmblemRef.current,
+      { scale: 0.86, opacity: 0 },
+      { scale: 1, opacity: 1, duration: 0.52, ease: "power3.out" },
       0
-    )
-      .to(
-        preBarRef.current,
-        { scaleX: 1, duration: 0.72, ease: "power2.inOut" },
-        0
-      );
+    );
 
-    if (ridge) {
+    if (ring) {
       tl.to(
-        ridge,
-        { strokeDashoffset: 0, duration: 0.68, ease: "power3.inOut" },
-        0.04
+        ring,
+        { strokeDashoffset: 0, duration: 0.78, ease: "power2.inOut" },
+        0.06
       );
     }
 
     tl.fromTo(
-      [preSubRef.current, preTitleRef.current],
-      { yPercent: 115, opacity: 0 },
+      [preSubRef.current, preTitleRef.current, preDescRef.current],
+      { y: 18, opacity: 0 },
       {
-        yPercent: 0,
+        y: 0,
         opacity: 1,
         duration: 0.52,
         stagger: 0.08,
-        ease: "power4.out",
+        ease: "power3.out",
       },
-      0.08
+      0.14
     )
-      // Stage 2: Cleanly tuck typography & split 5-column curtain open
+      .fromTo(
+        preLineRef.current,
+        { scaleX: 0 },
+        { scaleX: 1, duration: 0.55, ease: "power2.inOut" },
+        0.22
+      )
+      // Serene hold & smooth single-surface silk lift
       .to(
-        [preTextGroupRef.current, preBarRef.current],
-        { y: -18, opacity: 0, duration: 0.24, ease: "power2.in" },
-        "+=0.08"
+        preStageRef.current,
+        { y: -16, opacity: 0, duration: 0.3, ease: "power2.in" },
+        "+=0.14"
       )
       .to(
-        cols,
+        preloader,
         {
           yPercent: -100,
-          duration: 0.52,
-          stagger: { amount: 0.14, from: "center" },
+          duration: 0.68,
           ease: "power4.inOut",
           force3D: true,
         },
-        "-=0.06"
+        "-=0.1"
       );
+
+    if (contentWrapRef.current) {
+      tl.fromTo(
+        contentWrapRef.current,
+        { scale: 1.018, opacity: 0.92 },
+        {
+          scale: 1,
+          opacity: 1,
+          duration: 0.7,
+          ease: "power3.out",
+          clearProps: "transform,opacity",
+        },
+        "-=0.52"
+      );
+    }
 
     const fallback = setTimeout(() => {
       gsap.set(preloader, { display: "none" });
-    }, 2400);
+    }, 2600);
 
     return () => {
       clearTimeout(fallback);
@@ -155,17 +193,20 @@ export default function TransitionProvider({ children }) {
     };
   }, []);
 
-  const clearCurtain = useCallback(() => {
+  const runExitCurtain = useCallback(() => {
     if (safetyTimerRef.current) {
       clearTimeout(safetyTimerRef.current);
       safetyTimerRef.current = null;
     }
+
     const wrap = overlayWrapRef.current;
-    const panels = shutterRefs.current.filter(Boolean);
-    const horizon = horizonLineRef.current;
+    const wave = wavePathRef.current;
+    const rim = goldRimRef.current;
+    const badge = routeBadgeRef.current;
+    const line = badgeLineRef.current;
     const content = contentWrapRef.current;
 
-    if (!wrap || !panels.length) {
+    if (!wrap || !wave) {
       isTransitioningRef.current = false;
       return;
     }
@@ -176,52 +217,85 @@ export default function TransitionProvider({ children }) {
 
     if (prefersReduced) {
       gsap.set(wrap, { autoAlpha: 0, pointerEvents: "none" });
-      gsap.set(panels, { yPercent: -100 });
       isTransitioningRef.current = false;
       return;
     }
 
-    gsap.killTweensOf([wrap, ...panels, horizon, content]);
+    gsap.killTweensOf([wrap, wave, rim, badge, line, content]);
+
+    const exitState = { y: 100, ctrl: 100 };
+    const applyExitWave = () => {
+      const y = exitState.y.toFixed(2);
+      const c = exitState.ctrl.toFixed(2);
+      wave.setAttribute(
+        "d",
+        `M 0 0 L 100 0 L 100 ${y} Q 50 ${c} 0 ${y} Z`
+      );
+      if (rim) {
+        rim.setAttribute("d", `M 0 ${y} Q 50 ${c} 100 ${y}`);
+      }
+    };
 
     const exitTl = gsap.timeline({
       onComplete: () => {
         gsap.set(wrap, { pointerEvents: "none", autoAlpha: 0 });
         isTransitioningRef.current = false;
+        coverCompleteRef.current = false;
+        routeArrivedRef.current = false;
         ScrollTrigger.refresh();
       },
     });
 
-    if (horizon) {
+    if (line) {
+      exitTl.to(line, { scaleX: 0, duration: 0.16, ease: "power2.in" }, 0);
+    }
+
+    if (badge) {
       exitTl.to(
-        horizon,
-        {
-          scaleX: 0,
-          transformOrigin: "right center",
-          duration: 0.22,
-          ease: "power3.in",
-        },
+        badge,
+        { y: -14, opacity: 0, duration: 0.2, ease: "power2.in" },
         0
       );
     }
 
-    exitTl.to(
-      panels,
-      {
-        yPercent: -100,
-        duration: 0.4,
-        stagger: { amount: 0.11, from: "edges" },
-        ease: "power4.inOut",
-        force3D: true,
-      },
-      0.04
-    );
+    // Concave Bezier wave sweeps smoothly upward off the top
+    exitTl
+      .to(
+        exitState,
+        {
+          y: 44,
+          ctrl: 8,
+          duration: 0.24,
+          ease: "power2.in",
+          onUpdate: applyExitWave,
+        },
+        0.04
+      )
+      .to(
+        exitState,
+        {
+          y: 0,
+          ctrl: 0,
+          duration: 0.26,
+          ease: "power2.out",
+          onUpdate: applyExitWave,
+        },
+        0.28
+      );
 
     if (content) {
       exitTl.fromTo(
         content,
-        { y: 14, opacity: 0.88 },
-        { y: 0, opacity: 1, duration: 0.42, ease: "power3.out", clearProps: "transform,opacity" },
-        0.12
+        { y: 24, scale: 1.02, opacity: 0.68 },
+        {
+          y: 0,
+          scale: 1,
+          opacity: 1,
+          duration: 0.52,
+          ease: "power3.out",
+          clearProps: "transform,opacity",
+        },
+        0.16
       );
     }
   }, []);
@@ -241,64 +315,116 @@ export default function TransitionProvider({ children }) {
         window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
       const wrap = overlayWrapRef.current;
-      const panels = shutterRefs.current.filter(Boolean);
-      const horizon = horizonLineRef.current;
+      const wave = wavePathRef.current;
+      const rim = goldRimRef.current;
+      const badge = routeBadgeRef.current;
+      const line = badgeLineRef.current;
 
-      if (prefersReduced || !wrap || !panels.length || isTransitioningRef.current) {
+      if (prefersReduced || !wrap || !wave || isTransitioningRef.current) {
         router.push(href);
         return;
       }
 
       isTransitioningRef.current = true;
+      coverCompleteRef.current = false;
+      routeArrivedRef.current = false;
+      setTargetLabel(getRouteTitle(href));
+
       router.prefetch(href);
 
       if (safetyTimerRef.current) clearTimeout(safetyTimerRef.current);
       safetyTimerRef.current = setTimeout(() => {
-        clearCurtain();
+        runExitCurtain();
       }, 1050);
 
-      gsap.killTweensOf([wrap, ...panels, horizon]);
+      gsap.killTweensOf([wrap, wave, rim, badge, line]);
       gsap.set(wrap, { autoAlpha: 1, pointerEvents: "all" });
-      gsap.set(panels, { yPercent: 100 });
-      if (horizon) {
-        gsap.set(horizon, { scaleX: 0, transformOrigin: "left center" });
-      }
+      if (badge) gsap.set(badge, { y: 14, opacity: 0 });
+      if (line) gsap.set(line, { scaleX: 0 });
 
-      // Parallel navigation + fast staggered center-out shutter cover
+      const enterState = { y: 100, ctrl: 100 };
+      const applyEnterWave = () => {
+        const y = enterState.y.toFixed(2);
+        const c = enterState.ctrl.toFixed(2);
+        wave.setAttribute(
+          "d",
+          `M 0 ${y} Q 50 ${c} 100 ${y} L 100 100 L 0 100 Z`
+        );
+        if (rim) {
+          rim.setAttribute("d", `M 0 ${y} Q 50 ${c} 100 ${y}`);
+        }
+      };
+      applyEnterWave();
+
+      // Start route navigation immediately in parallel with liquid Bezier wave
       router.push(href);
 
-      gsap.to(panels, {
-        yPercent: 0,
-        duration: 0.24,
-        stagger: { amount: 0.07, from: "center" },
-        ease: "power4.out",
-        force3D: true,
+      const enterTl = gsap.timeline({
+        onComplete: () => {
+          coverCompleteRef.current = true;
+          if (routeArrivedRef.current) {
+            runExitCurtain();
+          }
+        },
       });
 
-      if (horizon) {
-        gsap.to(horizon, {
-          scaleX: 1,
-          duration: 0.24,
-          ease: "power3.inOut",
-        });
+      enterTl
+        .to(
+          enterState,
+          {
+            y: 48,
+            ctrl: 10,
+            duration: 0.18,
+            ease: "power2.in",
+            onUpdate: applyEnterWave,
+          },
+          0
+        )
+        .to(
+          enterState,
+          {
+            y: 0,
+            ctrl: 0,
+            duration: 0.18,
+            ease: "power2.out",
+            onUpdate: applyEnterWave,
+          },
+          0.18
+        );
+
+      if (badge) {
+        enterTl.to(
+          badge,
+          { y: 0, opacity: 1, duration: 0.24, ease: "power3.out" },
+          0.14
+        );
+      }
+      if (line) {
+        enterTl.to(
+          line,
+          { scaleX: 1, duration: 0.24, ease: "power2.out" },
+          0.18
+        );
       }
     },
-    [pathname, router, clearCurtain]
+    [pathname, router, runExitCurtain]
   );
 
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: "instant" });
     if (isTransitioningRef.current) {
-      clearCurtain();
+      routeArrivedRef.current = true;
+      if (coverCompleteRef.current) {
+        runExitCurtain();
+      }
     } else if (overlayWrapRef.current) {
       gsap.set(overlayWrapRef.current, { autoAlpha: 0, pointerEvents: "none" });
-      gsap.set(shutterRefs.current.filter(Boolean), { yPercent: -100 });
       ScrollTrigger.refresh();
     }
     if (typeof document !== "undefined" && document.fonts?.ready) {
       document.fonts.ready.then(() => ScrollTrigger.refresh());
     }
-  }, [pathname, clearCurtain]);
+  }, [pathname, runExitCurtain]);
 
   useEffect(() => {
     const handleClick = (e) => {
@@ -338,94 +464,129 @@ export default function TransitionProvider({ children }) {
     <TransitionContext.Provider value={{ navigateWithTransition }}>
       <div ref={contentWrapRef}>{children}</div>
 
-      {/* Smart Architectural GSAP Site Loader (5-Column Split Exit) */}
+      {/* Brand-Matching Silk & Emblem GSAP Site Loader */}
       <div
         ref={preloaderRef}
         aria-hidden="true"
-        className="fixed inset-0 z-[10001] pointer-events-all select-none overflow-hidden"
+        style={{
+          background:
+            "radial-gradient(circle at 50% 45%, #16191e 0%, #0b0d0f 65%)",
+        }}
+        className="fixed inset-0 z-[10001] border-b-2 border-b-[#e0aa3e] pointer-events-all select-none overflow-hidden flex items-center justify-center"
       >
-        <div className="absolute inset-0 grid grid-cols-5">
-          {SHUTTER_COLS.map((col) => (
-            <div
-              key={col}
-              ref={(el) => {
-                preColsRef.current[col] = el;
-              }}
-              className="h-full bg-[#0a0c0e] border-b-2 border-b-[#e0aa3e] border-r border-r-white/[0.04] last:border-r-0"
-            />
-          ))}
-        </div>
-
         <div
-          ref={preTextGroupRef}
-          className="relative z-10 h-full flex flex-col items-center justify-center px-6 text-center"
+          ref={preStageRef}
+          className="relative z-10 flex flex-col items-center justify-center px-6 text-center"
         >
-          {/* Drawn Himalayan Ridge Crest */}
-          <svg
-            viewBox="0 0 220 46"
-            className="w-40 sm:w-48 h-10 mb-5 text-[#e0aa3e]"
-            fill="none"
+          {/* Emblem + Gold Progress Ring */}
+          <div
+            ref={preEmblemRef}
+            className="relative w-24 h-24 flex items-center justify-center mb-6"
           >
-            <path
-              ref={preRidgeRef}
-              d="M6 40 L48 16 L76 28 L112 6 L146 27 L174 14 L214 40"
-              stroke="currentColor"
-              strokeWidth="1.6"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            />
-          </svg>
-
-          <div className="overflow-hidden mb-2">
-            <p ref={preSubRef} className="label-caps text-[10px] text-[#e0aa3e]">
-              अतिथि देवो भव: • Katra &amp; Kashmir
-            </p>
-          </div>
-          <div className="overflow-hidden">
-            <p
-              ref={preTitleRef}
-              className="font-editorial text-4xl sm:text-6xl text-[#f5f3ef] tracking-tight"
+            <svg
+              viewBox="0 0 96 96"
+              className="absolute inset-0 w-full h-full -rotate-90"
+              fill="none"
             >
-              Satyam Sai <span className="italic text-[#e0aa3e]">Tour &amp; Travels</span>
-            </p>
+              <circle
+                cx="48"
+                cy="48"
+                r="44"
+                stroke="rgba(224,170,62,0.18)"
+                strokeWidth="1.5"
+              />
+              <circle
+                ref={preRingRef}
+                cx="48"
+                cy="48"
+                r="44"
+                stroke="#e0aa3e"
+                strokeWidth="2"
+                strokeLinecap="round"
+              />
+            </svg>
+            <div className="relative w-[72px] h-[72px] rounded-full overflow-hidden border border-[#e0aa3e]/40 bg-white shadow-[0_0_32px_rgba(224,170,62,0.18)]">
+              <Image
+                src="/images/logo.png"
+                alt=""
+                fill
+                sizes="72px"
+                className="object-cover"
+                priority
+              />
+            </div>
           </div>
 
-          <p className="mt-5 label-caps text-[10px] text-[#a9adb5] tabular-nums">
-            Preparing Alpine Dossier • {String(prePercent).padStart(3, "0")}%
+          <p ref={preSubRef} className="label-caps text-[10px] text-[#e0aa3e] mb-2">
+            अतिथि देवो भव: • Jai Mata Di
           </p>
-        </div>
 
-        <div
-          ref={preBarRef}
-          style={{ transform: "scaleX(0)" }}
-          className="absolute bottom-0 left-0 right-0 h-[2px] bg-[#e0aa3e] origin-left z-20"
-        />
+          <p
+            ref={preTitleRef}
+            className="font-editorial text-3xl sm:text-5xl text-[#f5f3ef] tracking-tight"
+          >
+            Satyam Sai <span className="italic text-[#e0aa3e]">Tour &amp; Travels</span>
+          </p>
+
+          <p
+            ref={preDescRef}
+            className="mt-2.5 label-caps text-[10px] text-[#a9adb5] tracking-[0.22em]"
+          >
+            Katra • Mata Vaishno Devi • Kashmir Valley
+          </p>
+
+          <div
+            ref={preLineRef}
+            style={{ transform: "scaleX(0)" }}
+            className="mt-6 w-36 h-[1px] bg-gradient-to-r from-transparent via-[#e0aa3e] to-transparent origin-center"
+          />
+        </div>
       </div>
 
-      {/* 5-Column Staggered GSAP Route Transition Curtain */}
+      {/* GSAP SVG Bezier Mountain-Wave Curtain Route Transition */}
       <div
         ref={overlayWrapRef}
         aria-hidden="true"
         style={{ opacity: 0, pointerEvents: "none" }}
         className="fixed inset-0 z-[9999] select-none overflow-hidden"
       >
-        <div className="absolute inset-0 grid grid-cols-5">
-          {SHUTTER_COLS.map((col) => (
-            <div
-              key={col}
-              ref={(el) => {
-                shutterRefs.current[col] = el;
-              }}
-              style={{ transform: "translateY(-100%)" }}
-              className="h-full bg-[#0a0c0e] border-t-2 border-t-[#e0aa3e] border-b-2 border-b-[#e0aa3e]/45 border-r border-r-white/[0.04] last:border-r-0"
-            />
-          ))}
-        </div>
+        <svg
+          viewBox="0 0 100 100"
+          preserveAspectRatio="none"
+          className="absolute inset-0 w-full h-full"
+        >
+          <path
+            ref={wavePathRef}
+            d="M 0 100 Q 50 100 100 100 L 100 100 L 0 100 Z"
+            fill="#0b0d0f"
+          />
+          <path
+            ref={goldRimRef}
+            d="M 0 100 Q 50 100 100 100"
+            fill="none"
+            stroke="#e0aa3e"
+            strokeWidth="2"
+            vectorEffect="non-scaling-stroke"
+          />
+        </svg>
+
         <div
-          ref={horizonLineRef}
-          style={{ transform: "scaleX(0)" }}
-          className="absolute top-1/2 left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-[#e0aa3e]/75 to-transparent pointer-events-none"
-        />
+          ref={routeBadgeRef}
+          style={{ opacity: 0 }}
+          className="absolute inset-0 flex flex-col items-center justify-center px-6 text-center pointer-events-none"
+        >
+          <span className="label-caps text-[10px] text-[#e0aa3e] mb-2">
+            Satyam Sai • Alpine Atelier
+          </span>
+          <span className="font-editorial italic text-3xl sm:text-5xl text-[#f5f3ef] tracking-tight">
+            {targetLabel}
+          </span>
+          <div
+            ref={badgeLineRef}
+            style={{ transform: "scaleX(0)" }}
+            className="mt-4 w-28 h-[1px] bg-gradient-to-r from-transparent via-[#e0aa3e] to-transparent origin-center"
+          />
+        </div>
       </div>
     </TransitionContext.Provider>
   );

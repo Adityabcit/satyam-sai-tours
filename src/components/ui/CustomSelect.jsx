@@ -72,8 +72,8 @@ export default function CustomSelect({
         aria-expanded={open}
         className={`w-full h-12 px-4 rounded-[4px] border text-sm flex items-center justify-between gap-3 transition-colors ${
           isDark
-            ? "bg-[#171a1e] border-[#3d444e] hover:border-[#e0aa3e] text-[#f5f3ef]"
-            : "bg-[#fbf9f5] border-[#121517]/20 hover:border-[#c5a880] text-[#121517]"
+            ? "!bg-[#171a1e] !border-[#3d444e] hover:!border-[#e0aa3e] !text-[#f5f3ef]"
+            : "bg-[#fbf9f5] dark:bg-[#121518] border-[#121517]/20 dark:border-[#3d444e] hover:border-[#c5a880] dark:hover:border-[#e0aa3e] text-[#121517] dark:text-[#f5f3ef]"
         }`}
       >
         <span className="truncate text-left">{displayLabel}</span>

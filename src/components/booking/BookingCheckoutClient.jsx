@@ -23,6 +23,7 @@ import { SITE, getWhatsAppUrl } from "@/data/site";
 import CustomSelect from "@/components/ui/CustomSelect";
 import CustomDatePicker from "@/components/ui/CustomDatePicker";
 import CustomNumberInput from "@/components/ui/CustomNumberInput";
+import RollingPrice from "@/components/booking/RollingPrice";
 
 const ADD_ONS = [
   {
@@ -99,46 +100,121 @@ function BookingCheckoutInner() {
 
   const asideRef = useRef(null);
   const tariffRef = useRef(null);
-  const counterObjRef = useRef({ val: estimatedTotal || 0 });
   const hasMountedPreviewRef = useRef(false);
-  const [displayTotal, setDisplayTotal] = useState(estimatedTotal);
 
-  // Smooth GSAP number counter + tariff pulse when plan or travelers change
+  const targetTierText = activeTier ? activeTier.label : activePkg.category;
+  const targetVehicleText =
+    (activeTier
+      ? activeTier.vehicle
+      : FLEET.find((v) => v.id === selectedVehicleId)?.name) || "";
+
+  const [displayTierText, setDisplayTierText] = useState(targetTierText);
+  const [displayVehicleText, setDisplayVehicleText] = useState(targetVehicleText);
+  const [isTypingVehicle, setIsTypingVehicle] = useState(false);
+
+  const prevTierRef = useRef(targetTierText);
+  const prevVehicleRef = useRef(targetVehicleText);
+
+  // Subtle gold pulse when Google-style rolling digit tariff changes
   useEffect(() => {
-    if (estimatedTotal === null) {
-      setDisplayTotal(null);
-      return;
-    }
+    if (!hasMountedPreviewRef.current || !tariffRef.current) return;
+    const prefersReduced =
+      typeof window !== "undefined" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (prefersReduced) return;
+
+    gsap.fromTo(
+      tariffRef.current,
+      { scale: 1.045, y: 3 },
+      { scale: 1, y: 0, duration: 0.42, ease: "power3.out", overwrite: "auto" }
+    );
+  }, [estimatedTotal]);
+
+  // GSAP delete-then-rewrite typewriter effect when Tier or Vehicle changes
+  useEffect(() => {
+    const oldTier = prevTierRef.current;
+    const oldVeh = prevVehicleRef.current;
+    if (oldTier === targetTierText && oldVeh === targetVehicleText) return;
+
+    prevTierRef.current = targetTierText;
+    prevVehicleRef.current = targetVehicleText;
 
     const prefersReduced =
       typeof window !== "undefined" &&
       window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-    if (!hasMountedPreviewRef.current || prefersReduced) {
-      counterObjRef.current.val = estimatedTotal;
-      setDisplayTotal(estimatedTotal);
+    if (prefersReduced) {
+      setDisplayTierText(targetTierText);
+      setDisplayVehicleText(targetVehicleText);
       return;
     }
 
-    const tween = gsap.to(counterObjRef.current, {
-      val: estimatedTotal,
-      duration: 0.55,
-      ease: "power3.out",
-      onUpdate: () => setDisplayTotal(Math.round(counterObjRef.current.val)),
+    setIsTypingVehicle(true);
+    const tierProxy = { len: oldTier.length };
+    const vehProxy = { len: oldVeh.length };
+
+    const tl = gsap.timeline({
+      onComplete: () => {
+        setDisplayTierText(targetTierText);
+        setDisplayVehicleText(targetVehicleText);
+        setIsTypingVehicle(false);
+      },
     });
 
-    if (tariffRef.current) {
-      gsap.fromTo(
-        tariffRef.current,
-        { scale: 1.05, y: 4 },
-        { scale: 1, y: 0, duration: 0.42, ease: "power3.out", overwrite: "auto" }
-      );
-    }
+    // Phase 1: Delete old text character-by-character
+    tl.to(
+      tierProxy,
+      {
+        len: 0,
+        duration: 0.16,
+        ease: "power2.in",
+        onUpdate: () =>
+          setDisplayTierText(oldTier.slice(0, Math.round(tierProxy.len))),
+      },
+      0
+    ).to(
+      vehProxy,
+      {
+        len: 0,
+        duration: 0.18,
+        ease: "power2.in",
+        onUpdate: () =>
+          setDisplayVehicleText(oldVeh.slice(0, Math.round(vehProxy.len))),
+      },
+      0
+    );
 
-    return () => tween.kill();
-  }, [estimatedTotal]);
+    // Phase 2: Rewrite new text character-by-character
+    tl.to(
+      tierProxy,
+      {
+        len: targetTierText.length,
+        duration: 0.26,
+        ease: "power2.out",
+        onUpdate: () =>
+          setDisplayTierText(
+            targetTierText.slice(0, Math.round(tierProxy.len))
+          ),
+      },
+      0.19
+    ).to(
+      vehProxy,
+      {
+        len: targetVehicleText.length,
+        duration: 0.3,
+        ease: "power2.out",
+        onUpdate: () =>
+          setDisplayVehicleText(
+            targetVehicleText.slice(0, Math.round(vehProxy.len))
+          ),
+      },
+      0.21
+    );
 
-  // GSAP stagger transition on preview dossier text & thumbnail when plan/tier/travelers update
+    return () => tl.kill();
+  }, [targetTierText, targetVehicleText]);
+
+  // GSAP stagger transition on preview dossier header & travelers when plan/travelers update
   useEffect(() => {
     if (!hasMountedPreviewRef.current) {
       hasMountedPreviewRef.current = true;
@@ -164,7 +240,7 @@ function BookingCheckoutInner() {
         overwrite: "auto",
       }
     );
-  }, [selectedPkgSlug, selectedTierId, selectedVehicleId, adults, children, seniors]);
+  }, [selectedPkgSlug, adults, children, seniors]);
 
   const toggleAddOn = (id) => {
     setSelectedAddOns((prev) =>
@@ -625,18 +701,22 @@ function BookingCheckoutInner() {
               </div>
 
               <div className="space-y-3 text-sm border-b border-[#262c34] pb-5">
-                <div data-preview-item className="flex justify-between gap-2">
+                <div className="flex justify-between gap-2">
                   <span className="text-[#a9adb5]">Tier / Category</span>
-                  <span className="text-right font-medium">
-                    {activeTier ? activeTier.label : activePkg.category}
+                  <span className="text-right font-medium min-h-[1.25rem]">
+                    {displayTierText}
+                    {isTypingVehicle && (
+                      <span className="inline-block w-[1.5px] h-[0.9em] bg-[#e0aa3e] ml-0.5 align-middle animate-pulse" />
+                    )}
                   </span>
                 </div>
-                <div data-preview-item className="flex justify-between gap-2">
+                <div className="flex justify-between gap-2">
                   <span className="text-[#a9adb5]">Vehicle</span>
-                  <span className="text-right font-medium">
-                    {activeTier
-                      ? activeTier.vehicle
-                      : FLEET.find((v) => v.id === selectedVehicleId)?.name}
+                  <span className="text-right font-medium min-h-[1.25rem]">
+                    {displayVehicleText}
+                    {isTypingVehicle && (
+                      <span className="inline-block w-[1.5px] h-[0.9em] bg-[#e0aa3e] ml-0.5 align-middle animate-pulse" />
+                    )}
                   </span>
                 </div>
                 <div data-preview-item className="flex justify-between gap-2">
@@ -660,9 +740,7 @@ function BookingCheckoutInner() {
                   ref={tariffRef}
                   className="font-editorial text-3xl text-[#e0aa3e] mt-1 tabular-nums origin-left"
                 >
-                  {displayTotal !== null
-                    ? `₹${displayTotal.toLocaleString("en-IN")}/-`
-                    : "Best Quote on Confirmation"}
+                  <RollingPrice value={estimatedTotal} />
                 </p>
                 {activeTier && (
                   <p data-preview-item className="text-xs text-[#a9adb5] mt-1 tabular-nums">

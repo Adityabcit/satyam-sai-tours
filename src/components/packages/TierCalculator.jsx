@@ -13,22 +13,22 @@ export default function TierCalculator({ pkg }) {
   if (!tiers.length) return null;
 
   return (
-    <div className="bg-[#0d0f11] text-[#f5f3ef] border border-[#262c34] rounded-[8px] p-6 sm:p-8 shadow-nocturne space-y-6">
-      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#262c34] pb-5">
+    <div className="bg-white dark:bg-[#0d0f11] text-[#121517] dark:text-[#f5f3ef] border border-[#121517]/10 dark:border-[#262c34] rounded-[8px] p-6 sm:p-8 shadow-atelier space-y-6 transition-colors">
+      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#121517]/10 dark:border-[#262c34] pb-5">
         <div>
-          <p className="label-caps text-[10px] text-[#e0aa3e]">
+          <p className="label-caps text-[10px] text-[#725b38] dark:text-[#e0aa3e]">
             Official Benchmark Tariffs
           </p>
-          <h3 className="font-editorial text-2xl sm:text-3xl text-[#f5f3ef] mt-1">
+          <h3 className="font-editorial text-2xl sm:text-3xl text-[#121517] dark:text-[#f5f3ef] mt-1">
             Select Group Size &amp; Vehicle Tier
           </h3>
         </div>
         {activeTier && (
           <div className="text-right">
-            <p className="label-caps text-[10px] text-[#a9adb5]">Selected Rate</p>
-            <p className="font-editorial text-3xl text-[#e0aa3e]">
+            <p className="label-caps text-[10px] text-[#75777a] dark:text-[#a9adb5]">Selected Rate</p>
+            <p className="font-editorial text-3xl text-[#725b38] dark:text-[#e0aa3e]">
               {activeTier.priceFormatted}{" "}
-              <span className="text-xs font-sans text-[#a9adb5]">/ person</span>
+              <span className="text-xs font-sans text-[#75777a] dark:text-[#a9adb5]">/ person</span>
             </p>
           </div>
         )}
@@ -44,21 +44,25 @@ export default function TierCalculator({ pkg }) {
               onClick={() => setSelectedId(tier.id)}
               className={`text-left p-5 rounded-[6px] border transition-all ${
                 isSelected
-                  ? "bg-[#1d2126] border-[#e0aa3e] shadow-[0_0_20px_rgba(224,170,62,0.12)]"
-                  : "bg-[#171a1e] border-[#262c34] hover:border-[#3d444e]"
+                  ? "bg-[#0d0f11] dark:bg-[#1d2126] text-[#f5f3ef] border-[#e0aa3e] shadow-[0_0_20px_rgba(224,170,62,0.12)]"
+                  : "bg-[#fbf9f5] dark:bg-[#171a1e] text-[#121517] dark:text-[#f5f3ef] border-[#121517]/15 dark:border-[#262c34] hover:border-[#c5a880] dark:hover:border-[#3d444e]"
               }`}
             >
               <div className="flex items-center justify-between gap-2 mb-2">
-                <span className="label-caps text-[9px] text-[#e0aa3e]">
+                <span className={`label-caps text-[9px] ${isSelected ? "text-[#e0aa3e]" : "text-[#725b38] dark:text-[#e0aa3e]"}`}>
                   {tier.badge}
                 </span>
                 {isSelected && <Check className="w-4 h-4 text-[#e0aa3e]" />}
               </div>
-              <p className="font-semibold text-sm text-[#f5f3ef]">{tier.label}</p>
-              <p className="text-xs text-[#a9adb5] mt-1">{tier.vehicle}</p>
-              <p className="font-editorial text-2xl text-[#e0aa3e] mt-3">
+              <p className="font-semibold text-sm">{tier.label}</p>
+              <p className={`text-xs mt-1 ${isSelected ? "text-[#a9adb5]" : "text-[#44474a] dark:text-[#a9adb5]"}`}>
+                {tier.vehicle}
+              </p>
+              <p className={`font-editorial text-2xl mt-3 ${isSelected ? "text-[#e0aa3e]" : "text-[#121517] dark:text-[#e0aa3e]"}`}>
                 {tier.priceFormatted}{" "}
-                <span className="text-[11px] font-sans text-[#a9adb5]">per person</span>
+                <span className={`text-[11px] font-sans ${isSelected ? "text-[#a9adb5]" : "text-[#75777a] dark:text-[#a9adb5]"}`}>
+                  per person
+                </span>
               </p>
             </button>
           );
@@ -66,12 +70,12 @@ export default function TierCalculator({ pkg }) {
       </div>
 
       {pkg.groupBenchmark && (
-        <div className="p-4 rounded-[6px] bg-[#171a1e] border border-[#262c34] flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
-          <span className="text-[#f5f3ef]">
-            <strong className="text-[#e0aa3e]">Official Group Benchmark:</strong>{" "}
+        <div className="p-4 rounded-[6px] bg-[#f5f3ef] dark:bg-[#171a1e] border border-[#121517]/10 dark:border-[#262c34] flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
+          <span className="text-[#121517] dark:text-[#f5f3ef]">
+            <strong className="text-[#725b38] dark:text-[#e0aa3e]">Official Group Benchmark:</strong>{" "}
             {pkg.groupBenchmark.summary}
           </span>
-          <span className="text-[#a9adb5]">{pkg.groupBenchmark.rooms}</span>
+          <span className="text-[#44474a] dark:text-[#a9adb5]">{pkg.groupBenchmark.rooms}</span>
         </div>
       )}
 
