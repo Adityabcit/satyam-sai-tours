@@ -1,9 +1,9 @@
 @import "tailwindcss";
 
 @theme inline {
-  --font-serif: var(--font-bodoni), "Bodoni Moda", Georgia, serif;
-  --font-sans: var(--font-manrope), "Manrope", system-ui, -apple-system, sans-serif;
-  --font-mono: var(--font-space-grotesk), "Space Grotesk", monospace;
+  --font-serif: "Bodoni Moda", Georgia, serif;
+  --font-sans: "Manrope", system-ui, -apple-system, sans-serif;
+  --font-mono: "Space Grotesk", monospace;
 }
 
 /* ==========================================================================

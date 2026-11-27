@@ -1,4 +1,17 @@
-import { Bodoni_Moda, Manrope, Space_Grotesk } from "next/font/google";
+import "@fontsource/bodoni-moda/400.css";
+import "@fontsource/bodoni-moda/500.css";
+import "@fontsource/bodoni-moda/600.css";
+import "@fontsource/bodoni-moda/400-italic.css";
+import "@fontsource/bodoni-moda/500-italic.css";
+import "@fontsource/manrope/300.css";
+import "@fontsource/manrope/400.css";
+import "@fontsource/manrope/500.css";
+import "@fontsource/manrope/600.css";
+import "@fontsource/manrope/700.css";
+import "@fontsource/space-grotesk/400.css";
+import "@fontsource/space-grotesk/500.css";
+import "@fontsource/space-grotesk/600.css";
+import "@fontsource/space-grotesk/700.css";
 import "./globals.css";
 import TransitionProvider from "@/components/motion/TransitionProvider";
 import CustomCursor from "@/components/motion/CustomCursor";
@@ -7,28 +20,6 @@ import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import StickyConciergeBar from "@/components/layout/StickyConciergeBar";
 import { SITE } from "@/data/site";
-
-const bodoni = Bodoni_Moda({
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
-  style: ["normal", "italic"],
-  variable: "--font-bodoni",
-  display: "swap",
-});
-
-const manrope = Manrope({
-  subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700"],
-  variable: "--font-manrope",
-  display: "swap",
-});
-
-const spaceGrotesk = Space_Grotesk({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-space-grotesk",
-  display: "swap",
-});
 
 export const metadata = {
   metadataBase: new URL(SITE.siteUrl),
@@ -92,10 +83,7 @@ export default function RootLayout({ children }) {
   };
 
   return (
-    <html
-      lang="en"
-      className={`${bodoni.variable} ${manrope.variable} ${spaceGrotesk.variable}`}
-    >
+    <html lang="en">
       <body className="min-h-screen flex flex-col bg-[#fbf9f5] text-[#1b1c1a] antialiased selection:bg-[#c5a880]/30 selection:text-[#121517]">
         <script
           type="application/ld+json"
