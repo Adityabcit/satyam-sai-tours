@@ -63,6 +63,7 @@ export default function CinematicHero() {
   const cabsRef = useRef(null);
   const cabRedRef = useRef(null);
   const cabYellowRef = useRef(null);
+  const cabRedTopRef = useRef(null);
   const snowCanvasRef = useRef(null);
   const contentRef = useRef(null);
   const altBarRef = useRef(null);
@@ -159,7 +160,8 @@ export default function CinematicHero() {
     const cabs = cabsRef.current;
     const cabRed = cabRedRef.current;
     const cabYellow = cabYellowRef.current;
-    if (!hero || !stage || !plate || !cabs || !cabRed || !cabYellow) return;
+    const cabRedTop = cabRedTopRef.current;
+    if (!hero || !stage || !plate || !cabs || !cabRed || !cabYellow || !cabRedTop) return;
 
     const prefersReduced =
       typeof window !== "undefined" &&
@@ -211,7 +213,7 @@ export default function CinematicHero() {
 
       boost += (Math.min(Math.abs(p - lastP) * 80, 5) - boost) * 0.08;
       lastP = p;
-      if (!prefersReduced) drift += dt * 0.0065 * (1 + boost * 0.7);
+      if (!prefersReduced) drift += dt * 0.0085 * (1 + boost * 0.7);
 
       lx += (mx - lx) * 0.06;
       ly += (my - ly) * 0.06;
@@ -225,8 +227,9 @@ export default function CinematicHero() {
       plate.style.transform = `translate3d(${tx - lx * 14}px, ${ty - ly * 8}px, 0) scale(${s})`;
       cabs.style.transform = `translate3d(${(-lx * 10) / s}px, ${(-ly * 6) / s}px, 0)`;
 
-      placeCabin(cabRed, 470 / 700, 0.665, 0.46, 0.46 + drift + e * 0.45, t);
-      placeCabin(cabYellow, 438 / 700, 0.732, 0.16, 0.16 + drift + e * 0.45, t);
+      placeCabin(cabYellow, 438 / 700, 0.732, 0.12, 0.12 + drift + e * 0.45, t);
+      placeCabin(cabRed, 470 / 700, 0.665, 0.44, 0.44 + drift + e * 0.45, t);
+      placeCabin(cabRedTop, 470 / 700, 0.665, 0.76, 0.76 + drift + e * 0.45, t);
 
       const newAlt = Math.round(2650 + e * 1330);
       setAltitude(newAlt);
@@ -301,6 +304,13 @@ export default function CinematicHero() {
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 ref={cabRedRef}
+                src="/images/cabin-red.webp"
+                alt=""
+                className="absolute left-0 top-0 will-change-transform drop-shadow-[0_12px_16px_rgba(20,30,50,0.35)]"
+              />
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                ref={cabRedTopRef}
                 src="/images/cabin-red.webp"
                 alt=""
                 className="absolute left-0 top-0 will-change-transform drop-shadow-[0_12px_16px_rgba(20,30,50,0.35)]"
