@@ -1,0 +1,127 @@
+import Link from "next/link";
+import Image from "next/image";
+import { ArrowRight, Check, MessageCircle, Phone, ShieldCheck } from "lucide-react";
+import { PACKAGES } from "@/data/packages";
+import { SITE, getWhatsAppUrl } from "@/data/site";
+import TierCalculator from "@/components/packages/TierCalculator";
+import ItineraryTimeline from "@/components/packages/ItineraryTimeline";
+
+export const metadata = {
+  title: "Kashmir & Divine Yatra (6N/7D) — Starts ₹11,999/-",
+  description:
+    "Official 6 Nights / 7 Days Kashmir & Divine Yatra circuit: Mata Vaishno Devi, Holy Shiv Khori, Peeda Rajma Halt, Srinagar Dal Lake, Gulmarg Gondola & Pahalgam.",
+};
+
+export default function KashmirYatraPage() {
+  const pkg = PACKAGES.find((p) => p.slug === "kashmir-divine-yatra");
+
+  return (
+    <div className="bg-[#fbf9f5]">
+      {/* Cinematic Hero */}
+      <section className="relative bg-[#0d0f11] text-[#f5f3ef] py-20 lg:py-28 overflow-hidden">
+        <div className="absolute inset-0 opacity-45">
+          <Image
+            src="/images/gulmarg-gondola.jpg"
+            alt="Kashmir & Divine Yatra — Gulmarg Gondola & Mata Vaishno Devi"
+            fill
+            priority
+            sizes="100vw"
+            className="object-cover"
+          />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#08090a] via-[#0d0f11]/65 to-[#0d0f11]/85" />
+        </div>
+
+        <div className="relative z-10 max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-16">
+          <div className="max-w-3xl space-y-5">
+            <span className="inline-block px-3 py-1 rounded-[4px] bg-[#261e0e] border border-[#e0aa3e]/40 text-[#e0aa3e] label-caps text-[10px]">
+              Official 6 Nights / 7 Days Benchmark Package
+            </span>
+            <h1 className="font-editorial text-4xl sm:text-6xl lg:text-[64px] leading-[1.08] tracking-tight">
+              Kashmir &amp; <span className="italic text-[#e0aa3e]">Divine Yatra</span>
+            </h1>
+            <p className="text-base sm:text-lg text-[#f5f3ef]/85 leading-relaxed">
+              Mata Vaishno Devi Bhawan, Mystic Shiv Khori &amp; Baba Dhansar, Chenab
+              Expressway &amp; Peeda Rajma Halt, Srinagar Dal Lake Shikara, Gulmarg
+              Gondola &amp; Pahalgam — starting at{" "}
+              <strong className="text-[#e0aa3e] font-semibold">₹11,999/- per person</strong>.
+            </p>
+            <div className="flex flex-wrap items-center gap-3.5 pt-2">
+              <Link
+                href="/booking?package=kashmir-divine-yatra"
+                className="inline-flex items-center gap-2 px-6 py-3.5 rounded-[4px] bg-[#e0aa3e] hover:bg-[#eec061] text-[#121517] label-caps font-semibold transition-colors"
+              >
+                Request Booking
+                <ArrowRight className="w-4 h-4" />
+              </Link>
+              <a
+                href={getWhatsAppUrl(pkg.whatsappMsg)}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 px-5 py-3.5 rounded-[4px] border border-[#25d366]/60 text-[#25d366] hover:bg-[#25d366] hover:text-[#121517] label-caps font-semibold transition-colors"
+              >
+                <MessageCircle className="w-4 h-4" />
+                Reserve on WhatsApp
+              </a>
+              <a
+                href={SITE.telHref}
+                className="inline-flex items-center gap-2 px-5 py-3.5 rounded-[4px] border border-white/20 hover:border-[#e0aa3e] text-[#f5f3ef] label-caps transition-colors"
+              >
+                <Phone className="w-4 h-4 text-[#e0aa3e]" />
+                {SITE.phone}
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Tier Calculator + Inclusions + 7-Day Stepper */}
+      <section className="py-16 lg:py-24">
+        <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-16 space-y-16">
+          <TierCalculator pkg={pkg} />
+
+          {/* Core Inclusions Grid */}
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {pkg.highlights.map((item, idx) => (
+              <div
+                key={item}
+                className="p-6 rounded-[8px] bg-white border border-[#121517]/10 shadow-atelier flex items-start gap-3.5"
+              >
+                <span className="w-7 h-7 rounded-full bg-[#f5f3ef] border border-[#c5a880]/50 flex items-center justify-center text-[#725b38] shrink-0">
+                  <Check className="w-4 h-4" />
+                </span>
+                <div>
+                  <p className="label-caps text-[9px] text-[#75777a] mb-1">
+                    Inclusion 0{idx + 1}
+                  </p>
+                  <p className="text-sm font-medium text-[#121517] leading-relaxed">
+                    {item}
+                  </p>
+                </div>
+              </div>
+            ))}
+          </div>
+
+          {/* 7-Day Expedition Stepper */}
+          <div className="space-y-8">
+            <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
+              <div>
+                <p className="label-caps text-[#725b38] mb-2">
+                  Complete 7-Day Expedition Stepper
+                </p>
+                <h2 className="font-editorial text-3xl sm:text-5xl text-[#121517]">
+                  Day-by-Day Journey Timeline
+                </h2>
+              </div>
+              <div className="inline-flex items-center gap-2 px-4 py-2 rounded-[4px] bg-[#f5f3ef] border border-[#121517]/10 text-xs text-[#44474a]">
+                <ShieldCheck className="w-4 h-4 text-[#725b38]" />
+                All Highway Tolls, State Taxes &amp; Driver Allowances Included
+              </div>
+            </div>
+
+            <ItineraryTimeline itinerary={pkg.itinerary} />
+          </div>
+        </div>
+      </section>
+    </div>
+  );
+}

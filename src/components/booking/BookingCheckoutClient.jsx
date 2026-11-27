@@ -1,0 +1,655 @@
+"use client";
+
+import { useState, useMemo, Suspense } from "react";
+import { useRouter, useSearchParams } from "next/navigation";
+import Image from "next/image";
+import Link from "next/link";
+import {
+  Check,
+  AlertCircle,
+  MessageCircle,
+  Phone,
+  ShieldCheck,
+  CreditCard,
+  QrCode,
+  Building2,
+  ArrowRight,
+  Info,
+} from "lucide-react";
+import { PACKAGES } from "@/data/packages";
+import { FLEET } from "@/data/fleet";
+import { SITE, getWhatsAppUrl } from "@/data/site";
+import CustomSelect from "@/components/ui/CustomSelect";
+import CustomDatePicker from "@/components/ui/CustomDatePicker";
+
+const ADD_ONS = [
+  {
+    id: "helicopter-guidance",
+    label: "Katra ⇄ Sanjichhat Helicopter Slot Guidance",
+    note: "Official Shrine Board slot coordination & helipad transfer",
+    tag: "COORDINATION",
+  },
+  {
+    id: "battery-car-palki",
+    label: "Senior Citizen Battery Car / Palki Assistance",
+    note: "Adhkuwari ⇄ Bhawan priority mobility planning",
+    tag: "ELDER CARE",
+  },
+  {
+    id: "attka-aarti",
+    label: "Attka Aarti Darshan Slot Guidance",
+    note: "Morning or evening sanctum aarti coordination",
+    tag: "SACRED",
+  },
+  {
+    id: "sattvic-meals",
+    label: "100% Sattvic Pure Veg (No Onion / Garlic) Preference",
+    note: "Coordinated across Katra & Srinagar partner kitchens",
+    tag: "COMPLIMENTARY",
+  },
+];
+
+function BookingCheckoutInner() {
+  const router = useRouter();
+  const searchParams = useSearchParams();
+  const initialPkg = searchParams.get("package") || "kashmir-divine-yatra";
+  const initialTier = searchParams.get("tier") || "group-coach";
+  const initialVehicle = searchParams.get("vehicle") || "";
+
+  const [selectedPkgSlug, setSelectedPkgSlug] = useState(
+    PACKAGES.some((p) => p.slug === initialPkg) ? initialPkg : "kashmir-divine-yatra"
+  );
+  const [selectedTierId, setSelectedTierId] = useState(initialTier);
+  const [selectedVehicleId, setSelectedVehicleId] = useState(
+    FLEET.some((v) => v.id === initialVehicle) ? initialVehicle : "innova-crysta"
+  );
+  const [travelDate, setTravelDate] = useState("");
+  const [adults, setAdults] = useState(4);
+  const [children, setChildren] = useState(0);
+  const [seniors, setSeniors] = useState(0);
+
+  const [leadName, setLeadName] = useState("");
+  const [phone, setPhone] = useState("");
+  const [email, setEmail] = useState("");
+  const [city, setCity] = useState("");
+  const [pickupPoint, setPickupPoint] = useState("Katra Railway Station (SVDK)");
+
+  const [selectedAddOns, setSelectedAddOns] = useState(["sattvic-meals"]);
+  const [paymentMethod, setPaymentMethod] = useState("upi-demo");
+  const [errors, setErrors] = useState({});
+
+  const activePkg = useMemo(
+    () => PACKAGES.find((p) => p.slug === selectedPkgSlug) || PACKAGES[0],
+    [selectedPkgSlug]
+  );
+
+  const activeTier = useMemo(() => {
+    if (!activePkg.tiers?.length) return null;
+    return (
+      activePkg.tiers.find((t) => t.id === selectedTierId) || activePkg.tiers[0]
+    );
+  }, [activePkg, selectedTierId]);
+
+  const estimatedTotal = useMemo(() => {
+    if (!activeTier) return null;
+    return activeTier.price * Number(adults || 1);
+  }, [activeTier, adults]);
+
+  const toggleAddOn = (id) => {
+    setSelectedAddOns((prev) =>
+      prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id]
+    );
+  };
+
+  const validate = () => {
+    const next = {};
+    if (!leadName.trim()) next.leadName = "Lead traveler name is required.";
+    if (!/^[+\d\s()-]{8,18}$/.test(phone.trim()))
+      next.phone = "Enter a valid phone or WhatsApp number.";
+    if (email.trim() && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim()))
+      next.email = "Enter a valid email address.";
+    if (!city.trim()) next.city = "Please enter your origin city.";
+    if (!travelDate) next.travelDate = "Please select your preferred departure date.";
+    setErrors(next);
+    return Object.keys(next).length === 0;
+  };
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    if (!validate()) return;
+
+    const vehicleObj = FLEET.find((v) => v.id === selectedVehicleId);
+    const payload = {
+      referenceCode: `REQ-${Date.now().toString().slice(-6)}`,
+      createdAt: new Date().toISOString(),
+      isDemoRequest: true,
+      packageSlug: activePkg.slug,
+      packageTitle: activePkg.title,
+      duration: activePkg.duration,
+      route: activePkg.route,
+      tierLabel: activeTier ? activeTier.label : "Custom Quote",
+      vehicleName: activeTier ? activeTier.vehicle : vehicleObj?.name || "Innova Crysta",
+      perPersonRate: activeTier ? activeTier.priceFormatted : "Best Quote on Confirmation",
+      estimatedTotal: estimatedTotal
+        ? `₹${estimatedTotal.toLocaleString("en-IN")}/-`
+        : "Custom Quote",
+      travelDate,
+      pickupPoint,
+      adults,
+      children,
+      seniors,
+      leadName,
+      phone,
+      email: email || "Not provided",
+      city,
+      addOns: ADD_ONS.filter((a) => selectedAddOns.includes(a.id)).map((a) => a.label),
+      paymentMethod,
+    };
+
+    try {
+      sessionStorage.setItem("satyam_sai_booking_request", JSON.stringify(payload));
+    } catch {
+      // Ignore storage quota errors
+    }
+
+    router.push("/booking/confirmation");
+  };
+
+  return (
+    <div className="bg-[#fbf9f5]">
+      {/* Top Demonstration Notice Banner */}
+      <div className="bg-[#261e0e] text-[#ffdea7] border-b border-[#e0aa3e]/30">
+        <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-16 py-3 flex items-center gap-3 text-xs">
+          <Info className="w-4 h-4 text-[#e0aa3e] shrink-0" />
+          <p>
+            <strong>Booking Request / Frontend Demonstration:</strong> This checkout
+            prepares your itinerary dossier and demonstration summary. No live payment
+            is processed and no card details are collected or transmitted.
+          </p>
+        </div>
+      </div>
+
+      <section className="py-12 lg:py-16">
+        <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-16">
+          <div className="mb-10">
+            <p className="label-caps text-[#725b38] mb-2">
+              Booking Request &amp; Demonstration Checkout
+            </p>
+            <h1 className="font-editorial text-3xl sm:text-5xl text-[#121517]">
+              Configure Your Expedition Dossier
+            </h1>
+          </div>
+
+          <form
+            onSubmit={handleSubmit}
+            noValidate
+            className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start"
+          >
+            {/* Left 8 Columns: Steps */}
+            <div className="lg:col-span-8 space-y-8">
+              {/* Step 1: Circuit & Dates */}
+              <div className="bg-white border border-[#121517]/10 rounded-[8px] p-6 sm:p-8 shadow-atelier space-y-6">
+                <div className="flex items-center justify-between border-b border-[#121517]/8 pb-4">
+                  <div>
+                    <p className="label-caps text-[10px] text-[#725b38]">
+                      Section 01 // Expedition Circuit
+                    </p>
+                    <h2 className="font-editorial text-2xl text-[#121517] mt-1">
+                      Package, Vehicle &amp; Travel Dates
+                    </h2>
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                  <div>
+                    <label htmlFor="bk-pkg" className="block label-caps text-[10px] text-[#44474a] mb-2">
+                      Select Package
+                    </label>
+                    <CustomSelect
+                      id="bk-pkg"
+                      value={selectedPkgSlug}
+                      onChange={(val) => setSelectedPkgSlug(val)}
+                      options={PACKAGES.map((p) => ({
+                        value: p.slug,
+                        label: `${p.title} (${p.duration})`,
+                      }))}
+                    />
+                  </div>
+
+                  <div>
+                    <label htmlFor="bk-date" className="block label-caps text-[10px] text-[#44474a] mb-2">
+                      Preferred Arrival Date *
+                    </label>
+                    <CustomDatePicker
+                      id="bk-date"
+                      value={travelDate}
+                      onChange={(val) => setTravelDate(val)}
+                      ariaInvalid={Boolean(errors.travelDate)}
+                    />
+                    {errors.travelDate && (
+                      <p className="mt-1.5 text-xs text-[#ba1a1a] flex items-center gap-1">
+                        <AlertCircle className="w-3.5 h-3.5" /> {errors.travelDate}
+                      </p>
+                    )}
+                  </div>
+                </div>
+
+                {/* Tier selector if package has tiers, else Fleet selector */}
+                {activePkg.tiers ? (
+                  <div>
+                    <p className="label-caps text-[10px] text-[#44474a] mb-2.5">
+                      Select Benchmark Vehicle Tier
+                    </p>
+                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                      {activePkg.tiers.map((tier) => {
+                        const active = activeTier?.id === tier.id;
+                        return (
+                          <button
+                            key={tier.id}
+                            type="button"
+                            onClick={() => setSelectedTierId(tier.id)}
+                            className={`text-left p-4 rounded-[6px] border transition-colors ${
+                              active
+                                ? "bg-[#0d0f11] text-[#f5f3ef] border-[#e0aa3e]"
+                                : "bg-[#fbf9f5] text-[#121517] border-[#121517]/15 hover:border-[#c5a880]"
+                            }`}
+                          >
+                            <p className="label-caps text-[9px] text-[#e0aa3e]">
+                              {tier.badge}
+                            </p>
+                            <p className="text-xs font-semibold mt-1">{tier.label}</p>
+                            <p className={`text-[11px] mt-0.5 ${active ? "text-[#a9adb5]" : "text-[#75777a]"}`}>
+                              {tier.vehicle}
+                            </p>
+                            <p className="font-editorial text-xl mt-2">
+                              {tier.priceFormatted}
+                            </p>
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
+                ) : (
+                  <div>
+                    <label htmlFor="bk-vehicle" className="block label-caps text-[10px] text-[#44474a] mb-2">
+                      Preferred Mountain Vehicle
+                    </label>
+                    <select
+                      id="bk-vehicle"
+                      value={selectedVehicleId}
+                      onChange={(e) => setSelectedVehicleId(e.target.value)}
+                      className="w-full h-12 px-4 rounded-[4px] bg-[#fbf9f5] border border-[#121517]/20 focus:border-[#121517] focus:outline-none text-sm text-[#121517]"
+                    >
+                      {FLEET.map((v) => (
+                        <option key={v.id} value={v.id}>
+                          {v.name} ({v.capacity})
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+                )}
+
+                <div className="grid grid-cols-1 sm:grid-cols-4 gap-4">
+                  <div className="sm:col-span-1">
+                    <label htmlFor="bk-adults" className="block label-caps text-[10px] text-[#44474a] mb-2">
+                      Adults (12+ yrs)
+                    </label>
+                    <input
+                      id="bk-adults"
+                      type="number"
+                      min={1}
+                      max={45}
+                      value={adults}
+                      onChange={(e) => setAdults(Math.max(1, Number(e.target.value)))}
+                      className="w-full h-12 px-4 rounded-[4px] bg-[#fbf9f5] border border-[#121517]/20 text-sm text-[#121517]"
+                    />
+                  </div>
+                  <div className="sm:col-span-1">
+                    <label htmlFor="bk-children" className="block label-caps text-[10px] text-[#44474a] mb-2">
+                      Children (&lt;12 yrs)
+                    </label>
+                    <input
+                      id="bk-children"
+                      type="number"
+                      min={0}
+                      max={20}
+                      value={children}
+                      onChange={(e) => setChildren(Math.max(0, Number(e.target.value)))}
+                      className="w-full h-12 px-4 rounded-[4px] bg-[#fbf9f5] border border-[#121517]/20 text-sm text-[#121517]"
+                    />
+                  </div>
+                  <div className="sm:col-span-1">
+                    <label htmlFor="bk-seniors" className="block label-caps text-[10px] text-[#44474a] mb-2">
+                      Seniors (60+ yrs)
+                    </label>
+                    <input
+                      id="bk-seniors"
+                      type="number"
+                      min={0}
+                      max={20}
+                      value={seniors}
+                      onChange={(e) => setSeniors(Math.max(0, Number(e.target.value)))}
+                      className="w-full h-12 px-4 rounded-[4px] bg-[#fbf9f5] border border-[#121517]/20 text-sm text-[#121517]"
+                    />
+                  </div>
+                  <div className="sm:col-span-1">
+                    <label htmlFor="bk-pickup" className="block label-caps text-[10px] text-[#44474a] mb-2">
+                      Pickup Hub
+                    </label>
+                    <CustomSelect
+                      id="bk-pickup"
+                      value={pickupPoint}
+                      onChange={(val) => setPickupPoint(val)}
+                      options={[
+                        "Katra Railway Station (SVDK)",
+                        "Jammu Airport (IXJ)",
+                        "Jammu Tawi Station (JAT)",
+                        "Srinagar Airport (SXR)",
+                        "Leh Airport (IXL)",
+                      ]}
+                    />
+                  </div>
+                </div>
+              </div>
+
+              {/* Step 2: Lead Pilgrim Details */}
+              <div className="bg-white border border-[#121517]/10 rounded-[8px] p-6 sm:p-8 shadow-atelier space-y-6">
+                <div className="border-b border-[#121517]/8 pb-4">
+                  <p className="label-caps text-[10px] text-[#725b38]">
+                    Section 02 // Passenger Record
+                  </p>
+                  <h2 className="font-editorial text-2xl text-[#121517] mt-1">
+                    Lead Traveler &amp; Contact Details
+                  </h2>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                  <div>
+                    <label htmlFor="bk-name" className="block label-caps text-[10px] text-[#44474a] mb-2">
+                      Lead Traveler Full Name *
+                    </label>
+                    <input
+                      id="bk-name"
+                      type="text"
+                      value={leadName}
+                      onChange={(e) => setLeadName(e.target.value)}
+                      placeholder="e.g. Rajeshwar Sharma"
+                      className="w-full h-12 px-4 rounded-[4px] bg-[#fbf9f5] border border-[#121517]/20 focus:border-[#121517] focus:outline-none text-sm text-[#121517]"
+                    />
+                    {errors.leadName && (
+                      <p className="mt-1.5 text-xs text-[#ba1a1a] flex items-center gap-1">
+                        <AlertCircle className="w-3.5 h-3.5" /> {errors.leadName}
+                      </p>
+                    )}
+                  </div>
+
+                  <div>
+                    <label htmlFor="bk-phone" className="block label-caps text-[10px] text-[#44474a] mb-2">
+                      WhatsApp / Mobile Number *
+                    </label>
+                    <input
+                      id="bk-phone"
+                      type="tel"
+                      value={phone}
+                      onChange={(e) => setPhone(e.target.value)}
+                      placeholder="+91 98XXX XXXXX"
+                      className="w-full h-12 px-4 rounded-[4px] bg-[#fbf9f5] border border-[#121517]/20 focus:border-[#121517] focus:outline-none text-sm text-[#121517]"
+                    />
+                    {errors.phone && (
+                      <p className="mt-1.5 text-xs text-[#ba1a1a] flex items-center gap-1">
+                        <AlertCircle className="w-3.5 h-3.5" /> {errors.phone}
+                      </p>
+                    )}
+                  </div>
+
+                  <div>
+                    <label htmlFor="bk-email" className="block label-caps text-[10px] text-[#44474a] mb-2">
+                      Email Address (Optional)
+                    </label>
+                    <input
+                      id="bk-email"
+                      type="email"
+                      value={email}
+                      onChange={(e) => setEmail(e.target.value)}
+                      placeholder="name@example.com"
+                      className="w-full h-12 px-4 rounded-[4px] bg-[#fbf9f5] border border-[#121517]/20 focus:border-[#121517] focus:outline-none text-sm text-[#121517]"
+                    />
+                    {errors.email && (
+                      <p className="mt-1.5 text-xs text-[#ba1a1a] flex items-center gap-1">
+                        <AlertCircle className="w-3.5 h-3.5" /> {errors.email}
+                      </p>
+                    )}
+                  </div>
+
+                  <div>
+                    <label htmlFor="bk-city" className="block label-caps text-[10px] text-[#44474a] mb-2">
+                      Origin City &amp; State *
+                    </label>
+                    <input
+                      id="bk-city"
+                      type="text"
+                      value={city}
+                      onChange={(e) => setCity(e.target.value)}
+                      placeholder="e.g. Pune, Maharashtra"
+                      className="w-full h-12 px-4 rounded-[4px] bg-[#fbf9f5] border border-[#121517]/20 focus:border-[#121517] focus:outline-none text-sm text-[#121517]"
+                    />
+                    {errors.city && (
+                      <p className="mt-1.5 text-xs text-[#ba1a1a] flex items-center gap-1">
+                        <AlertCircle className="w-3.5 h-3.5" /> {errors.city}
+                      </p>
+                    )}
+                  </div>
+                </div>
+              </div>
+
+              {/* Step 3: Sanctuary Enhancements */}
+              <div className="bg-white border border-[#121517]/10 rounded-[8px] p-6 sm:p-8 shadow-atelier space-y-5">
+                <div className="border-b border-[#121517]/8 pb-4">
+                  <p className="label-caps text-[10px] text-[#725b38]">
+                    Section 03 // Concierge Preferences
+                  </p>
+                  <h2 className="font-editorial text-2xl text-[#121517] mt-1">
+                    VIP Pilgrimage &amp; Dietary Guidance
+                  </h2>
+                </div>
+
+                <div className="space-y-3">
+                  {ADD_ONS.map((addon) => {
+                    const checked = selectedAddOns.includes(addon.id);
+                    return (
+                      <label
+                        key={addon.id}
+                        className={`flex items-start justify-between gap-4 p-4 rounded-[6px] border cursor-pointer transition-colors ${
+                          checked
+                            ? "bg-[#f5f3ef] border-[#c5a880]"
+                            : "bg-[#fbf9f5] border-[#121517]/10 hover:border-[#c5a880]/60"
+                        }`}
+                      >
+                        <div className="flex items-start gap-3">
+                          <input
+                            type="checkbox"
+                            checked={checked}
+                            onChange={() => toggleAddOn(addon.id)}
+                            className="mt-1 w-4 h-4 accent-[#121517]"
+                          />
+                          <div>
+                            <p className="text-sm font-semibold text-[#121517]">
+                              {addon.label}
+                            </p>
+                            <p className="text-xs text-[#44474a] mt-0.5">{addon.note}</p>
+                          </div>
+                        </div>
+                        <span className="px-2.5 py-0.5 rounded-[4px] bg-[#fedeb2] text-[#584323] label-caps text-[9px] shrink-0">
+                          {addon.tag}
+                        </span>
+                      </label>
+                    );
+                  })}
+                </div>
+              </div>
+
+              {/* Step 4: Demonstration Payment Preference UI */}
+              <div className="bg-white border border-[#121517]/10 rounded-[8px] p-6 sm:p-8 shadow-atelier space-y-5">
+                <div className="border-b border-[#121517]/8 pb-4">
+                  <p className="label-caps text-[10px] text-[#725b38]">
+                    Section 04 // Preferred Settlement Mode (Frontend Demo)
+                  </p>
+                  <h2 className="font-editorial text-2xl text-[#121517] mt-1">
+                    Select Preferred Payment Method
+                  </h2>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                  {[
+                    { id: "upi-demo", label: "UPI / QR Code", icon: QrCode },
+                    { id: "bank-demo", label: "NEFT / Bank Transfer", icon: Building2 },
+                    { id: "katra-desk", label: "Pay at Katra Desk", icon: CreditCard },
+                  ].map((m) => {
+                    const Icon = m.icon;
+                    const active = paymentMethod === m.id;
+                    return (
+                      <button
+                        key={m.id}
+                        type="button"
+                        onClick={() => setPaymentMethod(m.id)}
+                        className={`p-4 rounded-[6px] border text-left flex items-center gap-3 transition-colors ${
+                          active
+                            ? "bg-[#121517] text-[#e0aa3e] border-[#121517]"
+                            : "bg-[#fbf9f5] text-[#121517] border-[#121517]/15 hover:border-[#c5a880]"
+                        }`}
+                      >
+                        <Icon className="w-4 h-4 shrink-0" />
+                        <span className="label-caps text-[10px]">{m.label}</span>
+                      </button>
+                    );
+                  })}
+                </div>
+
+                <p className="text-xs text-[#44474a] bg-[#f5f3ef] p-4 rounded-[4px] border border-[#121517]/10">
+                  <strong>Frontend Demonstration Notice:</strong> Submitting this form
+                  generates a printable <em>Booking Request Summary</em> and lets you
+                  dispatch it directly to Amit Thakur on WhatsApp ({SITE.phone}). No
+                  online payment is charged here.
+                </p>
+              </div>
+            </div>
+
+            {/* Right 4 Columns: Nocturne Summary Ledger */}
+            <aside className="lg:col-span-4 lg:sticky lg:top-28 bg-[#0d0f11] text-[#f5f3ef] border border-[#262c34] rounded-[8px] p-6 sm:p-7 shadow-nocturne space-y-6">
+              <div className="flex items-center gap-3 pb-4 border-b border-[#262c34]">
+                <div className="relative w-14 h-14 rounded-[6px] overflow-hidden shrink-0">
+                  <Image
+                    src={activePkg.heroImage}
+                    alt={activePkg.title}
+                    fill
+                    sizes="56px"
+                    className="object-cover"
+                  />
+                </div>
+                <div>
+                  <p className="label-caps text-[9px] text-[#e0aa3e]">
+                    {activePkg.duration}
+                  </p>
+                  <h3 className="font-editorial text-xl text-[#f5f3ef]">
+                    {activePkg.title}
+                  </h3>
+                </div>
+              </div>
+
+              <div className="space-y-3 text-sm border-b border-[#262c34] pb-5">
+                <div className="flex justify-between gap-2">
+                  <span className="text-[#a9adb5]">Tier / Category</span>
+                  <span className="text-right font-medium">
+                    {activeTier ? activeTier.label : activePkg.category}
+                  </span>
+                </div>
+                <div className="flex justify-between gap-2">
+                  <span className="text-[#a9adb5]">Vehicle</span>
+                  <span className="text-right font-medium">
+                    {activeTier
+                      ? activeTier.vehicle
+                      : FLEET.find((v) => v.id === selectedVehicleId)?.name}
+                  </span>
+                </div>
+                <div className="flex justify-between gap-2">
+                  <span className="text-[#a9adb5]">Travelers</span>
+                  <span className="text-right font-medium">
+                    {adults} Adults{children > 0 ? `, ${children} Child` : ""}
+                    {seniors > 0 ? `, ${seniors} Senior` : ""}
+                  </span>
+                </div>
+                <div className="flex justify-between gap-2">
+                  <span className="text-[#a9adb5]">Highway Tolls &amp; Taxes</span>
+                  <span className="text-[#e0aa3e] label-caps text-[10px]">INCLUDED</span>
+                </div>
+              </div>
+
+              <div>
+                <p className="label-caps text-[10px] text-[#a9adb5]">
+                  Estimated Indicative Tariff
+                </p>
+                <p className="font-editorial text-3xl text-[#e0aa3e] mt-1">
+                  {estimatedTotal
+                    ? `₹${estimatedTotal.toLocaleString("en-IN")}/-`
+                    : "Best Quote on Confirmation"}
+                </p>
+                {activeTier && (
+                  <p className="text-xs text-[#a9adb5] mt-1">
+                    Based on {activeTier.priceFormatted} × {adults} Adults
+                  </p>
+                )}
+              </div>
+
+              <div className="space-y-3">
+                <button
+                  type="submit"
+                  className="w-full inline-flex items-center justify-center gap-2 py-3.5 rounded-[4px] bg-[#e0aa3e] hover:bg-[#eec061] text-[#121517] label-caps font-semibold transition-colors"
+                >
+                  Generate Booking Request
+                  <ArrowRight className="w-4 h-4" />
+                </button>
+
+                <a
+                  href={getWhatsAppUrl(
+                    `Jai Mata Di! I am interested in ${activePkg.title} for ${adults} adults on ${travelDate || "upcoming dates"}.`
+                  )}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="w-full inline-flex items-center justify-center gap-2 py-3 rounded-[4px] border border-[#25d366]/60 text-[#25d366] hover:bg-[#25d366] hover:text-[#121517] label-caps text-[10px] font-semibold transition-colors"
+                >
+                  <MessageCircle className="w-4 h-4" />
+                  Consult on WhatsApp
+                </a>
+              </div>
+
+              <div className="pt-4 border-t border-[#262c34] space-y-2 text-[11px] text-[#a9adb5]">
+                <p className="flex items-center gap-2">
+                  <ShieldCheck className="w-3.5 h-3.5 text-[#e0aa3e]" />
+                  Direct Katra Desk: {SITE.proprietor} ({SITE.phone})
+                </p>
+                <p className="flex items-center gap-2">
+                  <Check className="w-3.5 h-3.5 text-[#e0aa3e]" />
+                  Frontend Demonstration • No Card Charged
+                </p>
+              </div>
+            </aside>
+          </form>
+        </div>
+      </section>
+    </div>
+  );
+}
+
+export default function BookingCheckoutClient() {
+  return (
+    <Suspense
+      fallback={
+        <div className="min-h-[60vh] flex items-center justify-center bg-[#fbf9f5]">
+          <p className="label-caps text-[#725b38]">Loading Booking Request Desk...</p>
+        </div>
+      }
+    >
+      <BookingCheckoutInner />
+    </Suspense>
+  );
+}

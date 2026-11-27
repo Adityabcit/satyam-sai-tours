@@ -1,0 +1,335 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-serif: var(--font-bodoni), "Bodoni Moda", Georgia, serif;
+  --font-sans: var(--font-manrope), "Manrope", system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-space-grotesk), "Space Grotesk", monospace;
+}
+
+/* ==========================================================================
+   ALPINE ATELIER (Default Light Mode) & ALPINE ATELIER NOCTURNE (Dark Mode)
+   ========================================================================== */
+:root {
+  color-scheme: light;
+  --bg-page: #fbf9f5;
+  --bg-surface: #ffffff;
+  --bg-surface-low: #f5f3ef;
+  --bg-surface-high: #eae8e4;
+  --text-primary: #1b1c1a;
+  --text-secondary: #44474a;
+  --text-muted: #75777a;
+  --border-hairline: rgba(18, 21, 23, 0.1);
+  --accent-gold: #725b38;
+  --accent-gold-bright: #c5a880;
+  --btn-primary-bg: #121517;
+  --btn-primary-text: #ffffff;
+  --whatsapp-green: #25d366;
+}
+
+html.dark {
+  color-scheme: dark;
+  --bg-page: #0d0f11;
+  --bg-surface: #171a1e;
+  --bg-surface-low: #121518;
+  --bg-surface-high: #1d2126;
+  --text-primary: #f5f3ef;
+  --text-secondary: #a9adb5;
+  --text-muted: #6c727d;
+  --border-hairline: rgba(255, 255, 255, 0.1);
+  --accent-gold: #e0aa3e;
+  --accent-gold-bright: #e0aa3e;
+  --btn-primary-bg: #e0aa3e;
+  --btn-primary-text: #121517;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg-page);
+  color: var(--text-primary);
+}
+
+body {
+  background-color: var(--bg-page);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+/* Theme-aware Surface & Text Utilities */
+.theme-page {
+  background-color: var(--bg-page);
+  color: var(--text-primary);
+}
+
+.theme-surface {
+  background-color: var(--bg-surface);
+  color: var(--text-primary);
+  border-color: var(--border-hairline);
+}
+
+.theme-surface-low {
+  background-color: var(--bg-surface-low);
+  color: var(--text-primary);
+  border-color: var(--border-hairline);
+}
+
+.theme-text-muted {
+  color: var(--text-secondary);
+}
+
+.theme-gold {
+  color: var(--accent-gold);
+}
+
+.theme-border {
+  border-color: var(--border-hairline);
+}
+
+/* Dark-mode overrides for Tailwind hardcoded light classes so every page transitions seamlessly */
+html.dark .bg-\[\#fbf9f5\] {
+  background-color: #0d0f11 !important;
+  color: #f5f3ef;
+}
+html.dark .hover\:bg-\[\#fbf9f5\]:hover {
+  background-color: #1d2126 !important;
+}
+html.dark .bg-\[\#fbf9f5\]\/95 {
+  background-color: rgba(13, 15, 17, 0.94) !important;
+}
+html.dark .bg-white {
+  background-color: #171a1e !important;
+  color: #f5f3ef;
+}
+html.dark .bg-\[\#f5f3ef\] {
+  background-color: #121518 !important;
+  color: #f5f3ef;
+}
+html.dark .bg-\[\#f0eeea\] {
+  background-color: #181b1f !important;
+  color: #f5f3ef;
+}
+html.dark .bg-\[\#eae8e4\] {
+  background-color: #1d2126 !important;
+}
+html.dark .text-\[\#121517\],
+html.dark .text-\[\#1b1c1a\] {
+  color: #f5f3ef !important;
+}
+html.dark .bg-\[\#e0aa3e\],
+html.dark .bg-\[\#25d366\] {
+  color: #121517 !important;
+}
+html.dark .bg-\[\#e0aa3e\] .text-\[\#121517\],
+html.dark .bg-\[\#25d366\] .text-\[\#121517\] {
+  color: #121517 !important;
+}
+html.dark .text-\[\#44474a\] {
+  color: #a9adb5 !important;
+}
+html.dark .text-\[\#75777a\] {
+  color: #8b919b !important;
+}
+html.dark .text-\[\#725b38\] {
+  color: #e0aa3e !important;
+}
+html.dark .border-\[\#121517\]\/10,
+html.dark .border-\[\#121517\]\/15,
+html.dark .border-\[\#121517\]\/20,
+html.dark .border-\[\#121517\]\/8,
+html.dark .border-\[\#121517\]\/6 {
+  border-color: rgba(255, 255, 255, 0.1) !important;
+}
+html.dark .bg-\[\#121517\].text-white {
+  background-color: #e0aa3e !important;
+  color: #121517 !important;
+}
+html.dark input,
+html.dark select,
+html.dark textarea {
+  background-color: #121518 !important;
+  color: #f5f3ef !important;
+  border-color: #3d444e !important;
+}
+
+input,
+textarea {
+  caret-color: #c5a880;
+}
+
+html.dark input,
+html.dark textarea {
+  caret-color: #e0aa3e;
+}
+
+/* View Transitions Circular Wipe (inspired by clamp.gen.adityasharma.site) */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+::view-transition-old(root) {
+  z-index: 1;
+}
+::view-transition-new(root) {
+  z-index: 9998;
+}
+
+/* Editorial Typography Utilities */
+.font-editorial {
+  font-family: var(--font-serif);
+}
+
+.label-caps {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 16px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+.label-md {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 18px;
+  letter-spacing: 0.04em;
+}
+
+/* Ambient Daylight / Nocturne Shadow */
+.shadow-atelier {
+  box-shadow: 0 16px 40px -12px rgba(18, 21, 23, 0.06), 0 2px 6px 0 rgba(18, 21, 23, 0.02);
+}
+
+html.dark .shadow-atelier {
+  box-shadow: 0 16px 40px -10px rgba(0, 0, 0, 0.55), 0 0 1px 1px rgba(224, 170, 62, 0.08);
+}
+
+.shadow-nocturne {
+  box-shadow: 0 16px 40px -10px rgba(0, 0, 0, 0.65), 0 0 1px 1px rgba(224, 170, 62, 0.12);
+}
+
+/* Refined Card & Image Hover Effects */
+.atelier-card {
+  transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 0.35s ease,
+    box-shadow 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.atelier-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(224, 170, 62, 0.55) !important;
+  box-shadow: 0 22px 48px -14px rgba(18, 21, 23, 0.14);
+}
+html.dark .atelier-card:hover {
+  box-shadow: 0 22px 48px -14px rgba(0, 0, 0, 0.75), 0 0 0 1px rgba(224, 170, 62, 0.25);
+}
+
+/* Custom Scrollbars & Themed Dropdowns */
+html {
+  scrollbar-width: thin;
+  scrollbar-color: #c5a880 #f0eeea;
+}
+
+html.dark {
+  scrollbar-color: #e0aa3e #121518;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f0eeea;
+}
+
+html.dark ::-webkit-scrollbar-track {
+  background: #0d0f11;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #c5a880;
+  border-radius: 9999px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+
+html.dark ::-webkit-scrollbar-thumb {
+  background: #e0aa3e;
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #725b38;
+}
+
+html.dark ::-webkit-scrollbar-thumb:hover {
+  background: #eec061;
+}
+
+/* Native Select & Option Styling to Match Alpine Atelier / Nocturne */
+select {
+  cursor: pointer;
+  color-scheme: light;
+}
+
+html.dark select,
+html.dark input[type="date"] {
+  color-scheme: dark;
+}
+
+select option {
+  background-color: #fbf9f5;
+  color: #121517;
+  padding: 10px 12px;
+}
+
+html.dark select option,
+.bg-\[\#0d0f11\] select option {
+  background-color: #171a1e;
+  color: #f5f3ef;
+}
+
+/* Hide native OS cursor on desktop when CustomCursor is active */
+@media (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  html,
+  body,
+  a,
+  button,
+  input,
+  select,
+  textarea,
+  label,
+  [role="button"] {
+    cursor: none !important;
+  }
+}
+
+/* Reduced Motion Safety */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0s !important;
+  }
+}
+
+/* Print Styles for Confirmation Voucher */
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+}
