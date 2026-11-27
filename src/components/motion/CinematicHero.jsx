@@ -325,13 +325,14 @@ export default function CinematicHero() {
             className="absolute inset-0 w-full h-full z-[14]"
           />
 
-          {/* Subtle Cinematic Scrims (no top line, crisp contrast) */}
-          <div className="absolute inset-0 bg-gradient-to-b from-[#08090a]/30 via-transparent to-[#08090a]/88 z-10" />
+          {/* Subtle Cinematic Scrims (high-contrast text legibility over sunlit snow) */}
+          <div className="absolute inset-0 bg-gradient-to-t from-[#08090a]/92 via-[#08090a]/35 to-[#08090a]/30 z-10" />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#08090a]/80 via-[#08090a]/35 to-transparent z-10" />
           <div
             className="absolute inset-0 z-10"
             style={{
               background:
-                "radial-gradient(120% 90% at 50% 45%, transparent 58%, rgba(8, 9, 10, 0.42) 100%)",
+                "radial-gradient(120% 90% at 50% 45%, transparent 55%, rgba(8, 9, 10, 0.48) 100%)",
             }}
           />
         </div>
@@ -401,10 +402,10 @@ export default function CinematicHero() {
             </div>
           </div>
 
-          {/* Scroll-Linked Gondola Altitude Gauge */}
+          {/* Scroll-Linked Gondola Altitude Gauge (spaced clear of bottom-right WhatsApp pill) */}
           <div
             data-hero-reveal
-            className="hidden lg:flex items-center gap-4 p-4 rounded-[8px] bg-[#0d0f11]/70 backdrop-blur-md border border-white/15 shrink-0"
+            className="hidden lg:flex items-center gap-4 p-4 lg:mb-24 rounded-[8px] bg-[#0d0f11]/75 backdrop-blur-md border border-white/15 shrink-0"
           >
             <div className="w-[3px] h-16 rounded-full bg-white/20 relative overflow-hidden">
               <div

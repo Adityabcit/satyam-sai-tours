@@ -1,9 +1,10 @@
 "use client";
 
-import { useState, useMemo, Suspense } from "react";
+import { useState, useMemo, useEffect, useRef, Suspense } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import Image from "next/image";
 import Link from "next/link";
+import gsap from "gsap";
 import {
   Check,
   AlertCircle,
@@ -21,6 +22,7 @@ import { FLEET } from "@/data/fleet";
 import { SITE, getWhatsAppUrl } from "@/data/site";
 import CustomSelect from "@/components/ui/CustomSelect";
 import CustomDatePicker from "@/components/ui/CustomDatePicker";
+import CustomNumberInput from "@/components/ui/CustomNumberInput";
 
 const ADD_ONS = [
   {
@@ -94,6 +96,75 @@ function BookingCheckoutInner() {
     if (!activeTier) return null;
     return activeTier.price * Number(adults || 1);
   }, [activeTier, adults]);
+
+  const asideRef = useRef(null);
+  const tariffRef = useRef(null);
+  const counterObjRef = useRef({ val: estimatedTotal || 0 });
+  const hasMountedPreviewRef = useRef(false);
+  const [displayTotal, setDisplayTotal] = useState(estimatedTotal);
+
+  // Smooth GSAP number counter + tariff pulse when plan or travelers change
+  useEffect(() => {
+    if (estimatedTotal === null) {
+      setDisplayTotal(null);
+      return;
+    }
+
+    const prefersReduced =
+      typeof window !== "undefined" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    if (!hasMountedPreviewRef.current || prefersReduced) {
+      counterObjRef.current.val = estimatedTotal;
+      setDisplayTotal(estimatedTotal);
+      return;
+    }
+
+    const tween = gsap.to(counterObjRef.current, {
+      val: estimatedTotal,
+      duration: 0.55,
+      ease: "power3.out",
+      onUpdate: () => setDisplayTotal(Math.round(counterObjRef.current.val)),
+    });
+
+    if (tariffRef.current) {
+      gsap.fromTo(
+        tariffRef.current,
+        { scale: 1.05, y: 4 },
+        { scale: 1, y: 0, duration: 0.42, ease: "power3.out", overwrite: "auto" }
+      );
+    }
+
+    return () => tween.kill();
+  }, [estimatedTotal]);
+
+  // GSAP stagger transition on preview dossier text & thumbnail when plan/tier/travelers update
+  useEffect(() => {
+    if (!hasMountedPreviewRef.current) {
+      hasMountedPreviewRef.current = true;
+      return;
+    }
+    const prefersReduced =
+      typeof window !== "undefined" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (prefersReduced || !asideRef.current) return;
+
+    const items = asideRef.current.querySelectorAll("[data-preview-item]");
+    if (!items.length) return;
+
+    gsap.fromTo(
+      items,
+      { y: 8, opacity: 0.25 },
+      {
+        y: 0,
+        opacity: 1,
+        duration: 0.36,
+        stagger: 0.04,
+        ease: "power3.out",
+        overwrite: "auto",
+      }
+    );
+  }, [selectedPkgSlug, selectedTierId, selectedVehicleId, adults, children, seniors]);
 
   const toggleAddOn = (id) => {
     setSelectedAddOns((prev) =>
@@ -274,65 +345,59 @@ function BookingCheckoutInner() {
                     <label htmlFor="bk-vehicle" className="block label-caps text-[10px] text-[#44474a] mb-2">
                       Preferred Mountain Vehicle
                     </label>
-                    <select
+                    <CustomSelect
                       id="bk-vehicle"
                       value={selectedVehicleId}
-                      onChange={(e) => setSelectedVehicleId(e.target.value)}
-                      className="w-full h-12 px-4 rounded-[4px] bg-[#fbf9f5] border border-[#121517]/20 focus:border-[#121517] focus:outline-none text-sm text-[#121517]"
-                    >
-                      {FLEET.map((v) => (
-                        <option key={v.id} value={v.id}>
-                          {v.name} ({v.capacity})
-                        </option>
-                      ))}
-                    </select>
+                      onChange={(val) => setSelectedVehicleId(val)}
+                      options={FLEET.map((v) => ({
+                        value: v.id,
+                        label: `${v.name} (${v.capacity})`,
+                      }))}
+                    />
                   </div>
                 )}
 
-                <div className="grid grid-cols-1 sm:grid-cols-4 gap-4">
-                  <div className="sm:col-span-1">
+                <div className="grid grid-cols-1 sm:grid-cols-12 gap-4">
+                  <div className="sm:col-span-2">
                     <label htmlFor="bk-adults" className="block label-caps text-[10px] text-[#44474a] mb-2">
-                      Adults (12+ yrs)
+                      Adults (12+)
                     </label>
-                    <input
+                    <CustomNumberInput
                       id="bk-adults"
-                      type="number"
+                      ariaLabel="Adults"
                       min={1}
                       max={45}
                       value={adults}
-                      onChange={(e) => setAdults(Math.max(1, Number(e.target.value)))}
-                      className="w-full h-12 px-4 rounded-[4px] bg-[#fbf9f5] border border-[#121517]/20 text-sm text-[#121517]"
+                      onChange={(val) => setAdults(val)}
                     />
                   </div>
-                  <div className="sm:col-span-1">
+                  <div className="sm:col-span-2">
                     <label htmlFor="bk-children" className="block label-caps text-[10px] text-[#44474a] mb-2">
-                      Children (&lt;12 yrs)
+                      Child (&lt;12)
                     </label>
-                    <input
+                    <CustomNumberInput
                       id="bk-children"
-                      type="number"
+                      ariaLabel="Children"
                       min={0}
                       max={20}
                       value={children}
-                      onChange={(e) => setChildren(Math.max(0, Number(e.target.value)))}
-                      className="w-full h-12 px-4 rounded-[4px] bg-[#fbf9f5] border border-[#121517]/20 text-sm text-[#121517]"
+                      onChange={(val) => setChildren(val)}
                     />
                   </div>
-                  <div className="sm:col-span-1">
+                  <div className="sm:col-span-2">
                     <label htmlFor="bk-seniors" className="block label-caps text-[10px] text-[#44474a] mb-2">
-                      Seniors (60+ yrs)
+                      Seniors (60+)
                     </label>
-                    <input
+                    <CustomNumberInput
                       id="bk-seniors"
-                      type="number"
+                      ariaLabel="Seniors"
                       min={0}
                       max={20}
                       value={seniors}
-                      onChange={(e) => setSeniors(Math.max(0, Number(e.target.value)))}
-                      className="w-full h-12 px-4 rounded-[4px] bg-[#fbf9f5] border border-[#121517]/20 text-sm text-[#121517]"
+                      onChange={(val) => setSeniors(val)}
                     />
                   </div>
-                  <div className="sm:col-span-1">
+                  <div className="sm:col-span-6">
                     <label htmlFor="bk-pickup" className="block label-caps text-[10px] text-[#44474a] mb-2">
                       Pickup Hub
                     </label>
@@ -535,8 +600,11 @@ function BookingCheckoutInner() {
             </div>
 
             {/* Right 4 Columns: Nocturne Summary Ledger */}
-            <aside className="lg:col-span-4 lg:sticky lg:top-28 bg-[#0d0f11] text-[#f5f3ef] border border-[#262c34] rounded-[8px] p-6 sm:p-7 shadow-nocturne space-y-6">
-              <div className="flex items-center gap-3 pb-4 border-b border-[#262c34]">
+            <aside
+              ref={asideRef}
+              className="lg:col-span-4 lg:sticky lg:top-28 mb-20 lg:mb-20 bg-[#0d0f11] text-[#f5f3ef] border border-[#262c34] rounded-[8px] p-6 sm:p-7 shadow-nocturne space-y-6"
+            >
+              <div data-preview-item className="flex items-center gap-3 pb-4 border-b border-[#262c34]">
                 <div className="relative w-14 h-14 rounded-[6px] overflow-hidden shrink-0">
                   <Image
                     src={activePkg.heroImage}
@@ -557,13 +625,13 @@ function BookingCheckoutInner() {
               </div>
 
               <div className="space-y-3 text-sm border-b border-[#262c34] pb-5">
-                <div className="flex justify-between gap-2">
+                <div data-preview-item className="flex justify-between gap-2">
                   <span className="text-[#a9adb5]">Tier / Category</span>
                   <span className="text-right font-medium">
                     {activeTier ? activeTier.label : activePkg.category}
                   </span>
                 </div>
-                <div className="flex justify-between gap-2">
+                <div data-preview-item className="flex justify-between gap-2">
                   <span className="text-[#a9adb5]">Vehicle</span>
                   <span className="text-right font-medium">
                     {activeTier
@@ -571,9 +639,9 @@ function BookingCheckoutInner() {
                       : FLEET.find((v) => v.id === selectedVehicleId)?.name}
                   </span>
                 </div>
-                <div className="flex justify-between gap-2">
+                <div data-preview-item className="flex justify-between gap-2">
                   <span className="text-[#a9adb5]">Travelers</span>
-                  <span className="text-right font-medium">
+                  <span className="text-right font-medium tabular-nums">
                     {adults} Adults{children > 0 ? `, ${children} Child` : ""}
                     {seniors > 0 ? `, ${seniors} Senior` : ""}
                   </span>
@@ -588,13 +656,16 @@ function BookingCheckoutInner() {
                 <p className="label-caps text-[10px] text-[#a9adb5]">
                   Estimated Indicative Tariff
                 </p>
-                <p className="font-editorial text-3xl text-[#e0aa3e] mt-1">
-                  {estimatedTotal
-                    ? `₹${estimatedTotal.toLocaleString("en-IN")}/-`
+                <p
+                  ref={tariffRef}
+                  className="font-editorial text-3xl text-[#e0aa3e] mt-1 tabular-nums origin-left"
+                >
+                  {displayTotal !== null
+                    ? `₹${displayTotal.toLocaleString("en-IN")}/-`
                     : "Best Quote on Confirmation"}
                 </p>
                 {activeTier && (
-                  <p className="text-xs text-[#a9adb5] mt-1">
+                  <p data-preview-item className="text-xs text-[#a9adb5] mt-1 tabular-nums">
                     Based on {activeTier.priceFormatted} × {adults} Adults
                   </p>
                 )}

@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
+import { usePathname } from "next/navigation";
 import gsap from "gsap";
 import {
   Phone,
@@ -37,6 +38,7 @@ const WHATSAPP_TOPICS = [
 ];
 
 export default function StickyConciergeBar() {
+  const pathname = usePathname();
   const [waOpen, setWaOpen] = useState(false);
   const drawerRef = useRef(null);
 
@@ -48,6 +50,10 @@ export default function StickyConciergeBar() {
       { y: 0, opacity: 1, scale: 1, duration: 0.35, ease: "power3.out" }
     );
   }, [waOpen]);
+
+  if (pathname?.startsWith("/booking")) {
+    return null;
+  }
 
   return (
     <div className="fixed bottom-5 right-5 z-40 no-print flex flex-col items-end gap-3">

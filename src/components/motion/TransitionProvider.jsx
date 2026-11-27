@@ -1,6 +1,13 @@
 "use client";
 
-import { createContext, useContext, useEffect, useRef, useCallback } from "react";
+import {
+  createContext,
+  useContext,
+  useEffect,
+  useRef,
+  useState,
+  useCallback,
+} from "react";
 import { usePathname, useRouter } from "next/navigation";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -21,20 +28,26 @@ export default function TransitionProvider({ children }) {
   const router = useRouter();
   const pathname = usePathname();
 
-  // Multi-panel shutter refs (pure animation — no logo/text overlay on route change)
+  // 5-panel architectural shutter + horizon gold hairline
   const overlayWrapRef = useRef(null);
   const shutterRefs = useRef([]);
+  const horizonLineRef = useRef(null);
+  const contentWrapRef = useRef(null);
 
-  // Preloader refs (Clean Editorial Curtain + Masked Typography Reveal)
+  // Smart Preloader refs
   const preloaderRef = useRef(null);
-  const preLineRef = useRef(null);
-  const preTitleRef = useRef(null);
+  const preColsRef = useRef([]);
+  const preRidgeRef = useRef(null);
   const preSubRef = useRef(null);
+  const preTitleRef = useRef(null);
+  const preBarRef = useRef(null);
+  const preTextGroupRef = useRef(null);
+  const [prePercent, setPrePercent] = useState(0);
 
   const isTransitioningRef = useRef(false);
   const safetyTimerRef = useRef(null);
 
-  // Initial Site Loading Preloader (once per session)
+  // Smart GSAP Site Loader (runs once per session)
   useEffect(() => {
     const preloader = preloaderRef.current;
     if (!preloader) return;
@@ -45,7 +58,7 @@ export default function TransitionProvider({ children }) {
 
     let alreadyShown = false;
     try {
-      alreadyShown = sessionStorage.getItem("satyam_preloader_v6") === "1";
+      alreadyShown = sessionStorage.getItem("satyam_preloader_v7") === "1";
     } catch {
       alreadyShown = false;
     }
@@ -56,9 +69,18 @@ export default function TransitionProvider({ children }) {
     }
 
     try {
-      sessionStorage.setItem("satyam_preloader_v6", "1");
+      sessionStorage.setItem("satyam_preloader_v7", "1");
     } catch {
       // ignore
+    }
+
+    const cols = preColsRef.current.filter(Boolean);
+    const ridge = preRidgeRef.current;
+    const progressObj = { pct: 0 };
+
+    if (ridge) {
+      const len = ridge.getTotalLength ? ridge.getTotalLength() : 320;
+      gsap.set(ridge, { strokeDasharray: len, strokeDashoffset: len });
     }
 
     const tl = gsap.timeline({
@@ -68,31 +90,64 @@ export default function TransitionProvider({ children }) {
       },
     });
 
+    // Stage 1: Draw Himalayan ridge + count 0 -> 100% + masked typography
+    tl.to(
+      progressObj,
+      {
+        pct: 100,
+        duration: 0.72,
+        ease: "power2.inOut",
+        onUpdate: () => setPrePercent(Math.round(progressObj.pct)),
+      },
+      0
+    )
+      .to(
+        preBarRef.current,
+        { scaleX: 1, duration: 0.72, ease: "power2.inOut" },
+        0
+      );
+
+    if (ridge) {
+      tl.to(
+        ridge,
+        { strokeDashoffset: 0, duration: 0.68, ease: "power3.inOut" },
+        0.04
+      );
+    }
+
     tl.fromTo(
       [preSubRef.current, preTitleRef.current],
-      { yPercent: 110, opacity: 0 },
-      { yPercent: 0, opacity: 1, duration: 0.55, stagger: 0.08, ease: "power4.out" }
+      { yPercent: 115, opacity: 0 },
+      {
+        yPercent: 0,
+        opacity: 1,
+        duration: 0.52,
+        stagger: 0.08,
+        ease: "power4.out",
+      },
+      0.08
     )
-      .fromTo(
-        preLineRef.current,
-        { scaleX: 0 },
-        { scaleX: 1, duration: 0.55, ease: "power3.inOut" },
-        0.15
+      // Stage 2: Cleanly tuck typography & split 5-column curtain open
+      .to(
+        [preTextGroupRef.current, preBarRef.current],
+        { y: -18, opacity: 0, duration: 0.24, ease: "power2.in" },
+        "+=0.08"
       )
       .to(
-        [preSubRef.current, preTitleRef.current, preLineRef.current],
-        { yPercent: -40, opacity: 0, duration: 0.25, ease: "power2.in" },
-        "+=0.12"
-      )
-      .to(
-        preloader,
-        { yPercent: -100, duration: 0.58, ease: "power4.inOut" },
-        "-=0.05"
+        cols,
+        {
+          yPercent: -100,
+          duration: 0.52,
+          stagger: { amount: 0.14, from: "center" },
+          ease: "power4.inOut",
+          force3D: true,
+        },
+        "-=0.06"
       );
 
     const fallback = setTimeout(() => {
       gsap.set(preloader, { display: "none" });
-    }, 2200);
+    }, 2400);
 
     return () => {
       clearTimeout(fallback);
@@ -107,6 +162,9 @@ export default function TransitionProvider({ children }) {
     }
     const wrap = overlayWrapRef.current;
     const panels = shutterRefs.current.filter(Boolean);
+    const horizon = horizonLineRef.current;
+    const content = contentWrapRef.current;
+
     if (!wrap || !panels.length) {
       isTransitioningRef.current = false;
       return;
@@ -123,21 +181,49 @@ export default function TransitionProvider({ children }) {
       return;
     }
 
-    gsap.killTweensOf([wrap, ...panels]);
+    gsap.killTweensOf([wrap, ...panels, horizon, content]);
 
-    gsap.to(panels, {
-      yPercent: -100,
-      duration: 0.36,
-      stagger: { amount: 0.08, from: "end" },
-      ease: "power3.out",
-      force3D: true,
-      overwrite: "auto",
+    const exitTl = gsap.timeline({
       onComplete: () => {
         gsap.set(wrap, { pointerEvents: "none", autoAlpha: 0 });
         isTransitioningRef.current = false;
         ScrollTrigger.refresh();
       },
     });
+
+    if (horizon) {
+      exitTl.to(
+        horizon,
+        {
+          scaleX: 0,
+          transformOrigin: "right center",
+          duration: 0.22,
+          ease: "power3.in",
+        },
+        0
+      );
+    }
+
+    exitTl.to(
+      panels,
+      {
+        yPercent: -100,
+        duration: 0.4,
+        stagger: { amount: 0.11, from: "edges" },
+        ease: "power4.inOut",
+        force3D: true,
+      },
+      0.04
+    );
+
+    if (content) {
+      exitTl.fromTo(
+        content,
+        { y: 14, opacity: 0.88 },
+        { y: 0, opacity: 1, duration: 0.42, ease: "power3.out", clearProps: "transform,opacity" },
+        0.12
+      );
+    }
   }, []);
 
   const navigateWithTransition = useCallback(
@@ -156,6 +242,7 @@ export default function TransitionProvider({ children }) {
 
       const wrap = overlayWrapRef.current;
       const panels = shutterRefs.current.filter(Boolean);
+      const horizon = horizonLineRef.current;
 
       if (prefersReduced || !wrap || !panels.length || isTransitioningRef.current) {
         router.push(href);
@@ -168,22 +255,33 @@ export default function TransitionProvider({ children }) {
       if (safetyTimerRef.current) clearTimeout(safetyTimerRef.current);
       safetyTimerRef.current = setTimeout(() => {
         clearCurtain();
-      }, 1100);
+      }, 1050);
 
-      gsap.killTweensOf([wrap, ...panels]);
+      gsap.killTweensOf([wrap, ...panels, horizon]);
       gsap.set(wrap, { autoAlpha: 1, pointerEvents: "all" });
       gsap.set(panels, { yPercent: 100 });
+      if (horizon) {
+        gsap.set(horizon, { scaleX: 0, transformOrigin: "left center" });
+      }
 
-      // Start route navigation immediately in parallel with fast shutter sweep
+      // Parallel navigation + fast staggered center-out shutter cover
       router.push(href);
 
       gsap.to(panels, {
         yPercent: 0,
-        duration: 0.22,
-        stagger: { amount: 0.05, from: "start" },
-        ease: "power3.out",
+        duration: 0.24,
+        stagger: { amount: 0.07, from: "center" },
+        ease: "power4.out",
         force3D: true,
       });
+
+      if (horizon) {
+        gsap.to(horizon, {
+          scaleX: 1,
+          duration: 0.24,
+          ease: "power3.inOut",
+        });
+      }
     },
     [pathname, router, clearCurtain]
   );
@@ -238,35 +336,73 @@ export default function TransitionProvider({ children }) {
 
   return (
     <TransitionContext.Provider value={{ navigateWithTransition }}>
-      {children}
+      <div ref={contentWrapRef}>{children}</div>
 
-      {/* Clean Architectural Typography Curtain Preloader */}
+      {/* Smart Architectural GSAP Site Loader (5-Column Split Exit) */}
       <div
         ref={preloaderRef}
         aria-hidden="true"
-        className="fixed inset-0 z-[10001] bg-[#0d0f11] flex flex-col items-center justify-center px-6 text-center pointer-events-all select-none overflow-hidden"
+        className="fixed inset-0 z-[10001] pointer-events-all select-none overflow-hidden"
       >
-        <div className="overflow-hidden mb-2">
-          <p ref={preSubRef} className="label-caps text-[10px] text-[#e0aa3e]">
-            अतिथि देवो भव: • Katra &amp; Kashmir
-          </p>
+        <div className="absolute inset-0 grid grid-cols-5">
+          {SHUTTER_COLS.map((col) => (
+            <div
+              key={col}
+              ref={(el) => {
+                preColsRef.current[col] = el;
+              }}
+              className="h-full bg-[#0a0c0e] border-b-2 border-b-[#e0aa3e] border-r border-r-white/[0.04] last:border-r-0"
+            />
+          ))}
         </div>
-        <div className="overflow-hidden">
-          <p
-            ref={preTitleRef}
-            className="font-editorial text-4xl sm:text-6xl text-[#f5f3ef] tracking-tight"
-          >
-            Satyam Sai <span className="italic text-[#e0aa3e]">Tour &amp; Travels</span>
-          </p>
-        </div>
+
         <div
-          ref={preLineRef}
+          ref={preTextGroupRef}
+          className="relative z-10 h-full flex flex-col items-center justify-center px-6 text-center"
+        >
+          {/* Drawn Himalayan Ridge Crest */}
+          <svg
+            viewBox="0 0 220 46"
+            className="w-40 sm:w-48 h-10 mb-5 text-[#e0aa3e]"
+            fill="none"
+          >
+            <path
+              ref={preRidgeRef}
+              d="M6 40 L48 16 L76 28 L112 6 L146 27 L174 14 L214 40"
+              stroke="currentColor"
+              strokeWidth="1.6"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+          </svg>
+
+          <div className="overflow-hidden mb-2">
+            <p ref={preSubRef} className="label-caps text-[10px] text-[#e0aa3e]">
+              अतिथि देवो भव: • Katra &amp; Kashmir
+            </p>
+          </div>
+          <div className="overflow-hidden">
+            <p
+              ref={preTitleRef}
+              className="font-editorial text-4xl sm:text-6xl text-[#f5f3ef] tracking-tight"
+            >
+              Satyam Sai <span className="italic text-[#e0aa3e]">Tour &amp; Travels</span>
+            </p>
+          </div>
+
+          <p className="mt-5 label-caps text-[10px] text-[#a9adb5] tabular-nums">
+            Preparing Alpine Dossier • {String(prePercent).padStart(3, "0")}%
+          </p>
+        </div>
+
+        <div
+          ref={preBarRef}
           style={{ transform: "scaleX(0)" }}
-          className="absolute bottom-0 left-0 right-0 h-[2px] bg-[#e0aa3e] origin-left"
+          className="absolute bottom-0 left-0 right-0 h-[2px] bg-[#e0aa3e] origin-left z-20"
         />
       </div>
 
-      {/* Pure 5-Panel Staggered Route Transition (No Lingering Logo/Text) */}
+      {/* 5-Column Staggered GSAP Route Transition Curtain */}
       <div
         ref={overlayWrapRef}
         aria-hidden="true"
@@ -281,10 +417,15 @@ export default function TransitionProvider({ children }) {
                 shutterRefs.current[col] = el;
               }}
               style={{ transform: "translateY(-100%)" }}
-              className="h-full bg-[#0d0f11] border-t-2 border-t-[#e0aa3e] border-b-2 border-b-[#e0aa3e]/50 border-r border-r-white/5 last:border-r-0"
+              className="h-full bg-[#0a0c0e] border-t-2 border-t-[#e0aa3e] border-b-2 border-b-[#e0aa3e]/45 border-r border-r-white/[0.04] last:border-r-0"
             />
           ))}
         </div>
+        <div
+          ref={horizonLineRef}
+          style={{ transform: "scaleX(0)" }}
+          className="absolute top-1/2 left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-[#e0aa3e]/75 to-transparent pointer-events-none"
+        />
       </div>
     </TransitionContext.Provider>
   );

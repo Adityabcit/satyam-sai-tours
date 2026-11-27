@@ -193,7 +193,7 @@ export default function ConfirmationVoucherClient() {
           </div>
 
           {/* Right Nocturne Settlement Summary */}
-          <aside className="lg:col-span-4 bg-[#0d0f11] text-[#f5f3ef] border border-[#262c34] rounded-[8px] p-6 sm:p-7 shadow-nocturne space-y-6">
+          <aside className="lg:col-span-4 mb-20 bg-[#0d0f11] text-[#f5f3ef] border border-[#262c34] rounded-[8px] p-6 sm:p-7 shadow-nocturne space-y-6">
             <div>
               <p className="label-caps text-[10px] text-[#e0aa3e]">
                 Indicative Estimate

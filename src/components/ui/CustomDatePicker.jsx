@@ -15,6 +15,7 @@ export default function CustomDatePicker({
   value,
   onChange,
   variant = "light",
+  darkSurface = false,
   placeholder = "Select departure date",
 }) {
   const [open, setOpen] = useState(false);
@@ -97,7 +98,7 @@ export default function CustomDatePicker({
       })
     : placeholder;
 
-  const isDark = variant === "dark";
+  const isDark = darkSurface || variant === "dark";
 
   return (
     <div ref={wrapRef} className="relative">
@@ -176,12 +177,14 @@ export default function CustomDatePicker({
                   onClick={() => selectDay(day)}
                   className={`h-8 w-full rounded-[4px] text-xs font-medium transition-colors ${
                     isSelected
-                      ? "!bg-[#e0aa3e] !text-[#121517] font-bold"
+                      ? isDark
+                        ? "!bg-[#e0aa3e] !text-[#121517] font-bold"
+                        : "!bg-[#121517] !text-[#e0aa3e] font-bold dark:!bg-[#e0aa3e] dark:!text-[#121517]"
                       : isPast
-                      ? "opacity-25 cursor-not-allowed"
+                      ? "opacity-30 cursor-not-allowed"
                       : isDark
                       ? "!bg-transparent !text-[#f5f3ef] hover:!bg-[#242930] hover:!text-[#e0aa3e]"
-                      : "!bg-transparent !text-[#121517] hover:!bg-[#f5f3ef] hover:!text-[#725b38] dark:!text-[#f5f3ef] dark:hover:!bg-[#242930] dark:hover:!text-[#e0aa3e]"
+                      : "!bg-transparent !text-[#121517] hover:!bg-[#eae8e4] hover:!text-[#121517] dark:!text-[#f5f3ef] dark:hover:!bg-[#242930] dark:hover:!text-[#e0aa3e]"
                   }`}
                 >
                   {day}

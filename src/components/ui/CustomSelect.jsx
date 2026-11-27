@@ -11,6 +11,7 @@ export default function CustomSelect({
   options,
   placeholder = "Select an option",
   variant = "light",
+  darkSurface = false,
 }) {
   const [open, setOpen] = useState(false);
   const wrapRef = useRef(null);
@@ -59,7 +60,7 @@ export default function CustomSelect({
     }
   }, [open]);
 
-  const isDark = variant === "dark";
+  const isDark = darkSurface || variant === "dark";
 
   return (
     <div ref={wrapRef} className="relative">
@@ -111,11 +112,11 @@ export default function CustomSelect({
                 className={`w-full px-4 py-2.5 text-left text-sm flex items-center justify-between gap-2 transition-colors ${
                   isSelected
                     ? isDark
-                      ? "!bg-[#261e0e] !text-[#e0aa3e] font-medium"
-                      : "!bg-[#f5f3ef] !text-[#725b38] font-semibold dark:!bg-[#261e0e] dark:!text-[#e0aa3e]"
+                      ? "!bg-[#261e0e] !text-[#e0aa3e] font-semibold"
+                      : "!bg-[#121517] !text-[#e0aa3e] font-semibold dark:!bg-[#261e0e] dark:!text-[#e0aa3e]"
                     : isDark
                     ? "!bg-transparent !text-[#f5f3ef] hover:!bg-[#242930] hover:!text-[#e0aa3e]"
-                    : "!bg-transparent !text-[#121517] hover:!bg-[#f5f3ef] hover:!text-[#725b38] dark:!text-[#f5f3ef] dark:hover:!bg-[#242930] dark:hover:!text-[#e0aa3e]"
+                    : "!bg-transparent !text-[#121517] hover:!bg-[#eae8e4] hover:!text-[#121517] dark:!text-[#f5f3ef] dark:hover:!bg-[#242930] dark:hover:!text-[#e0aa3e]"
                 }`}
               >
                 <span className="truncate">{optLabel}</span>
