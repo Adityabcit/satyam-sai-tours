@@ -109,12 +109,12 @@ export default function CustomDatePicker({
         aria-expanded={open}
         className={`w-full h-12 px-4 rounded-[4px] border text-sm flex items-center justify-between gap-3 transition-colors ${
           isDark
-            ? "!bg-[#171a1e] !border-[#3d444e] hover:!border-[#e0aa3e] !text-[#f5f3ef]"
-            : "bg-[#fbf9f5] dark:bg-[#121518] border-[#121517]/20 dark:border-[#3d444e] hover:border-[#c5a880] dark:hover:border-[#e0aa3e] text-[#121517] dark:text-[#f5f3ef]"
+            ? "!bg-[#171a1e] !border-[#3d444e] hover:!border-[#dc2626] !text-[#f5f3ef]"
+            : "bg-[#fbf9f5] dark:bg-[#121518] border-[#121517]/20 dark:border-[#3d444e] hover:border-[#dc2626] dark:hover:border-[#dc2626] text-[#121517] dark:text-[#f5f3ef]"
         }`}
       >
         <span className={!value ? "text-[#6c727d]" : ""}>{formattedDisplay}</span>
-        <CalendarIcon className="w-4 h-4 text-[#e0aa3e] shrink-0" />
+        <CalendarIcon className="w-4 h-4 text-[#dc2626] shrink-0" />
       </button>
 
       {open && (
@@ -132,7 +132,7 @@ export default function CustomDatePicker({
               type="button"
               onClick={prevMonth}
               aria-label="Previous month"
-              className="p-1.5 rounded-[4px] hover:bg-[#e0aa3e]/15 transition-colors"
+              className="p-1.5 rounded-[4px] hover:bg-[#dc2626]/15 transition-colors"
             >
               <ChevronLeft className="w-4 h-4" />
             </button>
@@ -143,7 +143,7 @@ export default function CustomDatePicker({
               type="button"
               onClick={nextMonth}
               aria-label="Next month"
-              className="p-1.5 rounded-[4px] hover:bg-[#e0aa3e]/15 transition-colors"
+              className="p-1.5 rounded-[4px] hover:bg-[#dc2626]/15 transition-colors"
             >
               <ChevronRight className="w-4 h-4" />
             </button>
@@ -178,13 +178,13 @@ export default function CustomDatePicker({
                   className={`h-8 w-full rounded-[4px] text-xs font-medium transition-colors ${
                     isSelected
                       ? isDark
-                        ? "!bg-[#e0aa3e] !text-[#121517] font-bold"
-                        : "!bg-[#121517] !text-[#e0aa3e] font-bold dark:!bg-[#e0aa3e] dark:!text-[#121517]"
+                        ? "!bg-[#dc2626] !text-white font-bold"
+                        : "!bg-[#dc2626] !text-white font-bold dark:!bg-[#dc2626] dark:!text-white"
                       : isPast
                       ? "opacity-30 cursor-not-allowed"
                       : isDark
-                      ? "!bg-transparent !text-[#f5f3ef] hover:!bg-[#242930] hover:!text-[#e0aa3e]"
-                      : "!bg-transparent !text-[#121517] hover:!bg-[#eae8e4] hover:!text-[#121517] dark:!text-[#f5f3ef] dark:hover:!bg-[#242930] dark:hover:!text-[#e0aa3e]"
+                      ? "!bg-transparent !text-[#f5f3ef] hover:!bg-[#242930] hover:!text-[#dc2626]"
+                      : "!bg-transparent !text-[#121517] hover:!bg-[#eae8e4] hover:!text-[#121517] dark:!text-[#f5f3ef] dark:hover:!bg-[#242930] dark:hover:!text-[#dc2626]"
                   }`}
                 >
                   {day}

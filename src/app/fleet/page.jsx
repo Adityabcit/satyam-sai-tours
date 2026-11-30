@@ -19,7 +19,7 @@ export default function FleetPage() {
       <section className="py-16 lg:py-24 bg-white border-b border-[#121517]/10">
         <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-16">
           <div className="max-w-3xl space-y-4">
-            <p className="label-caps text-[#725b38]">
+            <p className="label-caps text-[#b91c1c]">
               100% Commercial Yellow-Plate Permitted Fleet
             </p>
             <SplitHeading
@@ -54,7 +54,7 @@ export default function FleetPage() {
                   className="object-cover"
                 />
                 {vehicle.featured && (
-                  <span className="absolute top-4 left-4 px-3 py-1 rounded-[4px] bg-[#0d0f11] text-[#e0aa3e] label-caps text-[10px]">
+                  <span className="absolute top-4 left-4 px-3 py-1 rounded-[4px] bg-[#0d0f11] text-[#dc2626] label-caps text-[10px]">
                     MOST REQUESTED
                   </span>
                 )}
@@ -63,7 +63,7 @@ export default function FleetPage() {
               <div className="lg:col-span-7 p-6 sm:p-8 flex flex-col justify-between gap-6">
                 <div className="space-y-4">
                   <div className="flex flex-wrap items-center justify-between gap-2">
-                    <span className="label-caps text-[10px] text-[#725b38]">
+                    <span className="label-caps text-[10px] text-[#b91c1c]">
                       {vehicle.category}
                     </span>
                     <span className="label-caps text-[10px] text-[#121517] bg-[#f5f3ef] px-3 py-1 rounded-[4px]">
@@ -77,21 +77,21 @@ export default function FleetPage() {
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs text-[#44474a]">
                     <p className="flex items-start gap-2">
-                      <Users className="w-4 h-4 text-[#725b38] shrink-0" />
+                      <Users className="w-4 h-4 text-[#b91c1c] shrink-0" />
                       <span>
                         <strong className="text-[#121517]">Ideal For:</strong>{" "}
                         {vehicle.idealFor}
                       </span>
                     </p>
                     <p className="flex items-start gap-2">
-                      <Briefcase className="w-4 h-4 text-[#725b38] shrink-0" />
+                      <Briefcase className="w-4 h-4 text-[#b91c1c] shrink-0" />
                       <span>
                         <strong className="text-[#121517]">Luggage:</strong>{" "}
                         {vehicle.luggage}
                       </span>
                     </p>
                     <p className="sm:col-span-2 flex items-start gap-2">
-                      <MapPin className="w-4 h-4 text-[#725b38] shrink-0" />
+                      <MapPin className="w-4 h-4 text-[#b91c1c] shrink-0" />
                       <span>
                         <strong className="text-[#121517]">Route Suitability:</strong>{" "}
                         {vehicle.terrain}
@@ -102,13 +102,13 @@ export default function FleetPage() {
                   <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-3 border-t border-[#121517]/8">
                     {vehicle.features.map((feat) => (
                       <li key={feat} className="flex items-start gap-2 text-xs text-[#44474a]">
-                        <Check className="w-3.5 h-3.5 text-[#725b38] shrink-0 mt-0.5" />
+                        <Check className="w-3.5 h-3.5 text-[#b91c1c] shrink-0 mt-0.5" />
                         <span>{feat}</span>
                       </li>
                     ))}
                   </ul>
 
-                  <p className="text-xs text-[#725b38] bg-[#f5f3ef] px-4 py-2.5 rounded-[4px] border border-[#c5a880]/30">
+                  <p className="text-xs text-[#b91c1c] bg-[#f5f3ef] px-4 py-2.5 rounded-[4px] border border-[#dc2626]/30">
                     {vehicle.benchmarkNote}
                   </p>
                 </div>

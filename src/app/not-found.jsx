@@ -6,10 +6,10 @@ export default function NotFound() {
   return (
     <section className="min-h-[75vh] flex items-center justify-center bg-[#fbf9f5] px-5 py-20">
       <div className="max-w-xl w-full text-center space-y-6 border border-[#121517]/10 bg-white p-10 sm:p-14 rounded-[8px] shadow-atelier">
-        <div className="inline-flex items-center justify-center w-14 h-14 rounded-full bg-[#f5f3ef] border border-[#c5a880]/40 text-[#725b38]">
+        <div className="inline-flex items-center justify-center w-14 h-14 rounded-full bg-[#f5f3ef] border border-[#dc2626]/40 text-[#b91c1c]">
           <Compass className="w-6 h-6" />
         </div>
-        <p className="label-caps text-[#725b38]">Route 404 // Trail Not Found</p>
+        <p className="label-caps text-[#b91c1c]">Route 404 // Trail Not Found</p>
         <h1 className="font-editorial text-4xl sm:text-5xl text-[#121517]">
           This mountain path does not exist.
         </h1>

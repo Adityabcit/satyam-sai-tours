@@ -55,7 +55,7 @@ export default function QuickEnquirySection() {
         {/* Top Editorial Header + Direct Proprietor Strip */}
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 pb-8 border-b border-[#121517]/10">
           <div className="max-w-2xl space-y-3">
-            <p className="label-caps text-[#725b38]">
+            <p className="label-caps text-[#b91c1c]">
               Bespoke Expedition Builder • Katra Ground Desk
             </p>
             <SplitHeading
@@ -71,7 +71,7 @@ export default function QuickEnquirySection() {
           </div>
 
           <div className="flex flex-wrap items-center gap-4 p-4 rounded-[8px] bg-white border border-[#121517]/10 shadow-atelier shrink-0">
-            <div className="relative w-12 h-12 rounded-full overflow-hidden border border-[#c5a880] shrink-0">
+            <div className="relative w-12 h-12 rounded-full overflow-hidden border border-[#dc2626] shrink-0">
               <Image
                 src="/images/amit-thakur.jpg"
                 alt={SITE.proprietor}
@@ -81,7 +81,7 @@ export default function QuickEnquirySection() {
               />
             </div>
             <div className="pr-2">
-              <p className="label-caps text-[9px] text-[#725b38]">
+              <p className="label-caps text-[9px] text-[#b91c1c]">
                 Direct Proprietor
               </p>
               <p className="font-editorial text-lg text-[#121517] leading-tight">
@@ -89,7 +89,7 @@ export default function QuickEnquirySection() {
               </p>
               <a
                 href={SITE.telHref}
-                className="text-xs font-semibold text-[#44474a] hover:text-[#725b38]"
+                className="text-xs font-semibold text-[#44474a] hover:text-[#b91c1c]"
               >
                 {SITE.phone}
               </a>
@@ -102,7 +102,7 @@ export default function QuickEnquirySection() {
           {/* Step 1: Visual Circuit Selector Strip */}
           <div className="space-y-4">
             <div className="flex items-center justify-between">
-              <p className="label-caps text-[10px] text-[#725b38] dark:text-[#e0aa3e]">
+              <p className="label-caps text-[10px] text-[#b91c1c] dark:text-[#dc2626]">
                 Step 01 // Choose Your Himalayan Circuit
               </p>
               <span className="label-caps text-[10px] text-[#44474a] dark:text-[#a9adb5] hidden sm:inline">
@@ -120,8 +120,8 @@ export default function QuickEnquirySection() {
                     onClick={() => setForm({ ...form, packageSlug: pkg.slug })}
                     className={`group text-left p-4 rounded-[8px] border transition-all duration-300 flex items-center gap-3.5 ${
                       isSelected
-                        ? "bg-[#0d0f11] dark:bg-[#1d2126] text-[#f5f3ef] border-[#e0aa3e] shadow-[0_0_24px_rgba(224,170,62,0.14)]"
-                        : "bg-[#fbf9f5] dark:bg-[#171a1e] text-[#121517] dark:text-[#f5f3ef] border-[#121517]/12 dark:border-[#262c34] hover:border-[#c5a880] dark:hover:border-[#3d444e]"
+                        ? "bg-[#0d0f11] dark:bg-[#1d2126] text-[#f5f3ef] border-[#dc2626] shadow-[0_0_24px_rgba(220, 38, 38,0.14)]"
+                        : "bg-[#fbf9f5] dark:bg-[#171a1e] text-[#121517] dark:text-[#f5f3ef] border-[#121517]/12 dark:border-[#262c34] hover:border-[#dc2626] dark:hover:border-[#3d444e]"
                     }`}
                   >
                     <div className="relative w-14 h-14 rounded-[6px] overflow-hidden shrink-0">
@@ -135,10 +135,10 @@ export default function QuickEnquirySection() {
                     </div>
                     <div className="min-w-0 flex-1">
                       <div className="flex items-center justify-between gap-2">
-                        <span className={`label-caps text-[9px] ${isSelected ? "text-[#e0aa3e]" : "text-[#725b38] dark:text-[#e0aa3e]"}`}>
+                        <span className={`label-caps text-[9px] ${isSelected ? "text-[#dc2626]" : "text-[#b91c1c] dark:text-[#dc2626]"}`}>
                           {pkg.duration}
                         </span>
-                        {isSelected && <Check className="w-3.5 h-3.5 text-[#e0aa3e] shrink-0" />}
+                        {isSelected && <Check className="w-3.5 h-3.5 text-[#dc2626] shrink-0" />}
                       </div>
                       <p className="font-editorial text-lg truncate">
                         {pkg.title}
@@ -183,7 +183,7 @@ export default function QuickEnquirySection() {
                 <button
                   type="button"
                   onClick={() => setSubmitted(false)}
-                  className="px-5 py-3.5 rounded-[4px] border border-[#121517]/20 dark:border-[#3d444e] text-[#121517] dark:text-[#f5f3ef] hover:border-[#c5a880] dark:hover:border-[#e0aa3e] label-caps transition-colors"
+                  className="px-5 py-3.5 rounded-[4px] border border-[#121517]/20 dark:border-[#3d444e] text-[#121517] dark:text-[#f5f3ef] hover:border-[#dc2626] dark:hover:border-[#dc2626] label-caps transition-colors"
                 >
                   Modify Details
                 </button>
@@ -191,7 +191,7 @@ export default function QuickEnquirySection() {
             </div>
           ) : (
             <form onSubmit={handleSubmit} noValidate className="space-y-6 pt-6 border-t border-[#121517]/10 dark:border-[#262c34]">
-              <p className="label-caps text-[10px] text-[#725b38] dark:text-[#e0aa3e]">
+              <p className="label-caps text-[10px] text-[#b91c1c] dark:text-[#dc2626]">
                 Step 02 // Traveler &amp; Departure Details
               </p>
 
@@ -207,7 +207,7 @@ export default function QuickEnquirySection() {
                     onChange={(e) => setForm({ ...form, name: e.target.value })}
                     placeholder="e.g. Rajesh Sharma"
                     aria-invalid={Boolean(errors.name)}
-                    className="w-full h-12 px-4 rounded-[4px] bg-[#fbf9f5] dark:bg-[#171a1e] border border-[#121517]/20 dark:border-[#3d444e] focus:border-[#c5a880] dark:focus:border-[#e0aa3e] focus:outline-none text-sm text-[#121517] dark:text-[#f5f3ef] placeholder:text-[#75777a] dark:placeholder:text-[#6c727d]"
+                    className="w-full h-12 px-4 rounded-[4px] bg-[#fbf9f5] dark:bg-[#171a1e] border border-[#121517]/20 dark:border-[#3d444e] focus:border-[#dc2626] dark:focus:border-[#dc2626] focus:outline-none text-sm text-[#121517] dark:text-[#f5f3ef] placeholder:text-[#75777a] dark:placeholder:text-[#6c727d]"
                   />
                   {errors.name && (
                     <p className="mt-1.5 text-xs text-[#ba1a1a] dark:text-[#ffb4ab] flex items-center gap-1">
@@ -227,7 +227,7 @@ export default function QuickEnquirySection() {
                     onChange={(e) => setForm({ ...form, phone: e.target.value })}
                     placeholder="+91 98XXX XXXXX"
                     aria-invalid={Boolean(errors.phone)}
-                    className="w-full h-12 px-4 rounded-[4px] bg-[#fbf9f5] dark:bg-[#171a1e] border border-[#121517]/20 dark:border-[#3d444e] focus:border-[#c5a880] dark:focus:border-[#e0aa3e] focus:outline-none text-sm text-[#121517] dark:text-[#f5f3ef] placeholder:text-[#75777a] dark:placeholder:text-[#6c727d]"
+                    className="w-full h-12 px-4 rounded-[4px] bg-[#fbf9f5] dark:bg-[#171a1e] border border-[#121517]/20 dark:border-[#3d444e] focus:border-[#dc2626] dark:focus:border-[#dc2626] focus:outline-none text-sm text-[#121517] dark:text-[#f5f3ef] placeholder:text-[#75777a] dark:placeholder:text-[#6c727d]"
                   />
                   {errors.phone && (
                     <p className="mt-1.5 text-xs text-[#ba1a1a] dark:text-[#ffb4ab] flex items-center gap-1">
@@ -247,7 +247,7 @@ export default function QuickEnquirySection() {
                     onChange={(e) => setForm({ ...form, email: e.target.value })}
                     placeholder="name@example.com"
                     aria-invalid={Boolean(errors.email)}
-                    className="w-full h-12 px-4 rounded-[4px] bg-[#fbf9f5] dark:bg-[#171a1e] border border-[#121517]/20 dark:border-[#3d444e] focus:border-[#c5a880] dark:focus:border-[#e0aa3e] focus:outline-none text-sm text-[#121517] dark:text-[#f5f3ef] placeholder:text-[#75777a] dark:placeholder:text-[#6c727d]"
+                    className="w-full h-12 px-4 rounded-[4px] bg-[#fbf9f5] dark:bg-[#171a1e] border border-[#121517]/20 dark:border-[#3d444e] focus:border-[#dc2626] dark:focus:border-[#dc2626] focus:outline-none text-sm text-[#121517] dark:text-[#f5f3ef] placeholder:text-[#75777a] dark:placeholder:text-[#6c727d]"
                   />
                   {errors.email && (
                     <p className="mt-1.5 text-xs text-[#ba1a1a] dark:text-[#ffb4ab] flex items-center gap-1">
@@ -301,7 +301,7 @@ export default function QuickEnquirySection() {
                     value={form.message}
                     onChange={(e) => setForm({ ...form, message: e.target.value })}
                     placeholder="Elders, Helicopter, Sattvic meals..."
-                    className="w-full h-12 px-4 rounded-[4px] bg-[#fbf9f5] dark:bg-[#171a1e] border border-[#121517]/20 dark:border-[#3d444e] focus:border-[#c5a880] dark:focus:border-[#e0aa3e] focus:outline-none text-sm text-[#121517] dark:text-[#f5f3ef] placeholder:text-[#75777a] dark:placeholder:text-[#6c727d]"
+                    className="w-full h-12 px-4 rounded-[4px] bg-[#fbf9f5] dark:bg-[#171a1e] border border-[#121517]/20 dark:border-[#3d444e] focus:border-[#dc2626] dark:focus:border-[#dc2626] focus:outline-none text-sm text-[#121517] dark:text-[#f5f3ef] placeholder:text-[#75777a] dark:placeholder:text-[#6c727d]"
                   />
                 </div>
               </div>
@@ -309,7 +309,7 @@ export default function QuickEnquirySection() {
               {/* Bottom Live Summary Action Bar */}
               <div className="pt-6 border-t border-[#121517]/10 dark:border-[#262c34] flex flex-col md:flex-row md:items-center justify-between gap-4">
                 <div className="flex items-center gap-3 text-xs text-[#44474a] dark:text-[#a9adb5]">
-                  <Compass className="w-4 h-4 text-[#725b38] dark:text-[#e0aa3e] shrink-0" />
+                  <Compass className="w-4 h-4 text-[#b91c1c] dark:text-[#dc2626] shrink-0" />
                   <span>
                     Selected: <strong className="text-[#121517] dark:text-[#f5f3ef]">{selectedPkg.title}</strong> •{" "}
                     {form.travellers}
@@ -320,16 +320,16 @@ export default function QuickEnquirySection() {
                 <div className="flex flex-wrap items-center gap-3">
                   <button
                     type="submit"
-                    className="inline-flex items-center gap-2 px-6 py-3.5 rounded-[4px] bg-[#e0aa3e] hover:bg-[#eec061] text-[#121517] label-caps font-semibold transition-colors"
+                    className="inline-flex items-center gap-2 px-6 py-3.5 rounded-[4px] bg-[#dc2626] hover:bg-[#b91c1c] text-white label-caps font-semibold transition-colors"
                   >
                     <Send className="w-4 h-4" />
                     Prepare Enquiry
                   </button>
                   <a
                     href={SITE.telHref}
-                    className="inline-flex items-center gap-2 px-5 py-3.5 rounded-[4px] border border-[#121517]/20 dark:border-[#3d444e] hover:border-[#c5a880] dark:hover:border-[#e0aa3e] text-[#121517] dark:text-[#f5f3ef] label-caps transition-colors"
+                    className="inline-flex items-center gap-2 px-5 py-3.5 rounded-[4px] border border-[#121517]/20 dark:border-[#3d444e] hover:border-[#dc2626] dark:hover:border-[#dc2626] text-[#121517] dark:text-[#f5f3ef] label-caps transition-colors"
                   >
-                    <Phone className="w-4 h-4 text-[#725b38] dark:text-[#e0aa3e]" />
+                    <Phone className="w-4 h-4 text-[#b91c1c] dark:text-[#dc2626]" />
                     Call {SITE.phone}
                   </a>
                 </div>

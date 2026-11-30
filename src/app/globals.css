@@ -21,8 +21,8 @@
   --text-secondary: #44474a;
   --text-muted: #75777a;
   --border-hairline: rgba(18, 21, 23, 0.1);
-  --accent-gold: #725b38;
-  --accent-gold-bright: #c5a880;
+  --accent-gold: #b91c1c;
+  --accent-gold-bright: #dc2626;
   --btn-primary-bg: #121517;
   --btn-primary-text: #ffffff;
   --whatsapp-green: #25d366;
@@ -38,10 +38,10 @@ html.dark {
   --text-secondary: #a9adb5;
   --text-muted: #6c727d;
   --border-hairline: rgba(255, 255, 255, 0.1);
-  --accent-gold: #e0aa3e;
-  --accent-gold-bright: #e0aa3e;
-  --btn-primary-bg: #e0aa3e;
-  --btn-primary-text: #121517;
+  --accent-gold: #ef4444;
+  --accent-gold-bright: #ef4444;
+  --btn-primary-bg: #dc2626;
+  --btn-primary-text: #ffffff;
 }
 
 html {
@@ -120,11 +120,10 @@ html.dark .text-\[\#121517\],
 html.dark .text-\[\#1b1c1a\] {
   color: #f5f3ef !important;
 }
-html.dark .bg-\[\#e0aa3e\],
-html.dark .bg-\[\#25d366\] {
-  color: #121517 !important;
+html.dark .bg-\[\#dc2626\] {
+  color: #ffffff !important;
 }
-html.dark .bg-\[\#e0aa3e\] .text-\[\#121517\],
+html.dark .bg-\[\#25d366\],
 html.dark .bg-\[\#25d366\] .text-\[\#121517\] {
   color: #121517 !important;
 }
@@ -134,8 +133,8 @@ html.dark .text-\[\#44474a\] {
 html.dark .text-\[\#75777a\] {
   color: #8b919b !important;
 }
-html.dark .text-\[\#725b38\] {
-  color: #e0aa3e !important;
+html.dark .text-\[\#b91c1c\] {
+  color: #f87171 !important;
 }
 html.dark .border-\[\#121517\]\/10,
 html.dark .border-\[\#121517\]\/15,
@@ -145,8 +144,8 @@ html.dark .border-\[\#121517\]\/6 {
   border-color: rgba(255, 255, 255, 0.1) !important;
 }
 html.dark .bg-\[\#121517\].text-white {
-  background-color: #e0aa3e !important;
-  color: #121517 !important;
+  background-color: #dc2626 !important;
+  color: #ffffff !important;
 }
 html.dark input,
 html.dark select,
@@ -158,12 +157,12 @@ html.dark textarea {
 
 input,
 textarea {
-  caret-color: #c5a880;
+  caret-color: #dc2626;
 }
 
 html.dark input,
 html.dark textarea {
-  caret-color: #e0aa3e;
+  caret-color: #dc2626;
 }
 
 /* View Transitions Circular Wipe (inspired by clamp.gen.adityasharma.site) */
@@ -207,11 +206,11 @@ html.dark textarea {
 }
 
 html.dark .shadow-atelier {
-  box-shadow: 0 16px 40px -10px rgba(0, 0, 0, 0.55), 0 0 1px 1px rgba(224, 170, 62, 0.08);
+  box-shadow: 0 16px 40px -10px rgba(0, 0, 0, 0.55), 0 0 1px 1px rgba(220, 38, 38, 0.08);
 }
 
 .shadow-nocturne {
-  box-shadow: 0 16px 40px -10px rgba(0, 0, 0, 0.65), 0 0 1px 1px rgba(224, 170, 62, 0.12);
+  box-shadow: 0 16px 40px -10px rgba(0, 0, 0, 0.65), 0 0 1px 1px rgba(220, 38, 38, 0.12);
 }
 
 /* Refined Card & Image Hover Effects */
@@ -222,21 +221,23 @@ html.dark .shadow-atelier {
 }
 .atelier-card:hover {
   transform: translateY(-4px);
-  border-color: rgba(224, 170, 62, 0.55) !important;
+  border-color: rgba(220, 38, 38, 0.55) !important;
   box-shadow: 0 22px 48px -14px rgba(18, 21, 23, 0.14);
 }
 html.dark .atelier-card:hover {
-  box-shadow: 0 22px 48px -14px rgba(0, 0, 0, 0.75), 0 0 0 1px rgba(224, 170, 62, 0.25);
+  box-shadow: 0 22px 48px -14px rgba(0, 0, 0, 0.75), 0 0 0 1px rgba(220, 38, 38, 0.25);
 }
 
-/* Custom Scrollbars & Themed Dropdowns */
-html {
-  scrollbar-width: thin;
-  scrollbar-color: #c5a880 #f0eeea;
-}
+/* Custom Brand Scrollbars (Alpine Atelier Light & Nocturne Dark + Crimson) */
+@supports not selector(::-webkit-scrollbar) {
+  html {
+    scrollbar-width: thin;
+    scrollbar-color: #dc2626 #f5f3ef;
+  }
 
-html.dark {
-  scrollbar-color: #e0aa3e #121518;
+  html.dark {
+    scrollbar-color: #ef4444 #0b0d0f;
+  }
 }
 
 ::-webkit-scrollbar {
@@ -244,33 +245,67 @@ html.dark {
   height: 8px;
 }
 
-::-webkit-scrollbar-track {
-  background: #f0eeea;
+::-webkit-scrollbar-button {
+  display: none;
+  width: 0;
+  height: 0;
 }
 
+::-webkit-scrollbar-track {
+  background: #efeae2;
+}
+
+html.dark::-webkit-scrollbar-track,
 html.dark ::-webkit-scrollbar-track {
-  background: #0d0f11;
+  background: #121518;
+}
+
+::-webkit-scrollbar-corner {
+  background: #efeae2;
+}
+
+html.dark::-webkit-scrollbar-corner,
+html.dark ::-webkit-scrollbar-corner {
+  background: #121518;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #c5a880;
+  background: #dc2626;
   border-radius: 9999px;
   border: 2px solid transparent;
-  background-clip: content-box;
+  background-clip: padding-box;
+  min-height: 40px;
 }
 
+html.dark::-webkit-scrollbar-thumb,
 html.dark ::-webkit-scrollbar-thumb {
-  background: #e0aa3e;
+  background: #dc2626;
+  border-radius: 9999px;
   border: 2px solid transparent;
-  background-clip: content-box;
+  background-clip: padding-box;
+  min-height: 40px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #725b38;
+  background: linear-gradient(180deg, #dc2626 0%, #b91c1c 60%, #7f1d1d 100%);
+  border: 1px solid transparent;
+  background-clip: padding-box;
 }
 
+html.dark::-webkit-scrollbar-thumb:hover,
 html.dark ::-webkit-scrollbar-thumb:hover {
-  background: #eec061;
+  background: linear-gradient(180deg, #fca5a5 0%, #ef4444 55%, #dc2626 100%);
+  border: 1px solid transparent;
+  background-clip: padding-box;
+}
+
+::-webkit-scrollbar-thumb:active {
+  background: #991b1b;
+}
+
+html.dark::-webkit-scrollbar-thumb:active,
+html.dark ::-webkit-scrollbar-thumb:active {
+  background: #ef4444;
 }
 
 /* Native Select & Option Styling to Match Alpine Atelier / Nocturne */

@@ -276,10 +276,8 @@ function BookingCheckoutInner() {
       route: activePkg.route,
       tierLabel: activeTier ? activeTier.label : "Custom Quote",
       vehicleName: activeTier ? activeTier.vehicle : vehicleObj?.name || "Innova Crysta",
-      perPersonRate: activeTier ? activeTier.priceFormatted : "Best Quote on Confirmation",
-      estimatedTotal: estimatedTotal
-        ? `₹${estimatedTotal.toLocaleString("en-IN")}/-`
-        : "Custom Quote",
+      perPersonRate: "Best Quote on enquiry",
+      estimatedTotal: "Best Quote on enquiry",
       travelDate,
       pickupPoint,
       adults,
@@ -305,9 +303,9 @@ function BookingCheckoutInner() {
   return (
     <div className="bg-[#fbf9f5]">
       {/* Top Demonstration Notice Banner */}
-      <div className="bg-[#261e0e] text-[#ffdea7] border-b border-[#e0aa3e]/30">
+      <div className="bg-[#2a0b0e] text-[#fecaca] border-b border-[#dc2626]/30">
         <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-16 py-3 flex items-center gap-3 text-xs">
-          <Info className="w-4 h-4 text-[#e0aa3e] shrink-0" />
+          <Info className="w-4 h-4 text-[#dc2626] shrink-0" />
           <p>
             <strong>Booking Request / Frontend Demonstration:</strong> This checkout
             prepares your itinerary dossier and demonstration summary. No live payment
@@ -319,7 +317,7 @@ function BookingCheckoutInner() {
       <section className="py-12 lg:py-16">
         <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-16">
           <div className="mb-10">
-            <p className="label-caps text-[#725b38] mb-2">
+            <p className="label-caps text-[#b91c1c] mb-2">
               Booking Request &amp; Demonstration Checkout
             </p>
             <h1 className="font-editorial text-3xl sm:text-5xl text-[#121517]">
@@ -338,7 +336,7 @@ function BookingCheckoutInner() {
               <div className="bg-white border border-[#121517]/10 rounded-[8px] p-6 sm:p-8 shadow-atelier space-y-6">
                 <div className="flex items-center justify-between border-b border-[#121517]/8 pb-4">
                   <div>
-                    <p className="label-caps text-[10px] text-[#725b38]">
+                    <p className="label-caps text-[10px] text-[#b91c1c]">
                       Section 01 // Expedition Circuit
                     </p>
                     <h2 className="font-editorial text-2xl text-[#121517] mt-1">
@@ -397,20 +395,25 @@ function BookingCheckoutInner() {
                             onClick={() => setSelectedTierId(tier.id)}
                             className={`text-left p-4 rounded-[6px] border transition-colors ${
                               active
-                                ? "bg-[#0d0f11] text-[#f5f3ef] border-[#e0aa3e]"
-                                : "bg-[#fbf9f5] text-[#121517] border-[#121517]/15 hover:border-[#c5a880]"
+                                ? "bg-[#0d0f11] text-[#f5f3ef] border-[#dc2626]"
+                                : "bg-[#fbf9f5] text-[#121517] border-[#121517]/15 hover:border-[#dc2626]"
                             }`}
                           >
-                            <p className="label-caps text-[9px] text-[#e0aa3e]">
+                            <p className="label-caps text-[9px] text-[#dc2626]">
                               {tier.badge}
                             </p>
                             <p className="text-xs font-semibold mt-1">{tier.label}</p>
                             <p className={`text-[11px] mt-0.5 ${active ? "text-[#a9adb5]" : "text-[#75777a]"}`}>
                               {tier.vehicle}
                             </p>
-                            <p className="font-editorial text-xl mt-2">
-                              {tier.priceFormatted}
-                            </p>
+                            <div className={`mt-2 ${active ? "text-[#f87171]" : "text-[#b91c1c] dark:text-[#f87171]"}`}>
+                              <span className="block font-editorial text-lg leading-tight">
+                                Best Quote
+                              </span>
+                              <span className={`block text-[11px] leading-tight ${active ? "text-[#a9adb5]" : "text-[#75777a] dark:text-[#a9adb5]"}`}>
+                                on enquiry
+                              </span>
+                            </div>
                           </button>
                         );
                       })}
@@ -496,7 +499,7 @@ function BookingCheckoutInner() {
               {/* Step 2: Lead Pilgrim Details */}
               <div className="bg-white border border-[#121517]/10 rounded-[8px] p-6 sm:p-8 shadow-atelier space-y-6">
                 <div className="border-b border-[#121517]/8 pb-4">
-                  <p className="label-caps text-[10px] text-[#725b38]">
+                  <p className="label-caps text-[10px] text-[#b91c1c]">
                     Section 02 // Passenger Record
                   </p>
                   <h2 className="font-editorial text-2xl text-[#121517] mt-1">
@@ -586,7 +589,7 @@ function BookingCheckoutInner() {
               {/* Step 3: Sanctuary Enhancements */}
               <div className="bg-white border border-[#121517]/10 rounded-[8px] p-6 sm:p-8 shadow-atelier space-y-5">
                 <div className="border-b border-[#121517]/8 pb-4">
-                  <p className="label-caps text-[10px] text-[#725b38]">
+                  <p className="label-caps text-[10px] text-[#b91c1c]">
                     Section 03 // Concierge Preferences
                   </p>
                   <h2 className="font-editorial text-2xl text-[#121517] mt-1">
@@ -602,8 +605,8 @@ function BookingCheckoutInner() {
                         key={addon.id}
                         className={`flex items-start justify-between gap-4 p-4 rounded-[6px] border cursor-pointer transition-colors ${
                           checked
-                            ? "bg-[#f5f3ef] border-[#c5a880]"
-                            : "bg-[#fbf9f5] border-[#121517]/10 hover:border-[#c5a880]/60"
+                            ? "bg-[#f5f3ef] border-[#dc2626]"
+                            : "bg-[#fbf9f5] border-[#121517]/10 hover:border-[#dc2626]/60"
                         }`}
                       >
                         <div className="flex items-start gap-3">
@@ -620,7 +623,7 @@ function BookingCheckoutInner() {
                             <p className="text-xs text-[#44474a] mt-0.5">{addon.note}</p>
                           </div>
                         </div>
-                        <span className="px-2.5 py-0.5 rounded-[4px] bg-[#fedeb2] text-[#584323] label-caps text-[9px] shrink-0">
+                        <span className="px-2.5 py-0.5 rounded-[4px] bg-[#fee2e2] dark:bg-[#2a0b0e] text-[#991b1b] dark:text-[#fecaca] label-caps text-[9px] shrink-0">
                           {addon.tag}
                         </span>
                       </label>
@@ -632,7 +635,7 @@ function BookingCheckoutInner() {
               {/* Step 4: Demonstration Payment Preference UI */}
               <div className="bg-white border border-[#121517]/10 rounded-[8px] p-6 sm:p-8 shadow-atelier space-y-5">
                 <div className="border-b border-[#121517]/8 pb-4">
-                  <p className="label-caps text-[10px] text-[#725b38]">
+                  <p className="label-caps text-[10px] text-[#b91c1c]">
                     Section 04 // Preferred Settlement Mode (Frontend Demo)
                   </p>
                   <h2 className="font-editorial text-2xl text-[#121517] mt-1">
@@ -655,8 +658,8 @@ function BookingCheckoutInner() {
                         onClick={() => setPaymentMethod(m.id)}
                         className={`p-4 rounded-[6px] border text-left flex items-center gap-3 transition-colors ${
                           active
-                            ? "bg-[#121517] text-[#e0aa3e] border-[#121517]"
-                            : "bg-[#fbf9f5] text-[#121517] border-[#121517]/15 hover:border-[#c5a880]"
+                            ? "bg-[#dc2626] text-white border-[#dc2626]"
+                            : "bg-[#fbf9f5] text-[#121517] border-[#121517]/15 hover:border-[#dc2626]"
                         }`}
                       >
                         <Icon className="w-4 h-4 shrink-0" />
@@ -691,7 +694,7 @@ function BookingCheckoutInner() {
                   />
                 </div>
                 <div>
-                  <p className="label-caps text-[9px] text-[#e0aa3e]">
+                  <p className="label-caps text-[9px] text-[#dc2626]">
                     {activePkg.duration}
                   </p>
                   <h3 className="font-editorial text-xl text-[#f5f3ef]">
@@ -706,7 +709,7 @@ function BookingCheckoutInner() {
                   <span className="text-right font-medium min-h-[1.25rem]">
                     {displayTierText}
                     {isTypingVehicle && (
-                      <span className="inline-block w-[1.5px] h-[0.9em] bg-[#e0aa3e] ml-0.5 align-middle animate-pulse" />
+                      <span className="inline-block w-[1.5px] h-[0.9em] bg-[#dc2626] ml-0.5 align-middle animate-pulse" />
                     )}
                   </span>
                 </div>
@@ -715,7 +718,7 @@ function BookingCheckoutInner() {
                   <span className="text-right font-medium min-h-[1.25rem]">
                     {displayVehicleText}
                     {isTypingVehicle && (
-                      <span className="inline-block w-[1.5px] h-[0.9em] bg-[#e0aa3e] ml-0.5 align-middle animate-pulse" />
+                      <span className="inline-block w-[1.5px] h-[0.9em] bg-[#dc2626] ml-0.5 align-middle animate-pulse" />
                     )}
                   </span>
                 </div>
@@ -728,31 +731,34 @@ function BookingCheckoutInner() {
                 </div>
                 <div className="flex justify-between gap-2">
                   <span className="text-[#a9adb5]">Highway Tolls &amp; Taxes</span>
-                  <span className="text-[#e0aa3e] label-caps text-[10px]">INCLUDED</span>
+                  <span className="text-[#dc2626] label-caps text-[10px]">INCLUDED</span>
                 </div>
               </div>
 
               <div>
                 <p className="label-caps text-[10px] text-[#a9adb5]">
-                  Estimated Indicative Tariff
+                  Tariff Quote
                 </p>
-                <p
+                <div
                   ref={tariffRef}
-                  className="font-editorial text-3xl text-[#e0aa3e] mt-1 tabular-nums origin-left"
+                  className="mt-1 origin-left"
                 >
-                  <RollingPrice value={estimatedTotal} />
-                </p>
-                {activeTier && (
-                  <p data-preview-item className="text-xs text-[#a9adb5] mt-1 tabular-nums">
-                    Based on {activeTier.priceFormatted} × {adults} Adults
+                  <p className="font-editorial text-2xl sm:text-3xl text-[#f87171] leading-tight">
+                    Best Quote
                   </p>
-                )}
+                  <p className="text-xs text-[#a9adb5] mt-0.5">
+                    on enquiry
+                  </p>
+                </div>
+                <p data-preview-item className="text-xs text-[#a9adb5] mt-1 tabular-nums">
+                  Tailored for {adults} Adults{children > 0 ? `, ${children} Child` : ""}{seniors > 0 ? `, ${seniors} Senior` : ""}
+                </p>
               </div>
 
               <div className="space-y-3">
                 <button
                   type="submit"
-                  className="w-full inline-flex items-center justify-center gap-2 py-3.5 rounded-[4px] bg-[#e0aa3e] hover:bg-[#eec061] text-[#121517] label-caps font-semibold transition-colors"
+                  className="w-full inline-flex items-center justify-center gap-2 py-3.5 rounded-[4px] bg-[#dc2626] hover:bg-[#b91c1c] text-white label-caps font-semibold transition-colors"
                 >
                   Generate Booking Request
                   <ArrowRight className="w-4 h-4" />
@@ -773,11 +779,11 @@ function BookingCheckoutInner() {
 
               <div className="pt-4 border-t border-[#262c34] space-y-2 text-[11px] text-[#a9adb5]">
                 <p className="flex items-center gap-2">
-                  <ShieldCheck className="w-3.5 h-3.5 text-[#e0aa3e]" />
+                  <ShieldCheck className="w-3.5 h-3.5 text-[#dc2626]" />
                   Direct Katra Desk: {SITE.proprietor} ({SITE.phone})
                 </p>
                 <p className="flex items-center gap-2">
-                  <Check className="w-3.5 h-3.5 text-[#e0aa3e]" />
+                  <Check className="w-3.5 h-3.5 text-[#dc2626]" />
                   Frontend Demonstration • No Card Charged
                 </p>
               </div>
@@ -794,7 +800,7 @@ export default function BookingCheckoutClient() {
     <Suspense
       fallback={
         <div className="min-h-[60vh] flex items-center justify-center bg-[#fbf9f5]">
-          <p className="label-caps text-[#725b38]">Loading Booking Request Desk...</p>
+          <p className="label-caps text-[#b91c1c]">Loading Booking Request Desk...</p>
         </div>
       }
     >

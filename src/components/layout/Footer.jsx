@@ -11,7 +11,7 @@ export default function Footer() {
           {/* Brand Column */}
           <div className="lg:col-span-4 space-y-5">
             <Link href="/" className="inline-flex items-center gap-3.5">
-              <div className="relative w-14 h-14 rounded-full overflow-hidden border border-[#e0aa3e]/50 bg-[#181b1f]">
+              <div className="relative w-14 h-14 rounded-full overflow-hidden border border-[#dc2626]/50 bg-[#181b1f]">
                 <Image
                   src="/images/logo.png"
                   alt="Satyam Sai Tour & Travels"
@@ -24,7 +24,7 @@ export default function Footer() {
                 <p className="font-editorial text-2xl text-[#f5f3ef]">
                   Satyam Sai Tour &amp; Travels
                 </p>
-                <p className="label-caps text-[10px] text-[#e0aa3e]">
+                <p className="label-caps text-[10px] text-[#dc2626]">
                   {SITE.tagline}
                 </p>
               </div>
@@ -40,16 +40,16 @@ export default function Footer() {
             <div className="space-y-2.5 pt-2 text-sm">
               <a
                 href={SITE.telHref}
-                className="flex items-center gap-2.5 text-[#f5f3ef] hover:text-[#e0aa3e] transition-colors"
+                className="flex items-center gap-2.5 text-[#f5f3ef] hover:text-[#dc2626] transition-colors"
               >
-                <Phone className="w-4 h-4 text-[#e0aa3e]" />
+                <Phone className="w-4 h-4 text-[#dc2626]" />
                 <span>Direct Phone: {SITE.phone}</span>
               </a>
               <a
                 href={SITE.mailtoHref}
-                className="flex items-center gap-2.5 text-[#a9adb5] hover:text-[#e0aa3e] transition-colors"
+                className="flex items-center gap-2.5 text-[#a9adb5] hover:text-[#dc2626] transition-colors"
               >
-                <Mail className="w-4 h-4 text-[#e0aa3e]" />
+                <Mail className="w-4 h-4 text-[#dc2626]" />
                 <span>{SITE.email}</span>
               </a>
               <a
@@ -66,7 +66,7 @@ export default function Footer() {
 
           {/* Quick Links */}
           <div className="lg:col-span-2 space-y-4">
-            <p className="label-caps text-[#e0aa3e]">Explore</p>
+            <p className="label-caps text-[#dc2626]">Explore</p>
             <ul className="space-y-2.5 text-sm text-[#a9adb5]">
               <li>
                 <Link href="/packages" className="hover:text-[#f5f3ef] transition-colors">
@@ -94,6 +94,11 @@ export default function Footer() {
                 </Link>
               </li>
               <li>
+                <Link href="/blog" className="hover:text-[#f5f3ef] transition-colors">
+                  Travel Guides (Blog)
+                </Link>
+              </li>
+              <li>
                 <Link href="/about" className="hover:text-[#f5f3ef] transition-colors">
                   About Us
                 </Link>
@@ -106,56 +111,56 @@ export default function Footer() {
             </ul>
           </div>
 
-          {/* Destinations & Fleet */}
+          {/* Destination Service Pages */}
           <div className="lg:col-span-3 space-y-4">
-            <p className="label-caps text-[#e0aa3e]">Circuits &amp; Vehicles</p>
+            <p className="label-caps text-[#dc2626]">Destination Services</p>
             <ul className="space-y-2.5 text-sm text-[#a9adb5]">
               <li>
                 <Link
-                  href="/destinations/mata-vaishno-devi-katra"
+                  href="/vaishno-devi-tour-package"
                   className="hover:text-[#f5f3ef] transition-colors"
                 >
-                  Mata Vaishno Devi &amp; Katra
+                  Vaishno Devi Tour &amp; Katra Taxi
                 </Link>
               </li>
               <li>
                 <Link
-                  href="/destinations/srinagar-dal-lake"
+                  href="/kashmir-taxi-service"
                   className="hover:text-[#f5f3ef] transition-colors"
                 >
-                  Srinagar &amp; Dal Lake
+                  Katra to Srinagar &amp; Kashmir Taxi
                 </Link>
               </li>
               <li>
                 <Link
-                  href="/destinations/gulmarg-apharwat"
+                  href="/shiv-khori-4-devi-tour"
                   className="hover:text-[#f5f3ef] transition-colors"
                 >
-                  Gulmarg &amp; Apharwat Peak
+                  Shiv Khori &amp; 4 Devi Darshan
                 </Link>
               </li>
               <li>
                 <Link
-                  href="/destinations/pahalgam-chandanwari"
+                  href="/patnitop-bhaderwah-taxi"
                   className="hover:text-[#f5f3ef] transition-colors"
                 >
-                  Pahalgam &amp; Betaab Valley
+                  Patnitop &amp; Bhaderwah Cab
                 </Link>
               </li>
               <li>
                 <Link
-                  href="/destinations/shiv-khori-baba-dhansar"
+                  href="/leh-ladakh-tour-package"
                   className="hover:text-[#f5f3ef] transition-colors"
                 >
-                  Shiv Khori &amp; Baba Dhansar
+                  Leh Ladakh Cab &amp; Bike Tour
                 </Link>
               </li>
               <li>
                 <Link
-                  href="/destinations/leh-ladakh-pangong"
+                  href="/himachal-amritsar-taxi"
                   className="hover:text-[#f5f3ef] transition-colors"
                 >
-                  Leh-Ladakh &amp; Pangong Tso
+                  Amritsar, Dalhousie &amp; Himachal
                 </Link>
               </li>
             </ul>
@@ -163,12 +168,12 @@ export default function Footer() {
 
           {/* Regional Desks */}
           <div className="lg:col-span-3 space-y-4">
-            <p className="label-caps text-[#e0aa3e]">Regional Concierge Desks</p>
+            <p className="label-caps text-[#dc2626]">Regional Concierge Desks</p>
             <div className="space-y-4 text-sm">
               {SITE.offices.map((office) => (
                 <div key={office.id} className="space-y-1">
                   <p className="font-medium text-[#f5f3ef] flex items-center gap-1.5">
-                    <MapPin className="w-3.5 h-3.5 text-[#e0aa3e] shrink-0" />
+                    <MapPin className="w-3.5 h-3.5 text-[#dc2626] shrink-0" />
                     {office.title}
                   </p>
                   <p className="text-xs text-[#a9adb5] pl-5 leading-relaxed">

@@ -121,17 +121,17 @@ export default function HorizontalCircuitStrip() {
     >
       <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-16 mb-8 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
         <div>
-          <p className="label-caps text-[#725b38] dark:text-[#e0aa3e] mb-2">
+          <p className="label-caps text-[#b91c1c] dark:text-[#dc2626] mb-2">
             Scroll-Driven 7-Day Sequence
           </p>
           <h2 className="font-editorial text-3xl sm:text-5xl text-[#121517] dark:text-[#f5f3ef]">
-            Katra to Kashmir <span className="italic text-[#725b38] dark:text-[#e0aa3e]">in Seven Chapters</span>
+            Katra to Kashmir <span className="italic text-[#b91c1c] dark:text-[#dc2626]">in Seven Chapters</span>
           </h2>
         </div>
         <div className="flex flex-col sm:items-end gap-2">
           <Link
             href="/kashmir-yatra"
-            className="inline-flex items-center gap-2 label-caps text-[10px] text-[#725b38] hover:text-[#121517] dark:text-[#e0aa3e] dark:hover:text-white border-b border-[#725b38]/40 dark:border-[#e0aa3e]/40 pb-1 self-start sm:self-auto transition-colors"
+            className="inline-flex items-center gap-2 label-caps text-[10px] text-[#b91c1c] hover:text-[#121517] dark:text-[#dc2626] dark:hover:text-white border-b border-[#b91c1c]/40 dark:border-[#dc2626]/40 pb-1 self-start sm:self-auto transition-colors"
           >
             Full 7-Day Stepper <ArrowRight className="w-3.5 h-3.5" />
           </Link>
@@ -139,7 +139,7 @@ export default function HorizontalCircuitStrip() {
             <div
               ref={progressRef}
               style={{ transform: "scaleX(0)" }}
-              className="w-full h-full bg-[#c5a880] dark:bg-[#e0aa3e] origin-left"
+              className="w-full h-full bg-[#dc2626] dark:bg-[#dc2626] origin-left"
             />
           </div>
         </div>
@@ -154,7 +154,7 @@ export default function HorizontalCircuitStrip() {
             key={ch.day}
             data-circuit-card
             data-cursor="EXPLORE"
-            className="w-[290px] sm:w-[340px] lg:w-[380px] shrink-0 bg-white dark:bg-[#171a1e] border border-[#121517]/10 dark:border-[#262c34] hover:border-[#c5a880] dark:hover:border-[#e0aa3e]/70 rounded-[8px] overflow-hidden shadow-atelier transition-colors group"
+            className="w-[290px] sm:w-[340px] lg:w-[380px] shrink-0 bg-white dark:bg-[#171a1e] border border-[#121517]/10 dark:border-[#262c34] hover:border-[#dc2626] dark:hover:border-[#dc2626]/70 rounded-[8px] overflow-hidden shadow-atelier transition-colors group"
           >
             <div className="relative aspect-[16/10] w-full overflow-hidden">
               <Image
@@ -165,12 +165,12 @@ export default function HorizontalCircuitStrip() {
                 className="object-cover group-hover:scale-105 transition-transform duration-700"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-[#08090a] via-transparent to-transparent" />
-              <span className="absolute top-3 left-3 px-2.5 py-1 rounded-[4px] bg-[#0d0f11]/90 text-[#e0aa3e] label-caps text-[9px] border border-[#e0aa3e]/30">
+              <span className="absolute top-3 left-3 px-2.5 py-1 rounded-[4px] bg-[#dc2626] text-white shadow-sm label-caps text-[9px]">
                 {ch.day}
               </span>
             </div>
             <div className="p-5 space-y-2">
-              <p className="label-caps text-[9px] text-[#725b38] dark:text-[#a9adb5]">{ch.location}</p>
+              <p className="label-caps text-[9px] text-[#b91c1c] dark:text-[#a9adb5]">{ch.location}</p>
               <h3 className="font-editorial text-2xl text-[#121517] dark:text-[#f5f3ef]">{ch.title}</h3>
               <p className="text-xs text-[#44474a] dark:text-[#a9adb5] leading-relaxed">{ch.summary}</p>
             </div>

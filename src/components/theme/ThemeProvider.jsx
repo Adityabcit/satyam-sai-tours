@@ -115,20 +115,20 @@ export function ThemeToggleButton() {
           : "Switch to Alpine Atelier Nocturne Dark Mode"
       }
       title={isDark ? "Light Mode (Alpine Atelier)" : "Dark Mode (Nocturne)"}
-      className="group relative inline-flex items-center p-1 rounded-full border border-[#121517]/15 dark:border-[#e0aa3e]/40 bg-[#f0eeea] dark:bg-[#171a1e] shadow-inner transition-colors duration-300"
+      className="group relative inline-flex items-center p-1 rounded-full border border-[#121517]/15 dark:border-[#dc2626]/40 bg-[#f0eeea] dark:bg-[#171a1e] shadow-inner transition-colors duration-300"
     >
       {/* Sliding Pill Indicator */}
       <span
         aria-hidden="true"
         className={`absolute top-1 bottom-1 w-7 rounded-full transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] ${
           isDark
-            ? "translate-x-7 bg-[#e0aa3e] shadow-[0_0_12px_rgba(224,170,62,0.45)]"
+            ? "translate-x-7 bg-[#dc2626] shadow-[0_0_12px_rgba(220, 38, 38,0.45)]"
             : "translate-x-0 bg-[#121517] shadow-sm"
         }`}
       />
       <span
         className={`relative z-10 w-7 h-6 flex items-center justify-center rounded-full transition-colors ${
-          !isDark ? "text-[#e0aa3e]" : "text-[#a9adb5]"
+          !isDark ? "text-[#dc2626]" : "text-[#a9adb5]"
         }`}
       >
         <Sun className="w-3.5 h-3.5" />

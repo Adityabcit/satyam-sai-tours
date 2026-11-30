@@ -18,7 +18,7 @@ export default function DestinationsPage() {
       <section className="py-16 lg:py-24 bg-white border-b border-[#121517]/10">
         <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-16">
           <div className="max-w-3xl space-y-4">
-            <p className="label-caps text-[#725b38]">
+            <p className="label-caps text-[#b91c1c]">
               Alpine Destinations &amp; Circuit Dossier
             </p>
             <SplitHeading
@@ -47,7 +47,7 @@ export default function DestinationsPage() {
       <section className="py-16 lg:py-20 bg-[#f5f3ef] border-y border-[#121517]/10">
         <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-16 space-y-10">
           <div>
-            <p className="label-caps text-[#725b38] mb-2">
+            <p className="label-caps text-[#b91c1c] mb-2">
               Preparedness &amp; Altitude Guidance
             </p>
             <h2 className="font-editorial text-3xl sm:text-4xl text-[#121517]">
@@ -61,7 +61,7 @@ export default function DestinationsPage() {
                 key={dir.code}
                 className="p-6 rounded-[8px] bg-white border border-[#121517]/10 shadow-atelier space-y-3"
               >
-                <p className="label-caps text-[10px] text-[#725b38]">{dir.code}</p>
+                <p className="label-caps text-[10px] text-[#b91c1c]">{dir.code}</p>
                 <h3 className="font-editorial text-xl text-[#121517]">{dir.title}</h3>
                 <p className="text-sm text-[#44474a] leading-relaxed">
                   {dir.description}
@@ -76,7 +76,7 @@ export default function DestinationsPage() {
       <section className="py-16 lg:py-20 bg-[#fbf9f5]">
         <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-16 space-y-8">
           <div>
-            <p className="label-caps text-[#725b38] mb-2">Highway Telemetry</p>
+            <p className="label-caps text-[#b91c1c] mb-2">Highway Telemetry</p>
             <h2 className="font-editorial text-3xl sm:text-4xl text-[#121517]">
               Himalayan Route Matrix &amp; Drive Times
             </h2>
@@ -86,11 +86,11 @@ export default function DestinationsPage() {
             <table className="w-full text-left border-collapse min-w-[680px]">
               <thead>
                 <tr className="border-b border-[#121517]/10 bg-[#f5f3ef]">
-                  <th className="py-4 px-5 label-caps text-[10px] text-[#725b38]">Highway Corridor</th>
-                  <th className="py-4 px-5 label-caps text-[10px] text-[#725b38]">Distance</th>
-                  <th className="py-4 px-5 label-caps text-[10px] text-[#725b38]">Drive Time</th>
-                  <th className="py-4 px-5 label-caps text-[10px] text-[#725b38]">Terrain &amp; Halts</th>
-                  <th className="py-4 px-5 label-caps text-[10px] text-[#725b38]">Recommended</th>
+                  <th className="py-4 px-5 label-caps text-[10px] text-[#b91c1c]">Highway Corridor</th>
+                  <th className="py-4 px-5 label-caps text-[10px] text-[#b91c1c]">Distance</th>
+                  <th className="py-4 px-5 label-caps text-[10px] text-[#b91c1c]">Drive Time</th>
+                  <th className="py-4 px-5 label-caps text-[10px] text-[#b91c1c]">Terrain &amp; Halts</th>
+                  <th className="py-4 px-5 label-caps text-[10px] text-[#b91c1c]">Recommended</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-[#121517]/8 text-sm">
@@ -100,7 +100,7 @@ export default function DestinationsPage() {
                     <td className="py-4 px-5 text-[#44474a]">{row.distance}</td>
                     <td className="py-4 px-5 text-[#44474a]">{row.driveTime}</td>
                     <td className="py-4 px-5 text-[#44474a]">{row.terrain}</td>
-                    <td className="py-4 px-5 label-caps text-[10px] text-[#725b38]">{row.departure}</td>
+                    <td className="py-4 px-5 label-caps text-[10px] text-[#b91c1c]">{row.departure}</td>
                   </tr>
                 ))}
               </tbody>
@@ -109,7 +109,7 @@ export default function DestinationsPage() {
 
           <div className="p-8 rounded-[8px] bg-[#0d0f11] text-[#f5f3ef] flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
             <div>
-              <p className="label-caps text-[#e0aa3e] mb-1">Custom Route Planning</p>
+              <p className="label-caps text-[#dc2626] mb-1">Custom Route Planning</p>
               <h3 className="font-editorial text-2xl sm:text-3xl">
                 Need a combined Katra, Kashmir &amp; Ladakh itinerary?
               </h3>
@@ -118,7 +118,7 @@ export default function DestinationsPage() {
               href={getWhatsAppUrl("Jai Mata Di! I would like to plan a custom multi-destination itinerary.")}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-6 py-3.5 rounded-[4px] bg-[#e0aa3e] hover:bg-[#eec061] text-[#121517] label-caps font-semibold shrink-0 transition-colors"
+              className="inline-flex items-center gap-2 px-6 py-3.5 rounded-[4px] bg-[#dc2626] hover:bg-[#b91c1c] text-white label-caps font-semibold shrink-0 transition-colors"
             >
               <MessageCircle className="w-4 h-4" />
               Consult Amit Thakur

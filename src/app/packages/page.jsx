@@ -5,7 +5,7 @@ import SplitHeading from "@/components/motion/SplitHeading";
 export const metadata = {
   title: "Tour & Pilgrimage Packages",
   description:
-    "Explore curated Mata Vaishno Devi, Kashmir & Divine Yatra (from ₹11,999/-), Leh-Ladakh, Shri Amarnath Ji Yatra, and Himachal circuits by Satyam Sai Tour & Travels.",
+    "Explore curated Mata Vaishno Devi, Kashmir & Divine Yatra, Bhaderwah, Patnitop, Leh-Ladakh, Shri Amarnath Ji Yatra, and Himachal circuits by Satyam Sai Tour & Travels.",
 };
 
 export default function PackagesPage() {
@@ -15,7 +15,7 @@ export default function PackagesPage() {
       <section className="py-16 lg:py-24 border-b border-[#121517]/10 bg-white">
         <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-16">
           <Reveal className="max-w-3xl space-y-4">
-            <p className="label-caps text-[#725b38]">
+            <p className="label-caps text-[#b91c1c]">
               Curated Himalayan &amp; Pilgrimage Circuits
             </p>
             <SplitHeading

@@ -345,7 +345,7 @@ export default function CinematicHero() {
           <div className="max-w-2xl">
             <p
               data-hero-reveal
-              className="label-caps text-[#e0aa3e] mb-3"
+              className="label-caps text-[#dc2626] mb-3"
             >
               Mata Vaishno Devi • Kashmir Valley • Leh-Ladakh
             </p>
@@ -355,7 +355,7 @@ export default function CinematicHero() {
               className="font-editorial text-4xl sm:text-6xl lg:text-[68px] leading-[1.06] tracking-[-0.02em] text-[#f5f3ef] mb-4"
             >
               Some journeys stay with you{" "}
-              <span className="italic text-[#e0aa3e]">forever.</span>
+              <span className="italic text-[#dc2626]">forever.</span>
             </h1>
 
             <p
@@ -373,15 +373,15 @@ export default function CinematicHero() {
               <Link
                 href="/kashmir-yatra"
                 data-cursor="EXPLORE"
-                className="inline-flex items-center gap-2 bg-[#e0aa3e] hover:bg-[#eec061] text-[#121517] px-5 py-3 rounded-[4px] label-caps font-semibold transition-all duration-300 shadow-[0_0_24px_rgba(224,170,62,0.28)]"
+                className="inline-flex items-center gap-2 bg-[#dc2626] hover:bg-[#b91c1c] text-white px-5 py-3 rounded-[4px] label-caps font-semibold transition-all duration-300 shadow-[0_0_24px_rgba(220, 38, 38,0.28)]"
               >
-                Kashmir Yatra (₹11,999/-)
+                Explore Kashmir Yatra
                 <ArrowRight className="w-4 h-4" />
               </Link>
 
               <a
                 href={getWhatsAppUrl(
-                  "Jai Mata Di! I would like to enquire about the Kashmir & Divine Yatra (6N/7D) package starting at ₹11,999/-."
+                  "Jai Mata Di! I would like to enquire about the Kashmir & Divine Yatra (6N/7D) package."
                 )}
                 target="_blank"
                 rel="noopener noreferrer"
@@ -394,9 +394,9 @@ export default function CinematicHero() {
 
               <a
                 href={SITE.telHref}
-                className="inline-flex items-center gap-2 bg-[#171a1e]/75 hover:bg-[#242930] text-[#f5f3ef] border border-white/20 hover:border-[#e0aa3e] px-4 py-3 rounded-[4px] label-caps transition-colors duration-300"
+                className="inline-flex items-center gap-2 bg-[#171a1e]/75 hover:bg-[#242930] text-[#f5f3ef] border border-white/20 hover:border-[#dc2626] px-4 py-3 rounded-[4px] label-caps transition-colors duration-300"
               >
-                <Phone className="w-3.5 h-3.5 text-[#e0aa3e]" />
+                <Phone className="w-3.5 h-3.5 text-[#dc2626]" />
                 {SITE.phone}
               </a>
             </div>
@@ -411,11 +411,11 @@ export default function CinematicHero() {
               <div
                 ref={altBarRef}
                 style={{ transform: "scaleY(0.12)" }}
-                className="absolute inset-0 bg-[#e0aa3e] origin-bottom"
+                className="absolute inset-0 bg-[#dc2626] origin-bottom"
               />
             </div>
             <div>
-              <p className="label-caps text-[9px] text-[#e0aa3e]">Gulmarg Ascent</p>
+              <p className="label-caps text-[9px] text-[#dc2626]">Gulmarg Ascent</p>
               <p className="font-editorial text-2xl text-[#f5f3ef] tabular-nums">
                 {altitude.toLocaleString("en-IN")} m
               </p>
@@ -428,18 +428,15 @@ export default function CinematicHero() {
         <div className="relative z-20 border-t border-[#121517]/10 dark:border-white/10 bg-[#fbf9f5]/92 dark:bg-[#08090a]/85 backdrop-blur-md text-[#121517] dark:text-[#f5f3ef] transition-colors">
           <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-16 py-3.5 grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-8">
             <div>
-              <p className="label-caps text-[#725b38] dark:text-[#a9adb5] text-[10px]">
+              <p className="label-caps text-[#b91c1c] dark:text-[#a9adb5] text-[10px]">
                 Signature 6N/7D Circuit
               </p>
-              <p className="font-editorial text-base sm:text-lg text-[#121517] dark:text-[#e0aa3e]">
-                Starts ₹11,999/-{" "}
-                <span className="text-xs font-sans text-[#44474a] dark:text-[#a9adb5]">
-                  per person
-                </span>
+              <p className="font-editorial text-base sm:text-lg text-[#121517] dark:text-[#dc2626]">
+                Best Quote on enquiry
               </p>
             </div>
             <div>
-              <p className="label-caps text-[#725b38] dark:text-[#a9adb5] text-[10px]">
+              <p className="label-caps text-[#b91c1c] dark:text-[#a9adb5] text-[10px]">
                 Permitted Mountain Fleet
               </p>
               <p className="font-editorial text-base sm:text-lg text-[#121517] dark:text-[#f5f3ef]">
@@ -447,7 +444,7 @@ export default function CinematicHero() {
               </p>
             </div>
             <div>
-              <p className="label-caps text-[#725b38] dark:text-[#a9adb5] text-[10px]">
+              <p className="label-caps text-[#b91c1c] dark:text-[#a9adb5] text-[10px]">
                 Direct Local Host
               </p>
               <p className="font-editorial text-base sm:text-lg text-[#121517] dark:text-[#f5f3ef]">

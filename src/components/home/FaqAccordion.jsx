@@ -77,7 +77,7 @@ export default function FaqAccordion() {
     <section className="py-20 lg:py-28 bg-[#f5f3ef] border-t border-[#121517]/8">
       <div className="max-w-4xl mx-auto px-5 sm:px-8">
         <div className="text-center mb-12">
-          <p className="label-caps text-[#725b38] mb-3">Yatra &amp; Travel Clarity</p>
+          <p className="label-caps text-[#b91c1c] mb-3">Yatra &amp; Travel Clarity</p>
           <SplitHeading
             text="Pilgrim & Traveler FAQs"
             highlightWord="FAQs"
@@ -93,7 +93,7 @@ export default function FaqAccordion() {
                 key={faq.q}
                 data-faq-item
                 className={`bg-white border rounded-[6px] overflow-hidden transition-colors duration-300 ${
-                  isOpen ? "border-[#c5a880]" : "border-[#121517]/10 hover:border-[#c5a880]/60"
+                  isOpen ? "border-[#dc2626]" : "border-[#121517]/10 hover:border-[#dc2626]/60"
                 }`}
               >
                 <button
@@ -102,12 +102,12 @@ export default function FaqAccordion() {
                   aria-expanded={isOpen}
                   className="w-full px-6 py-5 flex items-center justify-between gap-4 text-left !bg-transparent hover:!bg-[#f5f3ef] dark:hover:!bg-[#242930] transition-colors group"
                 >
-                  <span className="font-editorial text-lg sm:text-xl text-[#121517] dark:text-[#f5f3ef] group-hover:text-[#725b38] dark:group-hover:text-[#e0aa3e] transition-colors">
+                  <span className="font-editorial text-lg sm:text-xl text-[#121517] dark:text-[#f5f3ef] group-hover:text-[#b91c1c] dark:group-hover:text-[#dc2626] transition-colors">
                     {faq.q}
                   </span>
                   <ChevronDown
-                    className={`w-5 h-5 text-[#725b38] shrink-0 transition-transform duration-300 ${
-                      isOpen ? "rotate-180 text-[#e0aa3e]" : ""
+                    className={`w-5 h-5 text-[#b91c1c] shrink-0 transition-transform duration-300 ${
+                      isOpen ? "rotate-180 text-[#dc2626]" : ""
                     }`}
                   />
                 </button>

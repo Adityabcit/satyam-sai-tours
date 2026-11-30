@@ -25,7 +25,7 @@ export default function GlobalError({ error, reset }) {
           </button>
           <Link
             href="/"
-            className="inline-flex items-center gap-2 px-5 py-3 rounded-[4px] border border-[#121517]/20 text-[#121517] label-caps hover:border-[#c5a880] transition-colors"
+            className="inline-flex items-center gap-2 px-5 py-3 rounded-[4px] border border-[#121517]/20 text-[#121517] label-caps hover:border-[#dc2626] transition-colors"
           >
             <ArrowLeft className="w-4 h-4" />
             Home

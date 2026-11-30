@@ -30,6 +30,13 @@ const ROUTE_LABELS = {
   "/destinations": "Sacred & Valley Hubs",
   "/fleet": "Mountain Fleet",
   "/services": "Pilgrimage Services",
+  "/blog": "Travel Guides & Blog",
+  "/vaishno-devi-tour-package": "Vaishno Devi & Katra Taxi",
+  "/kashmir-taxi-service": "Kashmir Taxi Service",
+  "/shiv-khori-4-devi-tour": "Shiv Khori & 4 Devi",
+  "/patnitop-bhaderwah-taxi": "Patnitop & Bhaderwah",
+  "/leh-ladakh-tour-package": "Leh Ladakh Tours",
+  "/himachal-amritsar-taxi": "Himachal & Amritsar",
   "/about": "Our Katra Heritage",
   "/contact": "24/7 Katra Desk",
   "/booking": "Expedition Dossier",
@@ -472,7 +479,7 @@ export default function TransitionProvider({ children }) {
           background:
             "radial-gradient(circle at 50% 45%, #16191e 0%, #0b0d0f 65%)",
         }}
-        className="fixed inset-0 z-[10001] border-b-2 border-b-[#e0aa3e] pointer-events-all select-none overflow-hidden flex items-center justify-center"
+        className="fixed inset-0 z-[10001] border-b-2 border-b-[#dc2626] pointer-events-all select-none overflow-hidden flex items-center justify-center"
       >
         <div
           ref={preStageRef}
@@ -492,7 +499,7 @@ export default function TransitionProvider({ children }) {
                 cx="48"
                 cy="48"
                 r="44"
-                stroke="rgba(224,170,62,0.18)"
+                stroke="rgba(220, 38, 38,0.18)"
                 strokeWidth="1.5"
               />
               <circle
@@ -500,12 +507,12 @@ export default function TransitionProvider({ children }) {
                 cx="48"
                 cy="48"
                 r="44"
-                stroke="#e0aa3e"
+                stroke="#dc2626"
                 strokeWidth="2"
                 strokeLinecap="round"
               />
             </svg>
-            <div className="relative w-[72px] h-[72px] rounded-full overflow-hidden border border-[#e0aa3e]/40 bg-white shadow-[0_0_32px_rgba(224,170,62,0.18)]">
+            <div className="relative w-[72px] h-[72px] rounded-full overflow-hidden border border-[#dc2626]/40 bg-white shadow-[0_0_32px_rgba(220, 38, 38,0.18)]">
               <Image
                 src="/images/logo.png"
                 alt=""
@@ -517,7 +524,7 @@ export default function TransitionProvider({ children }) {
             </div>
           </div>
 
-          <p ref={preSubRef} className="label-caps text-[10px] text-[#e0aa3e] mb-2">
+          <p ref={preSubRef} className="label-caps text-[10px] text-[#dc2626] mb-2">
             अतिथि देवो भव: • Jai Mata Di
           </p>
 
@@ -525,7 +532,7 @@ export default function TransitionProvider({ children }) {
             ref={preTitleRef}
             className="font-editorial text-3xl sm:text-5xl text-[#f5f3ef] tracking-tight"
           >
-            Satyam Sai <span className="italic text-[#e0aa3e]">Tour &amp; Travels</span>
+            Satyam Sai <span className="italic text-[#dc2626]">Tour &amp; Travels</span>
           </p>
 
           <p
@@ -538,7 +545,7 @@ export default function TransitionProvider({ children }) {
           <div
             ref={preLineRef}
             style={{ transform: "scaleX(0)" }}
-            className="mt-6 w-36 h-[1px] bg-gradient-to-r from-transparent via-[#e0aa3e] to-transparent origin-center"
+            className="mt-6 w-36 h-[1px] bg-gradient-to-r from-transparent via-[#dc2626] to-transparent origin-center"
           />
         </div>
       </div>
@@ -564,7 +571,7 @@ export default function TransitionProvider({ children }) {
             ref={goldRimRef}
             d="M 0 100 Q 50 100 100 100"
             fill="none"
-            stroke="#e0aa3e"
+            stroke="#dc2626"
             strokeWidth="2"
             vectorEffect="non-scaling-stroke"
           />
@@ -575,7 +582,7 @@ export default function TransitionProvider({ children }) {
           style={{ opacity: 0 }}
           className="absolute inset-0 flex flex-col items-center justify-center px-6 text-center pointer-events-none"
         >
-          <span className="label-caps text-[10px] text-[#e0aa3e] mb-2">
+          <span className="label-caps text-[10px] text-[#dc2626] mb-2">
             Satyam Sai • Alpine Atelier
           </span>
           <span className="font-editorial italic text-3xl sm:text-5xl text-[#f5f3ef] tracking-tight">
@@ -584,7 +591,7 @@ export default function TransitionProvider({ children }) {
           <div
             ref={badgeLineRef}
             style={{ transform: "scaleX(0)" }}
-            className="mt-4 w-28 h-[1px] bg-gradient-to-r from-transparent via-[#e0aa3e] to-transparent origin-center"
+            className="mt-4 w-28 h-[1px] bg-gradient-to-r from-transparent via-[#dc2626] to-transparent origin-center"
           />
         </div>
       </div>

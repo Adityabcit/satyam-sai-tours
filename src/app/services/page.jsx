@@ -19,7 +19,7 @@ export default function ServicesPage() {
       <section className="py-16 lg:py-24 bg-white border-b border-[#121517]/10">
         <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-16">
           <div className="max-w-3xl space-y-4">
-            <p className="label-caps text-[#725b38]">
+            <p className="label-caps text-[#b91c1c]">
               Pilgrim VIP Concierge • Railway Road, Katra
             </p>
             <SplitHeading
@@ -57,16 +57,16 @@ export default function ServicesPage() {
                     />
                   </div>
                   <div className="p-6 space-y-3">
-                    <p className="label-caps text-[10px] text-[#725b38]">{srv.code}</p>
+                    <p className="label-caps text-[10px] text-[#b91c1c]">{srv.code}</p>
                     <h2 className="font-editorial text-2xl text-[#121517]">{srv.title}</h2>
-                    <p className="text-xs font-semibold text-[#725b38]">{srv.subtitle}</p>
+                    <p className="text-xs font-semibold text-[#b91c1c]">{srv.subtitle}</p>
                     <p className="text-sm text-[#44474a] leading-relaxed">
                       {srv.description}
                     </p>
                     <ul className="space-y-2 pt-3 border-t border-[#121517]/8">
                       {srv.details.map((d) => (
                         <li key={d} className="flex items-start gap-2 text-xs text-[#44474a]">
-                          <Check className="w-3.5 h-3.5 text-[#725b38] shrink-0 mt-0.5" />
+                          <Check className="w-3.5 h-3.5 text-[#b91c1c] shrink-0 mt-0.5" />
                           <span>{d}</span>
                         </li>
                       ))}
@@ -92,7 +92,7 @@ export default function ServicesPage() {
           {/* Nocturne Direct Desk CTA */}
           <div className="mt-16 p-8 sm:p-12 rounded-[8px] bg-[#0d0f11] text-[#f5f3ef] flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
             <div className="space-y-2 max-w-2xl">
-              <p className="label-caps text-[#e0aa3e]">Direct Katra Ground Support</p>
+              <p className="label-caps text-[#dc2626]">Direct Katra Ground Support</p>
               <h2 className="font-editorial text-3xl sm:text-4xl">
                 Planning a Yatra with Senior Citizens or a Large Family Sangh?
               </h2>
@@ -104,14 +104,14 @@ export default function ServicesPage() {
             <div className="flex flex-wrap gap-3 shrink-0">
               <a
                 href={SITE.telHref}
-                className="inline-flex items-center gap-2 px-5 py-3.5 rounded-[4px] bg-[#e0aa3e] text-[#121517] label-caps font-semibold hover:bg-[#eec061] transition-colors"
+                className="inline-flex items-center gap-2 px-5 py-3.5 rounded-[4px] bg-[#dc2626] text-white label-caps font-semibold hover:bg-[#b91c1c] transition-colors"
               >
                 <Phone className="w-4 h-4" />
                 {SITE.phone}
               </a>
               <Link
                 href="/contact"
-                className="inline-flex items-center gap-2 px-5 py-3.5 rounded-[4px] border border-[#3d444e] text-[#f5f3ef] hover:border-[#e0aa3e] label-caps transition-colors"
+                className="inline-flex items-center gap-2 px-5 py-3.5 rounded-[4px] border border-[#3d444e] text-[#f5f3ef] hover:border-[#dc2626] label-caps transition-colors"
               >
                 Contact Desk
                 <ArrowRight className="w-4 h-4" />

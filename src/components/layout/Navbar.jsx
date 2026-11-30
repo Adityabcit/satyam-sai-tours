@@ -17,6 +17,7 @@ const NAV_LINKS = [
   { href: "/destinations", label: "Destinations" },
   { href: "/fleet", label: "Fleet" },
   { href: "/services", label: "Services" },
+  { href: "/blog", label: "Blog" },
   { href: "/about", label: "About" },
   { href: "/contact", label: "Contact" },
 ];
@@ -112,11 +113,11 @@ export default function Navbar() {
       <div className="bg-[#0d0f11] text-[#f5f3ef] border-b border-[#262c34]">
         <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 xl:px-16 py-2 flex flex-wrap items-center justify-between gap-2 text-xs">
           <div className="flex items-center gap-4 text-[#a9adb5]">
-            <span className="label-caps text-[10px] text-[#e0aa3e]">
+            <span className="label-caps text-[10px] text-[#dc2626]">
               {SITE.tagline}
             </span>
             <span className="hidden md:inline-flex items-center gap-1.5 label-caps text-[10px]">
-              <MapPin className="w-3 h-3 text-[#e0aa3e]" />
+              <MapPin className="w-3 h-3 text-[#dc2626]" />
               Railway Road, Katra (J&amp;K) – 182320
             </span>
           </div>
@@ -126,9 +127,9 @@ export default function Navbar() {
             </span>
             <a
               href={SITE.telHref}
-              className="inline-flex items-center gap-1.5 label-caps text-[10px] text-[#f5f3ef] hover:text-[#e0aa3e] transition-colors"
+              className="inline-flex items-center gap-1.5 label-caps text-[10px] text-[#f5f3ef] hover:text-[#dc2626] transition-colors"
             >
-              <Phone className="w-3 h-3 text-[#e0aa3e]" />
+              <Phone className="w-3 h-3 text-[#dc2626]" />
               {SITE.phone}
             </a>
           </div>
@@ -140,7 +141,7 @@ export default function Navbar() {
         <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 xl:px-16 h-[76px] flex items-center justify-between gap-3">
           {/* Brand Mark */}
           <Link href="/" className="flex items-center gap-2.5 shrink-0 group">
-            <div className="relative w-11 h-11 rounded-full overflow-hidden border border-[#c5a880]/60 bg-white shadow-sm group-hover:scale-105 transition-transform duration-300">
+            <div className="relative w-11 h-11 rounded-full overflow-hidden border border-[#dc2626]/60 bg-white shadow-sm group-hover:scale-105 transition-transform duration-300">
               <Image
                 src="/images/logo.png"
                 alt="Satyam Sai Tour & Travels Emblem"
@@ -154,7 +155,7 @@ export default function Navbar() {
               <span className="block font-editorial text-lg sm:text-xl text-[#121517] dark:text-[#f5f3ef] tracking-tight">
                 Satyam Sai
               </span>
-              <span className="block label-caps text-[9px] text-[#725b38] dark:text-[#e0aa3e] tracking-[0.16em]">
+              <span className="block label-caps text-[9px] text-[#b91c1c] dark:text-[#dc2626] tracking-[0.16em]">
                 Tour &amp; Travels • Katra
               </span>
             </div>
@@ -186,13 +187,13 @@ export default function Navbar() {
                     </span>
                     <span
                       aria-hidden="true"
-                      className="block font-editorial italic text-[#725b38] dark:text-[#e0aa3e] transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-translate-y-full"
+                      className="block font-editorial italic text-[#b91c1c] dark:text-[#dc2626] transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-translate-y-full"
                     >
                       {link.label}
                     </span>
                   </span>
                   <span
-                    className={`absolute bottom-0 left-0 right-0 h-[2px] bg-[#c5a880] dark:bg-[#e0aa3e] origin-center transition-transform duration-300 ${
+                    className={`absolute bottom-0 left-0 right-0 h-[2px] bg-[#dc2626] dark:bg-[#dc2626] origin-center transition-transform duration-300 ${
                       isActive ? "scale-x-100" : "scale-x-0 group-hover:scale-x-100"
                     }`}
                   />
@@ -225,7 +226,7 @@ export default function Navbar() {
             <Link
               href="/booking"
               data-cursor="BOOK"
-              className="hidden md:inline-flex items-center justify-center h-9 px-4 rounded-[4px] bg-[#121517] dark:bg-[#e0aa3e] hover:bg-[#1e2328] dark:hover:bg-[#eec061] text-white dark:text-[#121517] border-b-2 border-[#c5a880] dark:border-[#b88628] label-caps text-[10px] font-semibold whitespace-nowrap shrink-0 transition-colors"
+              className="hidden md:inline-flex items-center justify-center h-9 px-4 rounded-[4px] bg-[#121517] dark:bg-[#dc2626] hover:bg-[#1e2328] dark:hover:bg-[#b91c1c] text-white dark:text-white border-b-2 border-[#dc2626] dark:border-[#991b1b] label-caps text-[10px] font-semibold whitespace-nowrap shrink-0 transition-colors"
             >
               Book Request
             </Link>
@@ -266,17 +267,17 @@ export default function Navbar() {
                 onClick={() => setMobileOpen(false)}
                 className={`group flex items-center justify-between py-3.5 px-4 rounded-[6px] border-b border-[#121517]/8 dark:border-white/8 transition-colors ${
                   isActive
-                    ? "bg-[#f0eeea] dark:bg-[#171a1e] text-[#121517] dark:text-[#f5f3ef] border-l-2 border-l-[#c5a880] dark:border-l-[#e0aa3e]"
+                    ? "bg-[#f0eeea] dark:bg-[#171a1e] text-[#121517] dark:text-[#f5f3ef] border-l-2 border-l-[#dc2626] dark:border-l-[#dc2626]"
                     : "text-[#44474a] dark:text-[#a9adb5] hover:bg-[#f5f3ef] dark:hover:bg-[#171a1e] hover:text-[#121517] dark:hover:text-[#f5f3ef]"
                 }`}
               >
                 <span className="flex items-center gap-3.5">
-                  <span className="label-caps text-[10px] text-[#725b38] dark:text-[#e0aa3e] tabular-nums">
+                  <span className="label-caps text-[10px] text-[#b91c1c] dark:text-[#dc2626] tabular-nums">
                     {String(idx + 1).padStart(2, "0")}
                   </span>
                   <span className="font-editorial text-xl">{link.label}</span>
                 </span>
-                <ArrowUpRight className="w-4 h-4 opacity-50 group-hover:opacity-100 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all text-[#725b38] dark:text-[#e0aa3e]" />
+                <ArrowUpRight className="w-4 h-4 opacity-50 group-hover:opacity-100 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all text-[#b91c1c] dark:text-[#dc2626]" />
               </Link>
             );
           })}
@@ -288,7 +289,7 @@ export default function Navbar() {
             <Link
               href="/booking"
               onClick={() => setMobileOpen(false)}
-              className="w-full text-center py-3.5 rounded-[4px] bg-[#121517] dark:bg-[#e0aa3e] text-white dark:text-[#121517] label-caps font-semibold"
+              className="w-full text-center py-3.5 rounded-[4px] bg-[#121517] dark:bg-[#dc2626] text-white dark:text-white label-caps font-semibold"
             >
               Start Booking Request
             </Link>
@@ -305,7 +306,7 @@ export default function Navbar() {
               href={SITE.telHref}
               className="w-full inline-flex items-center justify-center gap-2 py-3.5 rounded-[4px] border border-[#121517]/20 dark:border-[#3d444e] text-[#121517] dark:text-[#f5f3ef] label-caps font-semibold"
             >
-              <Phone className="w-4 h-4 text-[#725b38] dark:text-[#e0aa3e]" />
+              <Phone className="w-4 h-4 text-[#b91c1c] dark:text-[#dc2626]" />
               Call {SITE.phone}
             </a>
           </div>

@@ -9,20 +9,36 @@ import { PACKAGES, PACKAGE_CATEGORIES } from "@/data/packages";
 import { getWhatsAppUrl } from "@/data/site";
 import TiltCard from "@/components/motion/TiltCard";
 
-export default function PackagesFilterGrid() {
+const PRIORITY_ALL_ORDER = [
+  "mata-vaishno-devi-special",
+  "kashmir-divine-yatra",
+  "bhaderwah-valley-escape",
+  "patnitop-sanasar-retreat",
+];
+
+export default function PackagesFilterGrid({ maxItems = null }) {
   const [selectedCategory, setSelectedCategory] = useState("All");
   const gridRef = useRef(null);
   const tabBarRef = useRef(null);
   const pillRef = useRef(null);
 
-  const filtered =
+  const allFiltered =
     selectedCategory === "All"
-      ? PACKAGES
+      ? [...PACKAGES].sort((a, b) => {
+          const ia = PRIORITY_ALL_ORDER.indexOf(a.slug);
+          const ib = PRIORITY_ALL_ORDER.indexOf(b.slug);
+          if (ia !== -1 && ib !== -1) return ia - ib;
+          if (ia !== -1) return -1;
+          if (ib !== -1) return 1;
+          return 0;
+        })
       : PACKAGES.filter(
           (pkg) =>
             pkg.category === selectedCategory ||
             (pkg.categories && pkg.categories.includes(selectedCategory))
         );
+
+  const filtered = maxItems ? allFiltered.slice(0, maxItems) : allFiltered;
 
   useEffect(() => {
     const bar = tabBarRef.current;
@@ -77,7 +93,7 @@ export default function PackagesFilterGrid() {
         <span
           ref={pillRef}
           aria-hidden="true"
-          className="absolute top-0 left-0 rounded-full bg-[#121517] dark:bg-[#e0aa3e] pointer-events-none z-0"
+          className="absolute top-0 left-0 rounded-full bg-[#121517] dark:bg-[#dc2626] pointer-events-none z-0"
         />
         {PACKAGE_CATEGORIES.map((cat) => {
           const active = selectedCategory === cat;
@@ -89,8 +105,8 @@ export default function PackagesFilterGrid() {
               onClick={() => setSelectedCategory(cat)}
               className={`relative z-10 px-4 py-2 rounded-full label-caps text-[10px] transition-colors duration-300 ${
                 active
-                  ? "text-[#e0aa3e] dark:text-[#121517] font-semibold"
-                  : "text-[#44474a] border border-[#121517]/15 hover:border-[#c5a880] hover:text-[#121517]"
+                  ? "text-white dark:text-white font-semibold"
+                  : "text-[#44474a] border border-[#121517]/15 hover:border-[#dc2626] hover:text-[#121517]"
               }`}
             >
               {cat}
@@ -121,35 +137,35 @@ export default function PackagesFilterGrid() {
                     className="object-cover group-hover:scale-105 transition-transform duration-700"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-[#08090a]/75 via-transparent to-transparent" />
-                  <span className="absolute top-3 left-3 px-2.5 py-1 rounded-[4px] bg-[#0d0f11]/90 text-[#e0aa3e] label-caps text-[9px]">
+                  <span className="absolute top-3 left-3 px-2.5 py-1 rounded-[4px] bg-[#dc2626] text-white shadow-sm label-caps text-[9px]">
                     {pkg.badge}
                   </span>
                   <span className="absolute bottom-3 left-3 inline-flex items-center gap-1.5 text-white label-caps text-[10px]">
-                    <Clock className="w-3 h-3 text-[#e0aa3e]" />
+                    <Clock className="w-3 h-3 text-[#dc2626]" />
                     {pkg.duration}
                   </span>
                 </Link>
 
                 <div className="p-6 space-y-3">
-                  <p className="label-caps text-[10px] text-[#725b38]">{pkg.category}</p>
+                  <p className="label-caps text-[10px] text-[#b91c1c]">{pkg.category}</p>
                   <h2 className="font-editorial text-2xl text-[#121517]">
                     <Link
                       href={`/packages/${pkg.slug}`}
-                      className="hover:text-[#725b38] transition-colors"
+                      className="hover:text-[#b91c1c] transition-colors"
                     >
                       {pkg.title}
                     </Link>
                   </h2>
                   <p className="text-sm text-[#44474a] leading-relaxed">{pkg.subtitle}</p>
                   <p className="text-xs text-[#75777a] flex items-start gap-1.5 pt-1">
-                    <MapPin className="w-3.5 h-3.5 text-[#725b38] shrink-0 mt-0.5" />
+                    <MapPin className="w-3.5 h-3.5 text-[#b91c1c] shrink-0 mt-0.5" />
                     <span>{pkg.route}</span>
                   </p>
 
                   <ul className="space-y-1.5 pt-3 border-t border-[#121517]/8">
                     {pkg.highlights.slice(0, 3).map((item) => (
                       <li key={item} className="text-xs text-[#44474a] flex items-start gap-2">
-                        <span className="text-[#c5a880]">✦</span>
+                        <span className="text-[#dc2626]">✦</span>
                         <span>{item}</span>
                       </li>
                     ))}
@@ -161,11 +177,11 @@ export default function PackagesFilterGrid() {
               <div className="px-5 py-4 border-t border-[#121517]/8 flex items-center justify-between gap-2 bg-[#fbf9f5]">
                 <div className="min-w-0">
                   <p className="label-caps text-[9px] text-[#75777a]">Tariff</p>
-                  <p className="font-editorial text-lg xl:text-xl text-[#121517] whitespace-nowrap">
-                    {pkg.priceLabel}
+                  <p className="font-editorial text-xl text-[#121517] leading-tight">
+                    Best Quote
                   </p>
-                  <p className="text-[11px] text-[#75777a] whitespace-nowrap">
-                    {pkg.priceUnit}
+                  <p className="text-[11px] text-[#75777a] leading-tight">
+                    on enquiry
                   </p>
                 </div>
                 <div className="flex items-center gap-2 shrink-0">

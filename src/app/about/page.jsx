@@ -47,7 +47,7 @@ export default function AboutPage() {
         <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-16">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
             <div className="lg:col-span-7 space-y-5">
-              <p className="label-caps text-[#725b38]">
+              <p className="label-caps text-[#b91c1c]">
                 Himalayan Heritage &amp; Sanctum Provenance
               </p>
               <SplitHeading
@@ -69,14 +69,14 @@ export default function AboutPage() {
                   href={getWhatsAppUrl("Jai Mata Di! I would like to consult Amit Thakur for an upcoming yatra.")}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-6 py-3.5 rounded-[4px] bg-[#121517] hover:bg-[#1e2328] text-white border-b-2 border-[#c5a880] label-caps font-semibold transition-colors"
+                  className="inline-flex items-center gap-2 px-6 py-3.5 rounded-[4px] bg-[#121517] hover:bg-[#1e2328] text-white border-b-2 border-[#dc2626] label-caps font-semibold transition-colors"
                 >
                   <MessageCircle className="w-4 h-4 text-[#25d366]" />
                   Consult Amit Thakur
                 </a>
                 <Link
                   href="/packages"
-                  className="inline-flex items-center gap-2 px-6 py-3.5 rounded-[4px] border border-[#121517]/20 hover:border-[#c5a880] text-[#121517] label-caps transition-colors"
+                  className="inline-flex items-center gap-2 px-6 py-3.5 rounded-[4px] border border-[#121517]/20 hover:border-[#dc2626] text-[#121517] label-caps transition-colors"
                 >
                   Explore Packages
                 </Link>
@@ -95,7 +95,7 @@ export default function AboutPage() {
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#08090a]/75 via-transparent to-transparent" />
                 <div className="absolute bottom-5 left-5 right-5 text-[#f5f3ef]">
-                  <p className="label-caps text-[10px] text-[#e0aa3e]">
+                  <p className="label-caps text-[10px] text-[#dc2626]">
                     Registered Head Office
                   </p>
                   <p className="font-editorial text-xl mt-1">
@@ -113,7 +113,7 @@ export default function AboutPage() {
         <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-16">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center bg-white border border-[#121517]/10 rounded-[8px] p-6 sm:p-10 lg:p-12 shadow-atelier">
             <div className="lg:col-span-4 space-y-4">
-              <div className="relative aspect-[4/5] rounded-[6px] overflow-hidden border border-[#c5a880]/40">
+              <div className="relative aspect-[4/5] rounded-[6px] overflow-hidden border border-[#dc2626]/40">
                 <Image
                   src="/images/amit-thakur.jpg"
                   alt="Amit Thakur — Proprietor, Satyam Sai Tour & Travels"
@@ -124,14 +124,14 @@ export default function AboutPage() {
               </div>
               <div>
                 <p className="font-editorial text-2xl text-[#121517]">{SITE.proprietor}</p>
-                <p className="label-caps text-[10px] text-[#725b38]">
+                <p className="label-caps text-[10px] text-[#b91c1c]">
                   Proprietor &amp; Chief Mountain Host
                 </p>
               </div>
             </div>
 
             <div className="lg:col-span-8 space-y-5">
-              <p className="label-caps text-[#725b38]">Proprietor&apos;s Personal Pledge</p>
+              <p className="label-caps text-[#b91c1c]">Proprietor&apos;s Personal Pledge</p>
               <ScrubText
                 text="“Every elder and family who arrives in Katra is our honored guest.”"
                 className="font-editorial text-3xl sm:text-4xl text-[#121517] leading-snug"
@@ -152,7 +152,7 @@ export default function AboutPage() {
                   href={SITE.telHref}
                   className="inline-flex items-center gap-2 px-5 py-3 rounded-[4px] bg-[#121517] text-white label-caps text-[10px]"
                 >
-                  <Phone className="w-3.5 h-3.5 text-[#e0aa3e]" />
+                  <Phone className="w-3.5 h-3.5 text-[#dc2626]" />
                   Direct Line: {SITE.phone}
                 </a>
                 <span className="label-caps text-[10px] text-[#75777a]">
@@ -168,7 +168,7 @@ export default function AboutPage() {
       <section className="py-16 lg:py-20 bg-[#f5f3ef] border-y border-[#121517]/10">
         <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-16 space-y-10">
           <div>
-            <p className="label-caps text-[#725b38] mb-2">Ethos &amp; Operational Tenets</p>
+            <p className="label-caps text-[#b91c1c] mb-2">Ethos &amp; Operational Tenets</p>
             <h2 className="font-editorial text-3xl sm:text-5xl text-[#121517]">
               Four Guiding Pillars of Our Seva
             </h2>
@@ -183,8 +183,8 @@ export default function AboutPage() {
                   className="p-6 rounded-[8px] bg-white border border-[#121517]/10 shadow-atelier space-y-3"
                 >
                   <div className="flex items-center justify-between">
-                    <span className="label-caps text-[10px] text-[#725b38]">{p.code}</span>
-                    <Icon className="w-5 h-5 text-[#725b38]" />
+                    <span className="label-caps text-[10px] text-[#b91c1c]">{p.code}</span>
+                    <Icon className="w-5 h-5 text-[#b91c1c]" />
                   </div>
                   <h3 className="font-editorial text-2xl text-[#121517]">{p.title}</h3>
                   <p className="text-sm text-[#44474a] leading-relaxed">{p.desc}</p>
@@ -200,7 +200,7 @@ export default function AboutPage() {
         <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-16">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
             <div className="lg:col-span-5 space-y-4">
-              <p className="label-caps text-[#725b38]">On-Ground Presence</p>
+              <p className="label-caps text-[#b91c1c]">On-Ground Presence</p>
               <h2 className="font-editorial text-3xl sm:text-4xl text-[#121517]">
                 Three Regional Desks Across Jammu, Kashmir &amp; Ladakh
               </h2>

@@ -28,7 +28,7 @@ export const metadata = {
     template: "%s | Satyam Sai Tour & Travels",
   },
   description:
-    "Registered Katra Destination Management Company & ground operator under Proprietor Amit Thakur. Bespoke Mata Vaishno Devi darshans, Kashmir & Divine Yatra (6N/7D from ₹11,999/-), Leh-Ladakh, and permitted mountain fleet.",
+    "Registered Katra Destination Management Company & ground operator under Proprietor Amit Thakur. Bespoke Mata Vaishno Devi darshans, Kashmir & Divine Yatra (6N/7D), Leh-Ladakh, and permitted mountain fleet.",
   keywords: [
     "Satyam Sai Tour and Travels",
     "Katra tour operator",
@@ -83,8 +83,8 @@ export default function RootLayout({ children }) {
   };
 
   return (
-    <html lang="en">
-      <body className="min-h-screen flex flex-col bg-[#fbf9f5] text-[#1b1c1a] antialiased selection:bg-[#c5a880]/30 selection:text-[#121517]">
+    <html lang="en" suppressHydrationWarning>
+      <body className="min-h-screen flex flex-col bg-[#fbf9f5] text-[#1b1c1a] antialiased selection:bg-[#dc2626]/30 selection:text-white">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}

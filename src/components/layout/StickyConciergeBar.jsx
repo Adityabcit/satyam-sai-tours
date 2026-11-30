@@ -17,8 +17,8 @@ import WhatsAppIcon from "@/components/ui/WhatsAppIcon";
 const WHATSAPP_TOPICS = [
   {
     title: "Kashmir & Divine Yatra (6N/7D)",
-    subtitle: "Starts ₹11,999/- per person",
-    msg: "Jai Mata Di! I would like to enquire about the Kashmir & Divine Yatra (6N/7D) package starting at ₹11,999/-.",
+    subtitle: "Best Quote on enquiry",
+    msg: "Jai Mata Di! I would like to enquire about the Kashmir & Divine Yatra (6N/7D) package.",
   },
   {
     title: "Helicopter / VIP Darshan / RFID",
@@ -63,11 +63,11 @@ export default function StickyConciergeBar() {
           ref={drawerRef}
           role="dialog"
           aria-label="WhatsApp Concierge Quick Menu"
-          className="w-[310px] sm:w-[350px] rounded-[10px] bg-[#0d0f11]/95 backdrop-blur-xl text-[#f5f3ef] border border-[#e0aa3e]/45 shadow-[0_24px_60px_rgba(0,0,0,0.55)] overflow-hidden"
+          className="w-[310px] sm:w-[350px] rounded-[10px] bg-[#0d0f11]/95 backdrop-blur-xl text-[#f5f3ef] border border-[#dc2626]/45 shadow-[0_24px_60px_rgba(0,0,0,0.55)] overflow-hidden"
         >
           <div className="px-4 py-3.5 bg-[#171a1e] border-b border-[#262c34] flex items-center justify-between">
             <div className="flex items-center gap-3">
-              <div className="relative w-9 h-9 rounded-full overflow-hidden border border-[#e0aa3e]/60 shrink-0">
+              <div className="relative w-9 h-9 rounded-full overflow-hidden border border-[#dc2626]/60 shrink-0">
                 <Image
                   src="/images/amit-thakur.jpg"
                   alt={SITE.proprietor}
@@ -77,7 +77,7 @@ export default function StickyConciergeBar() {
                 />
               </div>
               <div>
-                <p className="label-caps text-[9px] text-[#e0aa3e]">
+                <p className="label-caps text-[9px] text-[#dc2626]">
                   Direct Katra Concierge
                 </p>
                 <p className="font-editorial text-lg text-[#f5f3ef] leading-tight">
@@ -119,15 +119,15 @@ export default function StickyConciergeBar() {
           <div className="px-3 pb-3 pt-1 flex items-center gap-2">
             <a
               href={SITE.telHref}
-              className="flex-1 inline-flex items-center justify-center gap-1.5 py-2.5 rounded-[4px] border border-[#3d444e] hover:border-[#e0aa3e] text-[#f5f3ef] label-caps text-[10px] transition-colors"
+              className="flex-1 inline-flex items-center justify-center gap-1.5 py-2.5 rounded-[4px] border border-[#3d444e] hover:border-[#dc2626] text-[#f5f3ef] label-caps text-[10px] transition-colors"
             >
-              <Phone className="w-3.5 h-3.5 text-[#e0aa3e]" />
+              <Phone className="w-3.5 h-3.5 text-[#dc2626]" />
               Call
             </a>
             <Link
               href="/booking"
               onClick={() => setWaOpen(false)}
-              className="flex-1 inline-flex items-center justify-center gap-1.5 py-2.5 rounded-[4px] bg-[#e0aa3e] hover:bg-[#eec061] text-[#121517] label-caps text-[10px] font-semibold transition-colors"
+              className="flex-1 inline-flex items-center justify-center gap-1.5 py-2.5 rounded-[4px] bg-[#dc2626] hover:bg-[#b91c1c] text-white label-caps text-[10px] font-semibold transition-colors"
             >
               <CalendarCheck className="w-3.5 h-3.5" />
               Book Form
@@ -143,7 +143,7 @@ export default function StickyConciergeBar() {
         aria-label="Open WhatsApp Concierge"
         aria-expanded={waOpen}
         data-cursor="CHAT"
-        className="group inline-flex items-center gap-2.5 p-1.5 sm:pl-2 sm:pr-4 sm:py-2 rounded-full bg-[#0d0f11]/95 backdrop-blur-md text-[#f5f3ef] border border-[#e0aa3e]/45 hover:border-[#25d366] shadow-[0_14px_34px_rgba(0,0,0,0.4)] transition-all duration-300 hover:-translate-y-0.5"
+        className="group inline-flex items-center gap-2.5 p-1.5 sm:pl-2 sm:pr-4 sm:py-2 rounded-full bg-[#0d0f11]/95 backdrop-blur-md text-[#f5f3ef] border border-[#dc2626]/45 hover:border-[#25d366] shadow-[0_14px_34px_rgba(0,0,0,0.4)] transition-all duration-300 hover:-translate-y-0.5"
       >
         <span className="relative w-9 h-9 rounded-full bg-[#25d366] text-[#121517] flex items-center justify-center shrink-0">
           {waOpen ? (
@@ -154,7 +154,7 @@ export default function StickyConciergeBar() {
           <span className="absolute -top-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-[#25d366] ring-2 ring-[#0d0f11] animate-pulse" />
         </span>
         <span className="hidden sm:block text-left leading-tight">
-          <span className="block label-caps text-[9px] text-[#e0aa3e]">
+          <span className="block label-caps text-[9px] text-[#dc2626]">
             Katra Desk
           </span>
           <span className="block text-xs font-semibold text-[#f5f3ef] group-hover:text-[#25d366] transition-colors">

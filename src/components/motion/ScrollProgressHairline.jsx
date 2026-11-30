@@ -38,7 +38,7 @@ export default function ScrollProgressHairline() {
       <div
         ref={barRef}
         style={{ transform: "scaleX(0)" }}
-        className="w-full h-full bg-gradient-to-r from-[#c5a880] via-[#e0aa3e] to-[#bc2c2c] origin-left"
+        className="w-full h-full bg-gradient-to-r from-[#dc2626] via-[#dc2626] to-[#bc2c2c] origin-left"
       />
     </div>
   );

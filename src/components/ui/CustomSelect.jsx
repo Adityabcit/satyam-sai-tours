@@ -72,14 +72,14 @@ export default function CustomSelect({
         aria-expanded={open}
         className={`w-full h-12 px-4 rounded-[4px] border text-sm flex items-center justify-between gap-3 transition-colors ${
           isDark
-            ? "!bg-[#171a1e] !border-[#3d444e] hover:!border-[#e0aa3e] !text-[#f5f3ef]"
-            : "bg-[#fbf9f5] dark:bg-[#121518] border-[#121517]/20 dark:border-[#3d444e] hover:border-[#c5a880] dark:hover:border-[#e0aa3e] text-[#121517] dark:text-[#f5f3ef]"
+            ? "!bg-[#171a1e] !border-[#3d444e] hover:!border-[#dc2626] !text-[#f5f3ef]"
+            : "bg-[#fbf9f5] dark:bg-[#121518] border-[#121517]/20 dark:border-[#3d444e] hover:border-[#dc2626] dark:hover:border-[#dc2626] text-[#121517] dark:text-[#f5f3ef]"
         }`}
       >
         <span className="truncate text-left">{displayLabel}</span>
         <ChevronDown
           className={`w-4 h-4 shrink-0 transition-transform duration-300 ${
-            open ? "rotate-180 text-[#e0aa3e]" : "text-[#75777a]"
+            open ? "rotate-180 text-[#dc2626]" : "text-[#75777a]"
           }`}
         />
       </button>
@@ -112,15 +112,15 @@ export default function CustomSelect({
                 className={`w-full px-4 py-2.5 text-left text-sm flex items-center justify-between gap-2 transition-colors ${
                   isSelected
                     ? isDark
-                      ? "!bg-[#261e0e] !text-[#e0aa3e] font-semibold"
-                      : "!bg-[#121517] !text-[#e0aa3e] font-semibold dark:!bg-[#261e0e] dark:!text-[#e0aa3e]"
+                      ? "!bg-[#dc2626] !text-white font-semibold"
+                      : "!bg-[#dc2626] !text-white font-semibold dark:!bg-[#dc2626] dark:!text-white"
                     : isDark
-                    ? "!bg-transparent !text-[#f5f3ef] hover:!bg-[#242930] hover:!text-[#e0aa3e]"
-                    : "!bg-transparent !text-[#121517] hover:!bg-[#eae8e4] hover:!text-[#121517] dark:!text-[#f5f3ef] dark:hover:!bg-[#242930] dark:hover:!text-[#e0aa3e]"
+                    ? "!bg-transparent !text-[#f5f3ef] hover:!bg-[#242930] hover:!text-[#f87171]"
+                    : "!bg-transparent !text-[#121517] hover:!bg-[#eae8e4] hover:!text-[#121517] dark:!text-[#f5f3ef] dark:hover:!bg-[#242930] dark:hover:!text-[#f87171]"
                 }`}
               >
                 <span className="truncate">{optLabel}</span>
-                {isSelected && <Check className="w-3.5 h-3.5 shrink-0 text-[#e0aa3e]" />}
+                {isSelected && <Check className="w-3.5 h-3.5 shrink-0 text-[#dc2626]" />}
               </button>
             );
           })}

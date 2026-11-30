@@ -46,15 +46,15 @@ export default async function DestinationDetailPage({ params }) {
 
         <div className="relative z-10 max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-16">
           <nav aria-label="Breadcrumb" className="label-caps text-[10px] text-[#a9adb5] mb-6 flex flex-wrap items-center gap-2">
-            <Link href="/" className="hover:text-[#e0aa3e]">Home</Link>
+            <Link href="/" className="hover:text-[#dc2626]">Home</Link>
             <span>/</span>
-            <Link href="/destinations" className="hover:text-[#e0aa3e]">Destinations</Link>
+            <Link href="/destinations" className="hover:text-[#dc2626]">Destinations</Link>
             <span>/</span>
-            <span className="text-[#e0aa3e]">{dest.name}</span>
+            <span className="text-[#dc2626]">{dest.name}</span>
           </nav>
 
           <div className="max-w-3xl space-y-4">
-            <p className="label-caps text-[#e0aa3e]">{dest.region}</p>
+            <p className="label-caps text-[#dc2626]">{dest.region}</p>
             <h1 className="font-editorial text-4xl sm:text-6xl text-[#f5f3ef] leading-[1.08]">
               {dest.name}
             </h1>
@@ -63,11 +63,11 @@ export default async function DestinationDetailPage({ params }) {
             </p>
             <div className="flex flex-wrap gap-5 pt-2 text-xs text-[#a9adb5]">
               <span className="inline-flex items-center gap-1.5">
-                <Mountain className="w-4 h-4 text-[#e0aa3e]" />
+                <Mountain className="w-4 h-4 text-[#dc2626]" />
                 Elevation: {dest.elevation}
               </span>
               <span className="inline-flex items-center gap-1.5">
-                <Calendar className="w-4 h-4 text-[#e0aa3e]" />
+                <Calendar className="w-4 h-4 text-[#dc2626]" />
                 Best Season: {dest.bestSeason}
               </span>
             </div>
@@ -80,7 +80,7 @@ export default async function DestinationDetailPage({ params }) {
         <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-16 space-y-16">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
             <div className="lg:col-span-7 space-y-6">
-              <p className="label-caps text-[#725b38]">Overview &amp; Ground Support</p>
+              <p className="label-caps text-[#b91c1c]">Overview &amp; Ground Support</p>
               <h2 className="font-editorial text-3xl text-[#121517]">
                 Orchestrated by Our Local Ground Desk
               </h2>
@@ -92,7 +92,7 @@ export default async function DestinationDetailPage({ params }) {
                     key={h.label}
                     className="p-4 rounded-[6px] bg-white border border-[#121517]/10"
                   >
-                    <p className="label-caps text-[9px] text-[#725b38]">{h.label}</p>
+                    <p className="label-caps text-[9px] text-[#b91c1c]">{h.label}</p>
                     <p className="font-editorial text-xl text-[#121517] mt-1">{h.value}</p>
                     <p className="text-xs text-[#75777a]">{h.sub}</p>
                   </div>
@@ -101,14 +101,14 @@ export default async function DestinationDetailPage({ params }) {
             </div>
 
             <div className="lg:col-span-5 bg-white border border-[#121517]/10 rounded-[8px] p-6 sm:p-8 shadow-atelier space-y-6 self-start">
-              <p className="label-caps text-[#725b38]">Concierge Assistance</p>
+              <p className="label-caps text-[#b91c1c]">Concierge Assistance</p>
               <h3 className="font-editorial text-2xl text-[#121517]">
                 Satyam Sai Ground Services Here
               </h3>
               <ul className="space-y-3">
                 {dest.conciergeServices.map((s) => (
                   <li key={s} className="flex items-start gap-2.5 text-sm text-[#44474a]">
-                    <Check className="w-4 h-4 text-[#725b38] shrink-0 mt-0.5" />
+                    <Check className="w-4 h-4 text-[#b91c1c] shrink-0 mt-0.5" />
                     <span>{s}</span>
                   </li>
                 ))}

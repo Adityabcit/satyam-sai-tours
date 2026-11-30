@@ -9,37 +9,37 @@ export const PACKAGES = [
     duration: "6 Nights / 7 Days",
     route: "Katra → Shiv Khori → Peeda → Srinagar → Gulmarg → Pahalgam",
     elevation: "Up to 13,780 FT (Apharwat Peak)",
-    startingPrice: 11999,
-    priceLabel: "₹11,999/-",
-    priceUnit: "per person",
-    priceNote: "Starts from ₹11,999/- per person (10+ PAX Group Tier • All Tolls & Taxes Included)",
+    startingPrice: null,
+    priceLabel: "Best Quote on enquiry",
+    priceUnit: "",
+    priceNote: "Custom group & family tariffs tailored on enquiry (All Tolls & Taxes Included)",
     groupBenchmark: {
-      summary: "10 Adults + 5 Children (<5 Yrs) = ₹1,20,000 Total Net Price",
-      rooms: "Includes 4 3-Star Category Rooms across Katra & Srinagar",
+      summary: "Dedicated 10+ PAX Group Coach & Family Room Blocks — Best Quote on enquiry",
+      rooms: "Includes clean 3-Star Category Rooms across Katra & Srinagar",
     },
     tiers: [
       {
         id: "group-coach",
         label: "10+ PAX (Group / Big Family)",
         vehicle: "Dedicated 17-Seater Deluxe Coach",
-        price: 11999,
-        priceFormatted: "₹11,999/-",
+        price: null,
+        priceFormatted: "Best Quote on enquiry",
         badge: "BEST VALUE",
       },
       {
         id: "family-innova",
         label: "04 PAX (Family)",
         vehicle: "Dedicated Luxury AC Innova Crysta",
-        price: 12999,
-        priceFormatted: "₹12,999/-",
+        price: null,
+        priceFormatted: "Best Quote on enquiry",
         badge: "FAMILY FAVORITE",
       },
       {
         id: "couple-sedan",
         label: "02 PAX (Couple)",
         vehicle: "Dedicated Sedan / Etios (AC)",
-        price: 14999,
-        priceFormatted: "₹14,999/-",
+        price: null,
+        priceFormatted: "Best Quote on enquiry",
         badge: "COUPLE TIER",
       },
     ],
@@ -134,7 +134,7 @@ export const PACKAGES = [
       },
     ],
     whatsappMsg:
-      "Jai Mata Di! I am interested in the Kashmir & Divine Yatra (6N/7D) package starting at ₹11,999/- per person.",
+      "Jai Mata Di! I am interested in the Kashmir & Divine Yatra (6N/7D) package. Please share the best quote.",
   },
   {
     slug: "mata-vaishno-devi-special",
@@ -524,12 +524,148 @@ export const PACKAGES = [
     whatsappMsg:
       "Jai Mata Di! I would like to enquire about the VIP Helicopter & Attka Aarti Darshan package.",
   },
+  {
+    slug: "bhaderwah-valley-escape",
+    title: "Bhaderwah Mini-Kashmir Escape",
+    subtitle: "Jai Valley Meadows, Padri Pass Snowline & Chinta Pine Ridge",
+    category: "Hill Stations",
+    categories: ["Hill Stations", "Kashmir Valley"],
+    badge: "MINI KASHMIR",
+    duration: "3 Nights / 4 Days",
+    route: "Jammu / Katra → Patnitop → Bhaderwah → Jai Valley → Padri Pass",
+    elevation: "Up to 10,000 FT (Padri Pass)",
+    startingPrice: null,
+    priceLabel: "Best Quote on enquiry",
+    priceUnit: "",
+    priceNote: "Custom private taxi & hillside stay tariffs shared on enquiry",
+    heroImage: "/images/pahalgam-betaab.jpg",
+    gallery: [
+      "/images/pahalgam-betaab.jpg",
+      "/images/trikuta-mist.jpg",
+    ],
+    highlights: [
+      "Private hill-permitted cab from Jammu / Katra",
+      "Jai Valley alpine meadows & crystal mountain streams",
+      "Padri Pass snowline & Chinta Valley pine forest trails",
+      "Ancient Vasuki Nag Temple & Gupt Ganga darshan",
+    ],
+    inclusions: [
+      "Private mountain cab with experienced Jammu/Bhaderwah chauffeur",
+      "3 Nights resort / hillside lodge accommodation",
+      "Daily morning breakfast & evening dinner",
+      "All tolls, interstate permits & driver allowances",
+    ],
+    exclusions: [
+      "Train or airfare to Jammu / Katra",
+      "Lunch, adventure sports & personal expenses",
+    ],
+    itinerary: [
+      {
+        day: "01",
+        title: "Katra / Jammu to Bhaderwah via Batote",
+        tag: "Chenab Gorge Drive",
+        description:
+          "Morning pickup from Katra or Jammu. Drive through Patnitop and Doda along the Chenab river valley to Bhaderwah — famously known as Chhota Kashmir.",
+        highlights: ["Chenab River Views", "Hotel Check-in", "Gupt Ganga Visit"],
+      },
+      {
+        day: "02",
+        title: "Jai Valley & Chinta Pine Ridge",
+        tag: "Meadows & Streams",
+        description:
+          "Full-day excursion into the lush green alpine bowls of Jai Valley and Chinta Valley, surrounded by towering deodar pines and glacial brooks.",
+        highlights: ["Jai Valley", "Chinta Valley", "Vasuki Nag Temple"],
+      },
+      {
+        day: "03",
+        title: "Padri Pass High-Altitude Excursion",
+        tag: "10,000 FT Ridge",
+        description:
+          "Ascend to Padri Pass on the Bhaderwah–Chamba border for sweeping snow-dusted Himalayan panoramas and meadow walks.",
+        highlights: ["Padri Pass", "Panoramic Snowline", "Evening Bonfire"],
+      },
+      {
+        day: "04",
+        title: "Return to Katra / Jammu Drop",
+        tag: "Departure",
+        description:
+          "After breakfast, descend via Patnitop with a tea halt and drop at Jammu Airport or Katra Railway Station.",
+        highlights: ["Scenic Descent", "Station / Airport Drop"],
+      },
+    ],
+    whatsappMsg:
+      "Jai Mata Di! I would like to enquire about the Bhaderwah Mini-Kashmir Escape (3N/4D) package.",
+  },
+  {
+    slug: "patnitop-sanasar-retreat",
+    title: "Patnitop & Sanasar Pine Retreat",
+    subtitle: "Natha Top Snow Ridge, Sanasar Meadow & Sudh Mahadev Darshan",
+    category: "Hill Stations",
+    categories: ["Hill Stations", "Pilgrimage"],
+    badge: "WEEKEND ESCAPE",
+    duration: "2 Nights / 3 Days",
+    route: "Katra / Jammu → Kud → Patnitop → Natha Top → Sanasar",
+    elevation: "6,640 FT – 8,900 FT",
+    startingPrice: null,
+    priceLabel: "Best Quote on enquiry",
+    priceUnit: "",
+    priceNote: "Custom private cab & pine resort quote provided on enquiry",
+    heroImage: "/images/trikuta-mist.jpg",
+    gallery: [
+      "/images/trikuta-mist.jpg",
+      "/images/katra-foothills.jpg",
+    ],
+    highlights: [
+      "Quick 2-hour scenic climb from Katra after Vaishno Devi Darshan",
+      "Natha Top panoramic ridge & winter snowfall viewpoints",
+      "Sanasar alpine cup meadow & Shankhpal temple trail",
+      "Naag Mandir & Kud fresh patisa sweet halt",
+    ],
+    inclusions: [
+      "Private AC / mountain-permitted vehicle from Katra or Jammu",
+      "2 Nights pine-view hotel stay in Patnitop",
+      "Daily breakfast & dinner",
+      "All tolls, parking & driver allowances",
+    ],
+    exclusions: [
+      "Paragliding, gondola / skyview ride tickets & personal expenses",
+    ],
+    itinerary: [
+      {
+        day: "01",
+        title: "Katra to Patnitop & Naag Mandir",
+        tag: "Pine Ridge Arrival",
+        description:
+          "Scenic drive from Katra to Patnitop. Check into your pine-view resort and visit the centuries-old Naag Mandir.",
+        highlights: ["Kud Patisa Halt", "Naag Mandir", "Sunset Pine Walk"],
+      },
+      {
+        day: "02",
+        title: "Natha Top & Sanasar Meadow",
+        tag: "Alpine Meadow",
+        description:
+          "Morning drive to Natha Top for Shivalik & Pir Panjal vistas, followed by a peaceful afternoon at Sanasar Meadow.",
+        highlights: ["Natha Top", "Sanasar Lake & Meadow", "Optional Skyview"],
+      },
+      {
+        day: "03",
+        title: "Sudh Mahadev & Katra / Jammu Drop",
+        tag: "Sacred Return",
+        description:
+          "Optional morning darshan at ancient Sudh Mahadev Temple before your punctual drop at Katra or Jammu.",
+        highlights: ["Sudh Mahadev Darshan", "Punctual Drop"],
+      },
+    ],
+    whatsappMsg:
+      "Jai Mata Di! I would like to enquire about the Patnitop & Sanasar Pine Retreat (2N/3D) package.",
+  },
 ];
 
 export const PACKAGE_CATEGORIES = [
   "All",
   "Pilgrimage",
   "Kashmir Valley",
+  "Hill Stations",
   "Ladakh & Adventure",
   "VIP & Helicopter",
 ];

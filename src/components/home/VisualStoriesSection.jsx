@@ -60,9 +60,9 @@ export default function VisualStoriesSection() {
       <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-16">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
           <div>
-            <p className="label-caps text-[#725b38] dark:text-[#e0aa3e] mb-3">Visual Expedition Stories</p>
+            <p className="label-caps text-[#b91c1c] dark:text-[#dc2626] mb-3">Visual Expedition Stories</p>
             <h2 className="font-editorial text-3xl sm:text-5xl text-[#121517] dark:text-[#f5f3ef] tracking-tight">
-              Moments Along the <span className="italic text-[#725b38] dark:text-[#e0aa3e]">Sacred Corridor</span>
+              Moments Along the <span className="italic text-[#b91c1c] dark:text-[#dc2626]">Sacred Corridor</span>
             </h2>
           </div>
           <p className="text-sm text-[#44474a] dark:text-[#a9adb5] max-w-md leading-relaxed">
@@ -77,7 +77,7 @@ export default function VisualStoriesSection() {
               key={story.id}
               type="button"
               onClick={() => setActiveStory(story)}
-              className="group text-left bg-white dark:bg-[#171a1e] border border-[#121517]/10 dark:border-[#262c34] hover:border-[#c5a880] dark:hover:border-[#e0aa3e]/60 rounded-[8px] overflow-hidden shadow-atelier transition-all duration-300 flex flex-col"
+              className="group text-left bg-white dark:bg-[#171a1e] border border-[#121517]/10 dark:border-[#262c34] hover:border-[#dc2626] dark:hover:border-[#dc2626]/60 rounded-[8px] overflow-hidden shadow-atelier transition-all duration-300 flex flex-col"
             >
               <div className="relative aspect-[4/5] w-full overflow-hidden">
                 <Image
@@ -88,11 +88,11 @@ export default function VisualStoriesSection() {
                   className="object-cover group-hover:scale-105 transition-transform duration-700"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#08090a] via-[#08090a]/25 to-transparent" />
-                <div className="absolute top-4 right-4 w-10 h-10 rounded-full bg-[#0d0f11]/80 border border-[#e0aa3e]/50 flex items-center justify-center text-[#e0aa3e] group-hover:bg-[#e0aa3e] group-hover:text-[#121517] transition-colors">
+                <div className="absolute top-4 right-4 w-10 h-10 rounded-full bg-[#0d0f11]/85 border border-[#f87171]/60 flex items-center justify-center text-[#f87171] group-hover:bg-[#dc2626] group-hover:border-[#dc2626] group-hover:text-white transition-colors">
                   <Play className="w-4 h-4 fill-current ml-0.5" />
                 </div>
                 <div className="absolute bottom-4 left-4 right-4">
-                  <p className="label-caps text-[9px] text-[#e0aa3e] mb-1.5">{story.tag}</p>
+                  <p className="label-caps text-[9px] text-[#dc2626] mb-1.5">{story.tag}</p>
                   <h3 className="font-editorial text-xl text-[#f5f3ef] leading-snug">
                     {story.title}
                   </h3>
@@ -131,13 +131,13 @@ export default function VisualStoriesSection() {
                 type="button"
                 onClick={() => setActiveStory(null)}
                 aria-label="Close story modal"
-                className="absolute top-4 right-4 w-9 h-9 rounded-full bg-[#0d0f11]/85 border border-white/20 text-white flex items-center justify-center hover:border-[#e0aa3e]"
+                className="absolute top-4 right-4 w-9 h-9 rounded-full bg-[#0d0f11]/85 border border-white/20 text-white flex items-center justify-center hover:border-[#dc2626]"
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
             <div className="p-6 sm:p-8 space-y-4">
-              <div className="flex items-center gap-2 text-[#e0aa3e]">
+              <div className="flex items-center gap-2 text-[#dc2626]">
                 <Compass className="w-4 h-4" />
                 <span className="label-caps text-[10px]">{activeStory.tag}</span>
               </div>
@@ -151,7 +151,7 @@ export default function VisualStoriesSection() {
                 <Link
                   href={activeStory.link}
                   onClick={() => setActiveStory(null)}
-                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-[4px] bg-[#e0aa3e] text-[#121517] label-caps font-semibold hover:bg-[#eec061] transition-colors"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-[4px] bg-[#dc2626] text-white label-caps font-semibold hover:bg-[#b91c1c] transition-colors"
                 >
                   {activeStory.linkLabel}
                   <ArrowRight className="w-4 h-4" />

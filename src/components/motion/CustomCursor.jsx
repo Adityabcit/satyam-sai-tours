@@ -124,16 +124,16 @@ export default function CustomCursor() {
         style={{ width: 28, height: 28, borderRadius: 9999 }}
         className={`fixed top-0 left-0 flex items-center justify-center transition-colors duration-200 ${
           mode === "badge"
-            ? "bg-[#0d0f11]/90 backdrop-blur-sm border border-[#e0aa3e] shadow-[0_8px_24px_rgba(0,0,0,0.3)]"
+            ? "bg-[#0d0f11]/90 backdrop-blur-sm border border-[#dc2626] shadow-[0_8px_24px_rgba(0,0,0,0.3)]"
             : mode === "text"
-            ? "bg-[#c5a880] dark:bg-[#e0aa3e]"
+            ? "bg-[#dc2626] dark:bg-[#dc2626]"
             : mode === "link"
-            ? "border border-[#c5a880] bg-[#c5a880]/12"
-            : "border border-[#c5a880]/55"
+            ? "border border-[#dc2626] bg-[#dc2626]/12"
+            : "border border-[#dc2626]/55"
         }`}
       >
         {mode === "badge" && label && (
-          <span className="font-mono text-[9px] font-semibold tracking-[0.16em] uppercase text-[#e0aa3e] select-none">
+          <span className="font-mono text-[9px] font-semibold tracking-[0.16em] uppercase text-[#f87171] select-none">
             {label}
           </span>
         )}
@@ -142,7 +142,7 @@ export default function CustomCursor() {
       {/* Crisp Gold Center Point */}
       <div
         ref={pointRef}
-        className="fixed top-0 left-0 w-1.5 h-1.5 rounded-full bg-[#c5a880] dark:bg-[#e0aa3e]"
+        className="fixed top-0 left-0 w-1.5 h-1.5 rounded-full bg-[#dc2626] dark:bg-[#dc2626]"
       />
     </div>
   );

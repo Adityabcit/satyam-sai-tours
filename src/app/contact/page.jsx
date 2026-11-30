@@ -17,7 +17,7 @@ export default function ContactPage() {
         <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-16">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
             <div className="lg:col-span-8 space-y-4">
-              <p className="label-caps text-[#725b38]">
+              <p className="label-caps text-[#b91c1c]">
                 Concierge &amp; Outpost Directory
               </p>
               <h1 className="font-editorial text-4xl sm:text-6xl text-[#121517] leading-[1.08] tracking-tight">
@@ -30,7 +30,7 @@ export default function ContactPage() {
             </div>
 
             <div className="lg:col-span-4 p-6 rounded-[8px] bg-[#f5f3ef] border border-[#121517]/10 space-y-3">
-              <p className="label-caps text-[10px] text-[#725b38]">
+              <p className="label-caps text-[10px] text-[#b91c1c]">
                 Proprietor Direct Desk
               </p>
               <p className="font-editorial text-2xl text-[#121517]">
@@ -39,16 +39,16 @@ export default function ContactPage() {
               <div className="space-y-2 text-sm">
                 <a
                   href={SITE.telHref}
-                  className="flex items-center gap-2 text-[#121517] hover:text-[#725b38] font-medium"
+                  className="flex items-center gap-2 text-[#121517] hover:text-[#b91c1c] font-medium"
                 >
-                  <Phone className="w-4 h-4 text-[#725b38]" />
+                  <Phone className="w-4 h-4 text-[#b91c1c]" />
                   {SITE.phone}
                 </a>
                 <a
                   href={SITE.mailtoHref}
-                  className="flex items-center gap-2 text-[#44474a] hover:text-[#725b38]"
+                  className="flex items-center gap-2 text-[#44474a] hover:text-[#b91c1c]"
                 >
-                  <Mail className="w-4 h-4 text-[#725b38]" />
+                  <Mail className="w-4 h-4 text-[#b91c1c]" />
                   {SITE.email}
                 </a>
               </div>
@@ -70,7 +70,7 @@ export default function ContactPage() {
       <section className="py-16 lg:py-20 border-b border-[#121517]/10">
         <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-16 space-y-10">
           <div>
-            <p className="label-caps text-[#725b38] mb-2">
+            <p className="label-caps text-[#b91c1c] mb-2">
               Established Ground Stations
             </p>
             <h2 className="font-editorial text-3xl sm:text-4xl text-[#121517]">
@@ -94,7 +94,7 @@ export default function ContactPage() {
                       className="object-cover"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-[#08090a]/80 via-transparent to-transparent" />
-                    <span className="absolute top-3 left-3 px-2.5 py-1 rounded-[4px] bg-[#0d0f11]/90 text-[#e0aa3e] label-caps text-[9px]">
+                    <span className="absolute top-3 left-3 px-2.5 py-1 rounded-[4px] bg-[#0d0f11]/90 text-[#dc2626] label-caps text-[9px]">
                       {office.label}
                     </span>
                   </div>
@@ -104,7 +104,7 @@ export default function ContactPage() {
                       {office.title}
                     </h3>
                     <p className="text-sm text-[#44474a] leading-relaxed flex items-start gap-2">
-                      <MapPin className="w-4 h-4 text-[#725b38] shrink-0 mt-0.5" />
+                      <MapPin className="w-4 h-4 text-[#b91c1c] shrink-0 mt-0.5" />
                       <span>{office.address}</span>
                     </p>
                     <div className="pt-3 border-t border-[#121517]/8 space-y-1.5 text-xs text-[#44474a]">
@@ -127,7 +127,7 @@ export default function ContactPage() {
                 <div className="px-6 py-4 border-t border-[#121517]/8 bg-[#fbf9f5] flex items-center justify-between">
                   <a
                     href={SITE.telHref}
-                    className="label-caps text-[10px] text-[#121517] hover:text-[#725b38]"
+                    className="label-caps text-[10px] text-[#121517] hover:text-[#b91c1c]"
                   >
                     {SITE.phone}
                   </a>
@@ -135,7 +135,7 @@ export default function ContactPage() {
                     href={office.mapUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 label-caps text-[10px] text-[#725b38] hover:text-[#121517]"
+                    className="inline-flex items-center gap-1 label-caps text-[10px] text-[#b91c1c] hover:text-[#121517]"
                   >
                     Open Map <ExternalLink className="w-3 h-3" />
                   </a>

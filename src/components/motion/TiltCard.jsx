@@ -31,7 +31,7 @@ export default function TiltCard({ children, className = "" }) {
     if (glare) {
       gsap.to(glare, {
         opacity: 0.22,
-        background: `radial-gradient(circle at ${px * 100}% ${py * 100}%, rgba(224,170,62,0.55), transparent 65%)`,
+        background: `radial-gradient(circle at ${px * 100}% ${py * 100}%, rgba(220, 38, 38,0.55), transparent 65%)`,
         duration: 0.3,
       });
     }

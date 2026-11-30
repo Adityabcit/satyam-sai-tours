@@ -12,7 +12,7 @@ export default function SplitHeading({
   as: Tag = "h2",
   className = "",
   highlightWord = "",
-  highlightClass = "italic text-[#725b38]",
+  highlightClass = "italic text-[#b91c1c]",
   variant = "rise", // rise | scrub
 }) {
   const headingRef = useRef(null);

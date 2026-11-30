@@ -8,8 +8,8 @@ export const FAQS = [
     a: "Yes. Amit Thakur's Katra ground desk provides complete guidance and coordination for Katra ⇄ Sanjichhat helicopter slot booking, mandatory RFID Yatra Pass registration, VIP Darshan queue assistance, Battery Car / Pony / Palki arrangements for elders, and Attka Aarti slots.",
   },
   {
-    q: "What is included in the ₹11,999/- Kashmir & Divine Yatra benchmark package?",
-    a: "The ₹11,999/- per person starting tariff (for 10+ PAX groups in a dedicated 17-Seater Deluxe Coach) includes 6 Nights / 7 Days transport from Katra pickup to Srinagar drop, 4 3-Star category rooms across Katra & Srinagar, daily breakfast and evening dinner, 1-hour Dal Lake Shikara cruise, RFID/Darshan guidance, and all highway tolls, state road taxes, parking, and driver allowances.",
+    q: "What is included in the Kashmir & Divine Yatra (6N/7D) package?",
+    a: "The Kashmir & Divine Yatra (available for 2 PAX couples, 4 PAX families, and 10+ PAX groups with Best Quote on enquiry) includes 6 Nights / 7 Days transport from Katra pickup to Srinagar drop, clean 3-Star category rooms across Katra & Srinagar, daily breakfast and evening dinner, 1-hour Dal Lake Shikara cruise, RFID/Darshan guidance, and all highway tolls, state road taxes, parking, and driver allowances.",
   },
   {
     q: "Are your vehicles commercial yellow-plate permitted for mountain highways?",

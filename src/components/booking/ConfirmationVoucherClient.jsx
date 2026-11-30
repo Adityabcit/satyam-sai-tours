@@ -22,8 +22,8 @@ const FALLBACK_DEMO_DATA = {
   route: "Katra → Shiv Khori → Peeda → Srinagar → Gulmarg → Pahalgam",
   tierLabel: "04 PAX (Family)",
   vehicleName: "Dedicated Luxury AC Innova Crysta",
-  perPersonRate: "₹12,999/-",
-  estimatedTotal: "₹51,996/-",
+  perPersonRate: "Best Quote on enquiry",
+  estimatedTotal: "Best Quote on enquiry",
   travelDate: "Sample Departure Date",
   pickupPoint: "Katra Railway Station (SVDK)",
   adults: 4,
@@ -59,8 +59,8 @@ export default function ConfirmationVoucherClient() {
     <div className="bg-[#fbf9f5] py-12 lg:py-16">
       <div className="max-w-[1200px] mx-auto px-5 sm:px-8 space-y-8">
         {/* Honest Demonstration Banner */}
-        <div className="p-4 rounded-[6px] bg-[#261e0e] text-[#ffdea7] border border-[#e0aa3e]/40 flex items-start gap-3 text-xs no-print">
-          <Info className="w-4 h-4 text-[#e0aa3e] shrink-0 mt-0.5" />
+        <div className="p-4 rounded-[6px] bg-[#2a0b0e] text-[#fecaca] border border-[#dc2626]/40 flex items-start gap-3 text-xs no-print">
+          <Info className="w-4 h-4 text-[#dc2626] shrink-0 mt-0.5" />
           <p>
             <strong>Booking Request Summary / Demonstration Voucher:</strong>{" "}
             {hasStoredRequest
@@ -72,7 +72,7 @@ export default function ConfirmationVoucherClient() {
         {/* Header Actions */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
           <div className="space-y-3">
-            <span className="inline-flex items-center gap-2 px-3 py-1 rounded-[4px] bg-[#121517] text-[#e0aa3e] label-caps text-[10px]">
+            <span className="inline-flex items-center gap-2 px-3 py-1 rounded-[4px] bg-[#dc2626] text-white label-caps text-[10px]">
               <CheckCircle2 className="w-3.5 h-3.5" />
               Booking Request Summary • Demonstration Voucher
             </span>
@@ -111,7 +111,7 @@ export default function ConfirmationVoucherClient() {
           <div className="lg:col-span-8 bg-white border border-[#121517]/15 rounded-[8px] p-6 sm:p-10 shadow-atelier space-y-8">
             <div className="flex flex-wrap items-start justify-between gap-4 pb-6 border-b border-[#121517]/10">
               <div className="flex items-center gap-3.5">
-                <div className="relative w-12 h-12 rounded-full overflow-hidden border border-[#c5a880]">
+                <div className="relative w-12 h-12 rounded-full overflow-hidden border border-[#dc2626]">
                   <Image
                     src="/images/logo.png"
                     alt="Satyam Sai Tour & Travels"
@@ -121,7 +121,7 @@ export default function ConfirmationVoucherClient() {
                   />
                 </div>
                 <div>
-                  <p className="label-caps text-[10px] text-[#725b38]">
+                  <p className="label-caps text-[10px] text-[#b91c1c]">
                     Satyam Sai Tour &amp; Travels • Katra HQ
                   </p>
                   <h2 className="font-editorial text-2xl text-[#121517]">
@@ -129,7 +129,7 @@ export default function ConfirmationVoucherClient() {
                   </h2>
                 </div>
               </div>
-              <span className="px-3 py-1 rounded-[4px] bg-[#f5f3ef] border border-[#c5a880]/50 label-caps text-[10px] text-[#725b38]">
+              <span className="px-3 py-1 rounded-[4px] bg-[#f5f3ef] border border-[#dc2626]/50 label-caps text-[10px] text-[#b91c1c]">
                 PENDING KATRA DESK CONFIRMATION
               </span>
             </div>
@@ -163,7 +163,7 @@ export default function ConfirmationVoucherClient() {
             </div>
 
             <div className="p-5 rounded-[6px] bg-[#f5f3ef] border border-[#121517]/10 space-y-2">
-              <p className="label-caps text-[10px] text-[#725b38]">
+              <p className="label-caps text-[10px] text-[#b91c1c]">
                 Party Composition &amp; Preferences
               </p>
               <p className="text-sm text-[#121517]">
@@ -178,7 +178,7 @@ export default function ConfirmationVoucherClient() {
 
             <div className="pt-4 border-t border-[#121517]/10 flex flex-wrap items-center justify-between gap-4">
               <div className="text-xs text-[#44474a] flex items-center gap-2">
-                <MapPin className="w-4 h-4 text-[#725b38]" />
+                <MapPin className="w-4 h-4 text-[#b91c1c]" />
                 Railway Road, Katra, Jammu &amp; Kashmir – 182320
               </div>
               <div className="text-right">
@@ -195,7 +195,7 @@ export default function ConfirmationVoucherClient() {
           {/* Right Nocturne Settlement Summary */}
           <aside className="lg:col-span-4 mb-20 bg-[#0d0f11] text-[#f5f3ef] border border-[#262c34] rounded-[8px] p-6 sm:p-7 shadow-nocturne space-y-6">
             <div>
-              <p className="label-caps text-[10px] text-[#e0aa3e]">
+              <p className="label-caps text-[10px] text-[#dc2626]">
                 Indicative Estimate
               </p>
               <h3 className="font-editorial text-2xl text-[#f5f3ef] mt-1">
@@ -210,20 +210,23 @@ export default function ConfirmationVoucherClient() {
               </div>
               <div className="flex justify-between">
                 <span className="text-[#a9adb5]">Tolls &amp; State Taxes</span>
-                <span className="text-[#e0aa3e]">Included</span>
+                <span className="text-[#dc2626]">Included</span>
               </div>
               <div className="flex justify-between">
                 <span className="text-[#a9adb5]">Online Payment Taken</span>
-                <span>₹0 (Demo Only)</span>
+                <span>No Online Charge (Enquiry Only)</span>
               </div>
             </div>
 
             <div>
               <p className="label-caps text-[10px] text-[#a9adb5]">
-                Estimated Package Total
+                Tariff Quote
               </p>
-              <p className="font-editorial text-3xl text-[#e0aa3e] mt-1">
-                {data.estimatedTotal}
+              <p className="font-editorial text-2xl text-[#f87171] mt-1 leading-tight">
+                Best Quote
+              </p>
+              <p className="text-xs text-[#a9adb5] mt-0.5">
+                on enquiry
               </p>
             </div>
 
@@ -239,9 +242,9 @@ export default function ConfirmationVoucherClient() {
               </a>
               <a
                 href={SITE.telHref}
-                className="w-full inline-flex items-center justify-center gap-2 py-3 rounded-[4px] border border-[#3d444e] hover:border-[#e0aa3e] text-[#f5f3ef] label-caps text-[10px] transition-colors"
+                className="w-full inline-flex items-center justify-center gap-2 py-3 rounded-[4px] border border-[#3d444e] hover:border-[#dc2626] text-[#f5f3ef] label-caps text-[10px] transition-colors"
               >
-                <Phone className="w-3.5 h-3.5 text-[#e0aa3e]" />
+                <Phone className="w-3.5 h-3.5 text-[#dc2626]" />
                 Call {SITE.phone}
               </a>
               <Link

@@ -41,14 +41,14 @@ export default function CustomNumberInput({
   };
 
   return (
-    <div className="flex items-center h-12 rounded-[4px] bg-[#fbf9f5] dark:bg-[#171a1e] border border-[#121517]/20 dark:border-[#3d444e] focus-within:border-[#c5a880] dark:focus-within:border-[#e0aa3e] transition-colors overflow-hidden">
+    <div className="flex items-center h-12 rounded-[4px] bg-[#fbf9f5] dark:bg-[#171a1e] border border-[#121517]/20 dark:border-[#3d444e] focus-within:border-[#dc2626] dark:focus-within:border-[#dc2626] transition-colors overflow-hidden">
       <button
         type="button"
         onClick={() => commit(numVal - 1)}
         disabled={numVal <= min}
         data-cursor="LESS"
         aria-label={`Decrease ${ariaLabel || "value"}`}
-        className="w-9 h-full flex items-center justify-center text-[#44474a] dark:text-[#a9adb5] hover:bg-[#f0eeea] dark:hover:bg-[#242930] hover:text-[#121517] dark:hover:text-[#e0aa3e] disabled:opacity-35 disabled:pointer-events-none transition-colors shrink-0"
+        className="w-9 h-full flex items-center justify-center text-[#44474a] dark:text-[#a9adb5] hover:bg-[#f0eeea] dark:hover:bg-[#242930] hover:text-[#121517] dark:hover:text-[#dc2626] disabled:opacity-35 disabled:pointer-events-none transition-colors shrink-0"
       >
         <Minus className="w-3.5 h-3.5" />
       </button>
@@ -71,7 +71,7 @@ export default function CustomNumberInput({
         disabled={numVal >= max}
         data-cursor="MORE"
         aria-label={`Increase ${ariaLabel || "value"}`}
-        className="w-9 h-full flex items-center justify-center text-[#44474a] dark:text-[#a9adb5] hover:bg-[#f0eeea] dark:hover:bg-[#242930] hover:text-[#121517] dark:hover:text-[#e0aa3e] disabled:opacity-35 disabled:pointer-events-none transition-colors shrink-0"
+        className="w-9 h-full flex items-center justify-center text-[#44474a] dark:text-[#a9adb5] hover:bg-[#f0eeea] dark:hover:bg-[#242930] hover:text-[#121517] dark:hover:text-[#dc2626] disabled:opacity-35 disabled:pointer-events-none transition-colors shrink-0"
       >
         <Plus className="w-3.5 h-3.5" />
       </button>

@@ -7,7 +7,7 @@ import TierCalculator from "@/components/packages/TierCalculator";
 import ItineraryTimeline from "@/components/packages/ItineraryTimeline";
 
 export const metadata = {
-  title: "Kashmir & Divine Yatra (6N/7D) — Starts ₹11,999/-",
+  title: "Kashmir & Divine Yatra (6N/7D) — Best Quote on Enquiry",
   description:
     "Official 6 Nights / 7 Days Kashmir & Divine Yatra circuit: Mata Vaishno Devi, Holy Shiv Khori, Peeda Rajma Halt, Srinagar Dal Lake, Gulmarg Gondola & Pahalgam.",
 };
@@ -33,22 +33,22 @@ export default function KashmirYatraPage() {
 
         <div className="relative z-10 max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-16">
           <div className="max-w-3xl space-y-5">
-            <span className="inline-block px-3 py-1 rounded-[4px] bg-[#261e0e] border border-[#e0aa3e]/40 text-[#e0aa3e] label-caps text-[10px]">
+            <span className="inline-block px-3 py-1 rounded-[4px] bg-[#2a0b0e] border border-[#dc2626]/40 text-[#dc2626] label-caps text-[10px]">
               Official 6 Nights / 7 Days Benchmark Package
             </span>
             <h1 className="font-editorial text-4xl sm:text-6xl lg:text-[64px] leading-[1.08] tracking-tight">
-              Kashmir &amp; <span className="italic text-[#e0aa3e]">Divine Yatra</span>
+              Kashmir &amp; <span className="italic text-[#dc2626]">Divine Yatra</span>
             </h1>
             <p className="text-base sm:text-lg text-[#f5f3ef]/85 leading-relaxed">
               Mata Vaishno Devi Bhawan, Mystic Shiv Khori &amp; Baba Dhansar, Chenab
               Expressway &amp; Peeda Rajma Halt, Srinagar Dal Lake Shikara, Gulmarg
-              Gondola &amp; Pahalgam — starting at{" "}
-              <strong className="text-[#e0aa3e] font-semibold">₹11,999/- per person</strong>.
+              Gondola &amp; Pahalgam —{" "}
+              <strong className="text-[#f87171] font-semibold">Best Quote on enquiry</strong>.
             </p>
             <div className="flex flex-wrap items-center gap-3.5 pt-2">
               <Link
                 href="/booking?package=kashmir-divine-yatra"
-                className="inline-flex items-center gap-2 px-6 py-3.5 rounded-[4px] bg-[#e0aa3e] hover:bg-[#eec061] text-[#121517] label-caps font-semibold transition-colors"
+                className="inline-flex items-center gap-2 px-6 py-3.5 rounded-[4px] bg-[#dc2626] hover:bg-[#b91c1c] text-white label-caps font-semibold transition-colors"
               >
                 Request Booking
                 <ArrowRight className="w-4 h-4" />
@@ -64,9 +64,9 @@ export default function KashmirYatraPage() {
               </a>
               <a
                 href={SITE.telHref}
-                className="inline-flex items-center gap-2 px-5 py-3.5 rounded-[4px] border border-white/20 hover:border-[#e0aa3e] text-[#f5f3ef] label-caps transition-colors"
+                className="inline-flex items-center gap-2 px-5 py-3.5 rounded-[4px] border border-white/20 hover:border-[#dc2626] text-[#f5f3ef] label-caps transition-colors"
               >
-                <Phone className="w-4 h-4 text-[#e0aa3e]" />
+                <Phone className="w-4 h-4 text-[#dc2626]" />
                 {SITE.phone}
               </a>
             </div>
@@ -86,7 +86,7 @@ export default function KashmirYatraPage() {
                 key={item}
                 className="p-6 rounded-[8px] bg-white border border-[#121517]/10 shadow-atelier flex items-start gap-3.5"
               >
-                <span className="w-7 h-7 rounded-full bg-[#f5f3ef] border border-[#c5a880]/50 flex items-center justify-center text-[#725b38] shrink-0">
+                <span className="w-7 h-7 rounded-full bg-[#f5f3ef] border border-[#dc2626]/50 flex items-center justify-center text-[#b91c1c] shrink-0">
                   <Check className="w-4 h-4" />
                 </span>
                 <div>
@@ -105,7 +105,7 @@ export default function KashmirYatraPage() {
           <div className="space-y-8">
             <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
               <div>
-                <p className="label-caps text-[#725b38] mb-2">
+                <p className="label-caps text-[#b91c1c] mb-2">
                   Complete 7-Day Expedition Stepper
                 </p>
                 <h2 className="font-editorial text-3xl sm:text-5xl text-[#121517]">
@@ -113,7 +113,7 @@ export default function KashmirYatraPage() {
                 </h2>
               </div>
               <div className="inline-flex items-center gap-2 px-4 py-2 rounded-[4px] bg-[#f5f3ef] border border-[#121517]/10 text-xs text-[#44474a]">
-                <ShieldCheck className="w-4 h-4 text-[#725b38]" />
+                <ShieldCheck className="w-4 h-4 text-[#b91c1c]" />
                 All Highway Tolls, State Taxes &amp; Driver Allowances Included
               </div>
             </div>
