@@ -23,6 +23,11 @@ import { SITE } from "@/data/site";
 
 export const metadata = {
   metadataBase: new URL(SITE.siteUrl),
+  icons: {
+    icon: "/images/logo.png",
+    shortcut: "/images/logo.png",
+    apple: "/images/logo.png",
+  },
   title: {
     default: "Satyam Sai Tour & Travels | Kashmir & Mata Vaishno Devi Pilgrimage Circuits",
     template: "%s | Satyam Sai Tour & Travels",

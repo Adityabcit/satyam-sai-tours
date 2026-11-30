@@ -306,9 +306,9 @@ export default function HomePage() {
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-[#08090a]/90 via-[#0d0f11]/30 to-transparent" />
                   <div className="absolute bottom-0 left-0 right-0 p-6 sm:p-8 text-[#f5f3ef]">
-                    <p className="label-caps text-[10px] text-[#dc2626] mb-2">
+                    <span className="inline-block px-2.5 py-0.5 rounded-[4px] bg-[#dc2626] text-white shadow-[0_4px_14px_rgba(220,38,38,0.3)] label-caps text-[9px] mb-2.5">
                       {dest.region} // {dest.elevation}
-                    </p>
+                    </span>
                     <h3 className="font-editorial text-2xl sm:text-3xl mb-2">
                       {dest.name}
                     </h3>
@@ -339,9 +339,9 @@ export default function HomePage() {
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-[#08090a]/90 via-[#0d0f11]/25 to-transparent" />
                   <div className="absolute bottom-0 left-0 right-0 p-5 sm:p-6 text-[#f5f3ef]">
-                    <p className="label-caps text-[9px] text-[#dc2626] mb-1.5">
+                    <span className="inline-block px-2.5 py-0.5 rounded-[4px] bg-[#dc2626] text-white shadow-[0_4px_14px_rgba(220,38,38,0.3)] label-caps text-[9px] mb-2">
                       {dest.elevation} • {dest.bestSeason}
-                    </p>
+                    </span>
                     <h3 className="font-editorial text-xl sm:text-2xl">
                       {dest.name}
                     </h3>
