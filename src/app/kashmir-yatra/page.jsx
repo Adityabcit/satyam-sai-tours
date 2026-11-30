@@ -33,17 +33,17 @@ export default function KashmirYatraPage() {
 
         <div className="relative z-10 max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-16">
           <div className="max-w-3xl space-y-5">
-            <span className="inline-block px-3 py-1 rounded-[4px] bg-[#2a0b0e] border border-[#dc2626]/40 text-[#dc2626] label-caps text-[10px]">
+            <span className="inline-block px-3 py-1 rounded-full bg-[#dc2626] text-white shadow-sm label-caps text-[10px]">
               Official 6 Nights / 7 Days Benchmark Package
             </span>
             <h1 className="font-editorial text-4xl sm:text-6xl lg:text-[64px] leading-[1.08] tracking-tight">
-              Kashmir &amp; <span className="italic text-[#dc2626]">Divine Yatra</span>
+              Kashmir &amp; <span className="italic text-[#ef4444] drop-shadow-[0_2px_10px_rgba(0,0,0,0.65)]">Divine Yatra</span>
             </h1>
             <p className="text-base sm:text-lg text-[#f5f3ef]/85 leading-relaxed">
               Mata Vaishno Devi Bhawan, Mystic Shiv Khori &amp; Baba Dhansar, Chenab
               Expressway &amp; Peeda Rajma Halt, Srinagar Dal Lake Shikara, Gulmarg
               Gondola &amp; Pahalgam —{" "}
-              <strong className="text-[#f87171] font-semibold">Best Quote on enquiry</strong>.
+              <strong className="text-[#ef4444] font-semibold">Best Quote on enquiry</strong>.
             </p>
             <div className="flex flex-wrap items-center gap-3.5 pt-2">
               <Link

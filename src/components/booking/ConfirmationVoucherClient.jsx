@@ -195,7 +195,7 @@ export default function ConfirmationVoucherClient() {
           {/* Right Nocturne Settlement Summary */}
           <aside className="lg:col-span-4 mb-20 bg-[#0d0f11] text-[#f5f3ef] border border-[#262c34] rounded-[8px] p-6 sm:p-7 shadow-nocturne space-y-6">
             <div>
-              <p className="label-caps text-[10px] text-[#dc2626]">
+              <p className="label-caps text-[10px] text-[#ef4444]">
                 Indicative Estimate
               </p>
               <h3 className="font-editorial text-2xl text-[#f5f3ef] mt-1">
@@ -210,7 +210,7 @@ export default function ConfirmationVoucherClient() {
               </div>
               <div className="flex justify-between">
                 <span className="text-[#a9adb5]">Tolls &amp; State Taxes</span>
-                <span className="text-[#dc2626]">Included</span>
+                <span className="text-[#ef4444]">Included</span>
               </div>
               <div className="flex justify-between">
                 <span className="text-[#a9adb5]">Online Payment Taken</span>
@@ -222,7 +222,7 @@ export default function ConfirmationVoucherClient() {
               <p className="label-caps text-[10px] text-[#a9adb5]">
                 Tariff Quote
               </p>
-              <p className="font-editorial text-2xl text-[#f87171] mt-1 leading-tight">
+              <p className="font-editorial text-2xl text-[#ef4444] mt-1 leading-tight">
                 Best Quote
               </p>
               <p className="text-xs text-[#a9adb5] mt-0.5">

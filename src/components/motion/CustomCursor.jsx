@@ -20,6 +20,28 @@ export default function CustomCursor() {
     const point = pointRef.current;
     if (!halo || !point) return;
 
+    let inspectPaused = false;
+    const isDevToolsOpen = () =>
+      window.outerWidth - window.innerWidth > 160 ||
+      window.outerHeight - window.innerHeight > 160;
+
+    const enableCustomCursor = () => {
+      inspectPaused = false;
+      document.documentElement.classList.add("custom-cursor-on");
+    };
+
+    const disableCustomCursor = () => {
+      inspectPaused = true;
+      document.documentElement.classList.remove("custom-cursor-on");
+      setVisible(false);
+    };
+
+    if (isDevToolsOpen()) {
+      disableCustomCursor();
+    } else {
+      enableCustomCursor();
+    }
+
     gsap.set([halo, point], { xPercent: -50, yPercent: -50 });
 
     const xHalo = gsap.quickTo(halo, "x", { duration: 0.36, ease: "power3.out" });
@@ -28,11 +50,41 @@ export default function CustomCursor() {
     const yPoint = gsap.quickTo(point, "y", { duration: 0.08, ease: "power3.out" });
 
     const onMove = (e) => {
+      if (inspectPaused) return;
       if (!visible) setVisible(true);
       xHalo(e.clientX);
       yHalo(e.clientY);
       xPoint(e.clientX);
       yPoint(e.clientY);
+    };
+
+    const onKeyDown = (e) => {
+      const key = e.key?.toLowerCase();
+      if (
+        e.key === "F12" ||
+        ((e.ctrlKey || e.metaKey) && e.shiftKey && (key === "c" || key === "i" || key === "j"))
+      ) {
+        disableCustomCursor();
+      } else if (e.altKey && key === "c") {
+        if (inspectPaused) enableCustomCursor();
+        else disableCustomCursor();
+      }
+    };
+
+    const onResize = () => {
+      if (isDevToolsOpen()) {
+        disableCustomCursor();
+      }
+    };
+
+    const onBlur = () => {
+      disableCustomCursor();
+    };
+
+    const onPointerDownResume = () => {
+      if (inspectPaused && !isDevToolsOpen()) {
+        enableCustomCursor();
+      }
     };
 
     const onOver = (e) => {
@@ -99,14 +151,23 @@ export default function CustomCursor() {
     window.addEventListener("mousemove", onMove, { passive: true });
     document.addEventListener("mouseover", onOver, { passive: true });
     window.addEventListener("mousedown", onDown);
+    window.addEventListener("mousedown", onPointerDownResume);
     window.addEventListener("mouseup", onUp);
+    window.addEventListener("keydown", onKeyDown);
+    window.addEventListener("resize", onResize);
+    window.addEventListener("blur", onBlur);
     document.addEventListener("mouseleave", onLeave);
 
     return () => {
+      document.documentElement.classList.remove("custom-cursor-on");
       window.removeEventListener("mousemove", onMove);
       document.removeEventListener("mouseover", onOver);
       window.removeEventListener("mousedown", onDown);
+      window.removeEventListener("mousedown", onPointerDownResume);
       window.removeEventListener("mouseup", onUp);
+      window.removeEventListener("keydown", onKeyDown);
+      window.removeEventListener("resize", onResize);
+      window.removeEventListener("blur", onBlur);
       document.removeEventListener("mouseleave", onLeave);
     };
   }, [visible]);
@@ -133,7 +194,7 @@ export default function CustomCursor() {
         }`}
       >
         {mode === "badge" && label && (
-          <span className="font-mono text-[9px] font-semibold tracking-[0.16em] uppercase text-[#f87171] select-none">
+          <span className="font-mono text-[9px] font-semibold tracking-[0.16em] uppercase text-[#ef4444] select-none">
             {label}
           </span>
         )}

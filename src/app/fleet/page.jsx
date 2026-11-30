@@ -54,7 +54,7 @@ export default function FleetPage() {
                   className="object-cover"
                 />
                 {vehicle.featured && (
-                  <span className="absolute top-4 left-4 px-3 py-1 rounded-[4px] bg-[#0d0f11] text-[#dc2626] label-caps text-[10px]">
+                  <span className="absolute top-4 left-4 px-3 py-1 rounded-[4px] bg-[#dc2626] text-white shadow-[0_4px_14px_rgba(220,38,38,0.3)] label-caps text-[10px]">
                     MOST REQUESTED
                   </span>
                 )}

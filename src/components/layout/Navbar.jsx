@@ -113,11 +113,11 @@ export default function Navbar() {
       <div className="bg-[#0d0f11] text-[#f5f3ef] border-b border-[#262c34]">
         <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 xl:px-16 py-2 flex flex-wrap items-center justify-between gap-2 text-xs">
           <div className="flex items-center gap-4 text-[#a9adb5]">
-            <span className="label-caps text-[10px] text-[#dc2626]">
+            <span className="label-caps text-[10px] text-[#ef4444]">
               {SITE.tagline}
             </span>
             <span className="hidden md:inline-flex items-center gap-1.5 label-caps text-[10px]">
-              <MapPin className="w-3 h-3 text-[#dc2626]" />
+              <MapPin className="w-3 h-3 text-[#ef4444]" />
               Railway Road, Katra (J&amp;K) – 182320
             </span>
           </div>
@@ -127,9 +127,9 @@ export default function Navbar() {
             </span>
             <a
               href={SITE.telHref}
-              className="inline-flex items-center gap-1.5 label-caps text-[10px] text-[#f5f3ef] hover:text-[#dc2626] transition-colors"
+              className="inline-flex items-center gap-1.5 label-caps text-[10px] text-[#f5f3ef] hover:text-[#ef4444] transition-colors"
             >
-              <Phone className="w-3 h-3 text-[#dc2626]" />
+              <Phone className="w-3 h-3 text-[#ef4444]" />
               {SITE.phone}
             </a>
           </div>

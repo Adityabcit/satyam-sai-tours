@@ -134,7 +134,10 @@ html.dark .text-\[\#75777a\] {
   color: #8b919b !important;
 }
 html.dark .text-\[\#b91c1c\] {
-  color: #f87171 !important;
+  color: #ef4444 !important;
+}
+html.dark .text-\[\#dc2626\] {
+  color: #ef4444 !important;
 }
 html.dark .border-\[\#121517\]\/10,
 html.dark .border-\[\#121517\]\/15,
@@ -232,32 +235,30 @@ html.dark .atelier-card:hover {
 @supports not selector(::-webkit-scrollbar) {
   html {
     scrollbar-width: thin;
-    scrollbar-color: #dc2626 #f5f3ef;
+    scrollbar-color: #dc2626 #efeae2;
   }
 
   html.dark {
-    scrollbar-color: #ef4444 #0b0d0f;
+    scrollbar-color: #dc2626 #0d0f11;
   }
 }
 
 ::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
-}
-
-::-webkit-scrollbar-button {
-  display: none;
-  width: 0;
-  height: 0;
+  width: 12px;
+  height: 12px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #efeae2;
+  background: linear-gradient(90deg, #e7e1d7 0%, #f5f3ef 55%, #efeae2 100%);
+  border-left: 1px solid rgba(18, 21, 23, 0.1);
+  box-shadow: inset 2px 0 6px rgba(18, 21, 23, 0.06);
 }
 
 html.dark::-webkit-scrollbar-track,
 html.dark ::-webkit-scrollbar-track {
-  background: #121518;
+  background: linear-gradient(90deg, #090b0d 0%, #121518 55%, #0d0f11 100%);
+  border-left: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: inset 2px 0 6px rgba(0, 0, 0, 0.55);
 }
 
 ::-webkit-scrollbar-corner {
@@ -266,46 +267,50 @@ html.dark ::-webkit-scrollbar-track {
 
 html.dark::-webkit-scrollbar-corner,
 html.dark ::-webkit-scrollbar-corner {
-  background: #121518;
+  background: #0d0f11;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #dc2626;
+  background: linear-gradient(180deg, #ef4444 0%, #dc2626 55%, #b91c1c 100%);
   border-radius: 9999px;
-  border: 2px solid transparent;
-  background-clip: padding-box;
-  min-height: 40px;
+  border: 3px solid transparent;
+  background-clip: content-box;
+  min-height: 44px;
 }
 
 html.dark::-webkit-scrollbar-thumb,
 html.dark ::-webkit-scrollbar-thumb {
-  background: #dc2626;
+  background: linear-gradient(180deg, #ef4444 0%, #dc2626 60%, #b91c1c 100%);
   border-radius: 9999px;
-  border: 2px solid transparent;
-  background-clip: padding-box;
-  min-height: 40px;
+  border: 3px solid transparent;
+  background-clip: content-box;
+  min-height: 44px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: linear-gradient(180deg, #dc2626 0%, #b91c1c 60%, #7f1d1d 100%);
-  border: 1px solid transparent;
-  background-clip: padding-box;
+  background: linear-gradient(180deg, #dc2626 0%, #b91c1c 60%, #991b1b 100%);
+  border: 2px solid transparent;
+  background-clip: content-box;
 }
 
 html.dark::-webkit-scrollbar-thumb:hover,
 html.dark ::-webkit-scrollbar-thumb:hover {
-  background: linear-gradient(180deg, #fca5a5 0%, #ef4444 55%, #dc2626 100%);
-  border: 1px solid transparent;
-  background-clip: padding-box;
+  background: linear-gradient(180deg, #f87171 0%, #ef4444 55%, #dc2626 100%);
+  border: 2px solid transparent;
+  background-clip: content-box;
 }
 
 ::-webkit-scrollbar-thumb:active {
   background: #991b1b;
+  border: 2px solid transparent;
+  background-clip: content-box;
 }
 
 html.dark::-webkit-scrollbar-thumb:active,
 html.dark ::-webkit-scrollbar-thumb:active {
   background: #ef4444;
+  border: 2px solid transparent;
+  background-clip: content-box;
 }
 
 /* Native Select & Option Styling to Match Alpine Atelier / Nocturne */
@@ -331,17 +336,17 @@ html.dark select option,
   color: #f5f3ef;
 }
 
-/* Hide native OS cursor on desktop when CustomCursor is active */
+/* Hide native OS cursor on desktop only when CustomCursor is active (auto-restored during DevTools inspect) */
 @media (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  html,
-  body,
-  a,
-  button,
-  input,
-  select,
-  textarea,
-  label,
-  [role="button"] {
+  html.custom-cursor-on,
+  html.custom-cursor-on body,
+  html.custom-cursor-on a,
+  html.custom-cursor-on button,
+  html.custom-cursor-on input,
+  html.custom-cursor-on select,
+  html.custom-cursor-on textarea,
+  html.custom-cursor-on label,
+  html.custom-cursor-on [role="button"] {
     cursor: none !important;
   }
 }

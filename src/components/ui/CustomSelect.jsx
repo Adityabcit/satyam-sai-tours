@@ -115,8 +115,8 @@ export default function CustomSelect({
                       ? "!bg-[#dc2626] !text-white font-semibold"
                       : "!bg-[#dc2626] !text-white font-semibold dark:!bg-[#dc2626] dark:!text-white"
                     : isDark
-                    ? "!bg-transparent !text-[#f5f3ef] hover:!bg-[#242930] hover:!text-[#f87171]"
-                    : "!bg-transparent !text-[#121517] hover:!bg-[#eae8e4] hover:!text-[#121517] dark:!text-[#f5f3ef] dark:hover:!bg-[#242930] dark:hover:!text-[#f87171]"
+                    ? "!bg-transparent !text-[#f5f3ef] hover:!bg-[#242930] hover:!text-[#ef4444]"
+                    : "!bg-transparent !text-[#121517] hover:!bg-[#eae8e4] hover:!text-[#121517] dark:!text-[#f5f3ef] dark:hover:!bg-[#242930] dark:hover:!text-[#ef4444]"
                 }`}
               >
                 <span className="truncate">{optLabel}</span>

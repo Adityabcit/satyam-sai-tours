@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { Play, X, ArrowRight, Compass } from "lucide-react";
+import { ArrowUpRight, X, ArrowRight, Compass } from "lucide-react";
 
 const STORIES = [
   {
@@ -88,11 +88,13 @@ export default function VisualStoriesSection() {
                   className="object-cover group-hover:scale-105 transition-transform duration-700"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#08090a] via-[#08090a]/25 to-transparent" />
-                <div className="absolute top-4 right-4 w-10 h-10 rounded-full bg-[#0d0f11]/85 border border-[#f87171]/60 flex items-center justify-center text-[#f87171] group-hover:bg-[#dc2626] group-hover:border-[#dc2626] group-hover:text-white transition-colors">
-                  <Play className="w-4 h-4 fill-current ml-0.5" />
+                <div className="absolute top-4 right-4 w-10 h-10 rounded-full bg-white/95 border border-[#dc2626]/30 shadow-md flex items-center justify-center text-[#dc2626] group-hover:bg-[#dc2626] group-hover:border-[#dc2626] group-hover:text-white transition-colors">
+                  <ArrowUpRight className="w-4 h-4" />
                 </div>
                 <div className="absolute bottom-4 left-4 right-4">
-                  <p className="label-caps text-[9px] text-[#dc2626] mb-1.5">{story.tag}</p>
+                  <span className="inline-block px-2 py-0.5 rounded-[3px] bg-[#dc2626] text-white label-caps text-[9px] mb-2">
+                    {story.tag}
+                  </span>
                   <h3 className="font-editorial text-xl text-[#f5f3ef] leading-snug">
                     {story.title}
                   </h3>
@@ -137,7 +139,7 @@ export default function VisualStoriesSection() {
               </button>
             </div>
             <div className="p-6 sm:p-8 space-y-4">
-              <div className="flex items-center gap-2 text-[#dc2626]">
+              <div className="flex items-center gap-2 text-[#ef4444]">
                 <Compass className="w-4 h-4" />
                 <span className="label-caps text-[10px]">{activeStory.tag}</span>
               </div>

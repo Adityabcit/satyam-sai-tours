@@ -26,7 +26,7 @@ export default function ServiceLandingTemplate({ page }) {
 
         <div className="relative z-10 max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-16">
           <div className="max-w-3xl space-y-5">
-            <span className="inline-block px-3 py-1 rounded-[4px] bg-[#2a0b0e] border border-[#dc2626]/40 text-[#f87171] label-caps text-[10px]">
+            <span className="inline-block px-3.5 py-1 rounded-full bg-[#dc2626] text-white shadow-sm label-caps text-[10px]">
               {page.eyebrow}
             </span>
             <h1 className="font-editorial text-4xl sm:text-5xl lg:text-6xl leading-[1.08] tracking-tight text-[#f5f3ef]">
@@ -56,7 +56,7 @@ export default function ServiceLandingTemplate({ page }) {
                 href={SITE.telHref}
                 className="inline-flex items-center gap-2 px-5 py-3.5 rounded-[4px] border border-white/25 hover:border-[#dc2626] text-white label-caps transition-colors"
               >
-                <Phone className="w-4 h-4 text-[#f87171]" />
+                <Phone className="w-4 h-4 text-[#ef4444]" />
                 {SITE.phone}
               </a>
             </div>
@@ -78,7 +78,7 @@ export default function ServiceLandingTemplate({ page }) {
                   <h2 className="font-editorial text-2xl sm:text-3xl text-[#121517] dark:text-[#f5f3ef]">
                     {sec.h2}
                   </h2>
-                  <h3 className="label-caps text-[10px] text-[#b91c1c] dark:text-[#f87171] mt-1.5">
+                  <h3 className="label-caps text-[10px] text-[#b91c1c] dark:text-[#ef4444] mt-1.5">
                     {sec.h3}
                   </h3>
                 </div>
@@ -101,7 +101,7 @@ export default function ServiceLandingTemplate({ page }) {
           <aside className="lg:col-span-4 space-y-6 lg:sticky lg:top-28">
             <div className="bg-white dark:bg-[#171a1e] border border-[#121517]/10 dark:border-[#262c34] rounded-[8px] p-6 shadow-atelier space-y-5">
               <div>
-                <p className="label-caps text-[10px] text-[#b91c1c] dark:text-[#f87171]">
+                <p className="label-caps text-[10px] text-[#b91c1c] dark:text-[#ef4444]">
                   Tariff &amp; Cab Allocation
                 </p>
                 <p className="font-editorial text-2xl sm:text-3xl text-[#121517] dark:text-[#f5f3ef] mt-1 leading-tight">
@@ -145,7 +145,7 @@ export default function ServiceLandingTemplate({ page }) {
             </div>
 
             <div className="bg-[#f5f3ef] dark:bg-[#121518] border border-[#121517]/10 dark:border-[#262c34] rounded-[8px] p-6 space-y-3">
-              <p className="label-caps text-[10px] text-[#b91c1c] dark:text-[#f87171]">
+              <p className="label-caps text-[10px] text-[#b91c1c] dark:text-[#ef4444]">
                 Destination Service Pages
               </p>
               <div className="flex flex-col gap-2">
@@ -153,7 +153,7 @@ export default function ServiceLandingTemplate({ page }) {
                   <Link
                     key={s.slug}
                     href={`/${s.slug}`}
-                    className="text-xs font-medium text-[#121517] dark:text-[#f5f3ef] hover:text-[#dc2626] dark:hover:text-[#f87171] flex items-center justify-between py-1.5 border-b border-[#121517]/8 dark:border-white/8 last:border-b-0 transition-colors"
+                    className="text-xs font-medium text-[#121517] dark:text-[#f5f3ef] hover:text-[#dc2626] dark:hover:text-[#ef4444] flex items-center justify-between py-1.5 border-b border-[#121517]/8 dark:border-white/8 last:border-b-0 transition-colors"
                   >
                     <span className="truncate pr-2">{s.h1}</span>
                     <ArrowRight className="w-3.5 h-3.5 shrink-0" />
@@ -163,7 +163,7 @@ export default function ServiceLandingTemplate({ page }) {
             </div>
 
             <div className="bg-[#f5f3ef] dark:bg-[#121518] border border-[#121517]/10 dark:border-[#262c34] rounded-[8px] p-6 space-y-3">
-              <p className="label-caps text-[10px] text-[#b91c1c] dark:text-[#f87171]">
+              <p className="label-caps text-[10px] text-[#b91c1c] dark:text-[#ef4444]">
                 Helpful Pilgrim &amp; Travel Guides
               </p>
               <div className="flex flex-col gap-2">
@@ -171,7 +171,7 @@ export default function ServiceLandingTemplate({ page }) {
                   <Link
                     key={post.slug}
                     href={`/blog/${post.slug}`}
-                    className="text-xs text-[#44474a] dark:text-[#a9adb5] hover:text-[#dc2626] dark:hover:text-[#f87171] py-1 transition-colors"
+                    className="text-xs text-[#44474a] dark:text-[#a9adb5] hover:text-[#dc2626] dark:hover:text-[#ef4444] py-1 transition-colors"
                   >
                     → {post.title}
                   </Link>

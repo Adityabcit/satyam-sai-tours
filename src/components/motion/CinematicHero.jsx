@@ -343,19 +343,18 @@ export default function CinematicHero() {
           className="relative z-20 max-w-[1440px] w-full mx-auto px-5 sm:px-8 lg:px-16 pb-8 lg:pb-12 flex flex-col lg:flex-row lg:items-end justify-between gap-8"
         >
           <div className="max-w-2xl">
-            <p
-              data-hero-reveal
-              className="label-caps text-[#dc2626] mb-3"
-            >
-              Mata Vaishno Devi • Kashmir Valley • Leh-Ladakh
-            </p>
+            <div data-hero-reveal className="mb-4">
+              <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#dc2626] text-white shadow-[0_4px_16px_rgba(220,38,38,0.35)] label-caps text-[10px]">
+                Mata Vaishno Devi • Kashmir Valley • Leh-Ladakh
+              </span>
+            </div>
 
             <h1
               data-hero-reveal
               className="font-editorial text-4xl sm:text-6xl lg:text-[68px] leading-[1.06] tracking-[-0.02em] text-[#f5f3ef] mb-4"
             >
               Some journeys stay with you{" "}
-              <span className="italic text-[#dc2626]">forever.</span>
+              <span className="italic text-[#ef4444] drop-shadow-[0_2px_12px_rgba(0,0,0,0.75)]">forever.</span>
             </h1>
 
             <p
@@ -396,7 +395,7 @@ export default function CinematicHero() {
                 href={SITE.telHref}
                 className="inline-flex items-center gap-2 bg-[#171a1e]/75 hover:bg-[#242930] text-[#f5f3ef] border border-white/20 hover:border-[#dc2626] px-4 py-3 rounded-[4px] label-caps transition-colors duration-300"
               >
-                <Phone className="w-3.5 h-3.5 text-[#dc2626]" />
+                <Phone className="w-3.5 h-3.5 text-[#ef4444]" />
                 {SITE.phone}
               </a>
             </div>
@@ -411,11 +410,11 @@ export default function CinematicHero() {
               <div
                 ref={altBarRef}
                 style={{ transform: "scaleY(0.12)" }}
-                className="absolute inset-0 bg-[#dc2626] origin-bottom"
+                className="absolute inset-0 bg-[#ef4444] origin-bottom"
               />
             </div>
             <div>
-              <p className="label-caps text-[9px] text-[#dc2626]">Gulmarg Ascent</p>
+              <p className="label-caps text-[9px] text-[#ef4444]">Gulmarg Ascent</p>
               <p className="font-editorial text-2xl text-[#f5f3ef] tabular-nums">
                 {altitude.toLocaleString("en-IN")} m
               </p>
@@ -431,7 +430,7 @@ export default function CinematicHero() {
               <p className="label-caps text-[#b91c1c] dark:text-[#a9adb5] text-[10px]">
                 Signature 6N/7D Circuit
               </p>
-              <p className="font-editorial text-base sm:text-lg text-[#121517] dark:text-[#dc2626]">
+              <p className="font-editorial text-base sm:text-lg text-[#121517] dark:text-[#ef4444]">
                 Best Quote on enquiry
               </p>
             </div>

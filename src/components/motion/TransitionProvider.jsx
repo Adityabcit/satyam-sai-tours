@@ -524,7 +524,7 @@ export default function TransitionProvider({ children }) {
             </div>
           </div>
 
-          <p ref={preSubRef} className="label-caps text-[10px] text-[#dc2626] mb-2">
+          <p ref={preSubRef} className="label-caps text-[10px] text-[#ef4444] mb-2">
             अतिथि देवो भव: • Jai Mata Di
           </p>
 
@@ -532,7 +532,7 @@ export default function TransitionProvider({ children }) {
             ref={preTitleRef}
             className="font-editorial text-3xl sm:text-5xl text-[#f5f3ef] tracking-tight"
           >
-            Satyam Sai <span className="italic text-[#dc2626]">Tour &amp; Travels</span>
+            Satyam Sai <span className="italic text-[#ef4444]">Tour &amp; Travels</span>
           </p>
 
           <p
@@ -582,7 +582,7 @@ export default function TransitionProvider({ children }) {
           style={{ opacity: 0 }}
           className="absolute inset-0 flex flex-col items-center justify-center px-6 text-center pointer-events-none"
         >
-          <span className="label-caps text-[10px] text-[#dc2626] mb-2">
+          <span className="label-caps text-[10px] text-[#ef4444] mb-2">
             Satyam Sai • Alpine Atelier
           </span>
           <span className="font-editorial italic text-3xl sm:text-5xl text-[#f5f3ef] tracking-tight">

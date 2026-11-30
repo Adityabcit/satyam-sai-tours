@@ -399,14 +399,14 @@ function BookingCheckoutInner() {
                                 : "bg-[#fbf9f5] text-[#121517] border-[#121517]/15 hover:border-[#dc2626]"
                             }`}
                           >
-                            <p className="label-caps text-[9px] text-[#dc2626]">
+                            <p className={`label-caps text-[9px] ${active ? "text-[#ef4444]" : "text-[#b91c1c] dark:text-[#ef4444]"}`}>
                               {tier.badge}
                             </p>
                             <p className="text-xs font-semibold mt-1">{tier.label}</p>
                             <p className={`text-[11px] mt-0.5 ${active ? "text-[#a9adb5]" : "text-[#75777a]"}`}>
                               {tier.vehicle}
                             </p>
-                            <div className={`mt-2 ${active ? "text-[#f87171]" : "text-[#b91c1c] dark:text-[#f87171]"}`}>
+                            <div className={`mt-2 ${active ? "text-[#ef4444]" : "text-[#b91c1c] dark:text-[#ef4444]"}`}>
                               <span className="block font-editorial text-lg leading-tight">
                                 Best Quote
                               </span>
@@ -694,7 +694,7 @@ function BookingCheckoutInner() {
                   />
                 </div>
                 <div>
-                  <p className="label-caps text-[9px] text-[#dc2626]">
+                  <p className="label-caps text-[9px] text-[#ef4444]">
                     {activePkg.duration}
                   </p>
                   <h3 className="font-editorial text-xl text-[#f5f3ef]">
@@ -731,7 +731,7 @@ function BookingCheckoutInner() {
                 </div>
                 <div className="flex justify-between gap-2">
                   <span className="text-[#a9adb5]">Highway Tolls &amp; Taxes</span>
-                  <span className="text-[#dc2626] label-caps text-[10px]">INCLUDED</span>
+                  <span className="text-[#ef4444] label-caps text-[10px]">INCLUDED</span>
                 </div>
               </div>
 
@@ -743,7 +743,7 @@ function BookingCheckoutInner() {
                   ref={tariffRef}
                   className="mt-1 origin-left"
                 >
-                  <p className="font-editorial text-2xl sm:text-3xl text-[#f87171] leading-tight">
+                  <p className="font-editorial text-2xl sm:text-3xl text-[#ef4444] leading-tight">
                     Best Quote
                   </p>
                   <p className="text-xs text-[#a9adb5] mt-0.5">

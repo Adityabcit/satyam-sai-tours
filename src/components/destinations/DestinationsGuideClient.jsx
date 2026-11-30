@@ -75,7 +75,7 @@ export default function DestinationsGuideClient() {
               onClick={() => setActiveCategory(cat)}
               className={`relative z-10 px-4 py-2 rounded-[4px] label-caps text-[10px] transition-colors duration-300 ${
                 isActive
-                  ? "text-[#dc2626] dark:text-[#121517] font-semibold"
+                  ? "text-[#ef4444] dark:text-white font-semibold"
                   : "text-[#44474a] border border-[#121517]/15 hover:border-[#dc2626]"
               }`}
             >
@@ -108,7 +108,7 @@ export default function DestinationsGuideClient() {
               <div className="absolute inset-0 bg-gradient-to-t from-[#08090a]/85 via-transparent to-[#08090a]/30" />
               <div className="absolute top-4 left-4 flex items-center gap-2">
                 <span className="px-2.5 py-1 rounded-[4px] bg-[#0d0f11]/90 text-[#f5f3ef] label-caps text-[9px] border border-white/15">
-                  <Mountain className="w-3 h-3 inline mr-1 text-[#dc2626]" />
+                  <Mountain className="w-3 h-3 inline mr-1 text-[#ef4444]" />
                   {dest.elevation}
                 </span>
                 <span className="px-2.5 py-1 rounded-[4px] bg-[#dc2626] text-white label-caps text-[9px] font-semibold">
@@ -116,7 +116,7 @@ export default function DestinationsGuideClient() {
                 </span>
               </div>
               <div className="absolute bottom-4 left-4 right-4 text-[#f5f3ef]">
-                <p className="label-caps text-[9px] text-[#dc2626] mb-1">
+                <p className="label-caps text-[9px] text-[#ef4444] mb-1">
                   {dest.region}
                 </p>
                 <p className="font-editorial text-xl">{dest.name}</p>

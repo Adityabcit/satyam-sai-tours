@@ -95,10 +95,10 @@ export default function AboutPage() {
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#08090a]/75 via-transparent to-transparent" />
                 <div className="absolute bottom-5 left-5 right-5 text-[#f5f3ef]">
-                  <p className="label-caps text-[10px] text-[#dc2626]">
+                  <span className="inline-block px-2.5 py-1 rounded-[4px] bg-[#dc2626] text-white shadow-[0_4px_14px_rgba(220,38,38,0.35)] label-caps text-[10px]">
                     Registered Head Office
-                  </p>
-                  <p className="font-editorial text-xl mt-1">
+                  </span>
+                  <p className="font-editorial text-xl mt-2">
                     Railway Road, Katra (J&amp;K) – 182320
                   </p>
                 </div>

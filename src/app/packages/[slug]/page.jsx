@@ -50,7 +50,7 @@ export default async function PackageDetailPage({ params }) {
             <span>/</span>
             <Link href="/packages" className="hover:text-[#dc2626]">Packages</Link>
             <span>/</span>
-            <span className="text-[#f87171]">{pkg.title}</span>
+            <span className="text-[#ef4444]">{pkg.title}</span>
           </nav>
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
@@ -84,9 +84,11 @@ export default async function PackageDetailPage({ params }) {
             <div className="lg:col-span-4 bg-[#171a1e]/95 border border-[#3d444e] rounded-[8px] p-6 space-y-4">
               <div>
                 <p className="label-caps text-[10px] text-[#a9adb5]">Tariff</p>
-                <p className="font-editorial text-3xl sm:text-4xl text-[#dc2626] mt-1">
-                  {pkg.priceLabel}{" "}
-                  <span className="text-xs font-sans text-[#a9adb5]">{pkg.priceUnit}</span>
+                <p className="font-editorial text-2xl sm:text-3xl text-[#ef4444] mt-1 leading-tight">
+                  Best Quote
+                </p>
+                <p className="text-xs text-[#a9adb5] mt-0.5">
+                  on enquiry
                 </p>
                 <p className="text-xs text-[#a9adb5] mt-1">{pkg.priceNote}</p>
               </div>

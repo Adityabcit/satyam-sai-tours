@@ -26,7 +26,7 @@ export default function TierCalculator({ pkg }) {
         {activeTier && (
           <div className="text-right">
             <p className="label-caps text-[10px] text-[#75777a] dark:text-[#a9adb5]">Tariff</p>
-            <p className="font-editorial text-2xl sm:text-3xl text-[#b91c1c] dark:text-[#f87171] leading-tight">
+            <p className="font-editorial text-2xl sm:text-3xl text-[#b91c1c] dark:text-[#ef4444] leading-tight">
               Best Quote
             </p>
             <p className="text-[11px] text-[#75777a] dark:text-[#a9adb5]">
@@ -60,7 +60,7 @@ export default function TierCalculator({ pkg }) {
               <p className={`text-xs mt-1 ${isSelected ? "text-[#a9adb5]" : "text-[#44474a] dark:text-[#a9adb5]"}`}>
                 {tier.vehicle}
               </p>
-              <p className={`font-editorial text-lg mt-3 ${isSelected ? "text-[#f87171]" : "text-[#121517] dark:text-[#f87171]"}`}>
+              <p className={`font-editorial text-lg mt-3 ${isSelected ? "text-[#ef4444]" : "text-[#121517] dark:text-[#ef4444]"}`}>
                 Best Quote on enquiry
               </p>
             </button>

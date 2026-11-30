@@ -94,7 +94,7 @@ export default function ContactPage() {
                       className="object-cover"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-[#08090a]/80 via-transparent to-transparent" />
-                    <span className="absolute top-3 left-3 px-2.5 py-1 rounded-[4px] bg-[#0d0f11]/90 text-[#dc2626] label-caps text-[9px]">
+                    <span className="absolute top-3 left-3 px-2.5 py-1 rounded-[4px] bg-[#dc2626] text-white shadow-[0_4px_14px_rgba(220,38,38,0.3)] label-caps text-[9px]">
                       {office.label}
                     </span>
                   </div>

@@ -109,7 +109,7 @@ export default function DestinationsPage() {
 
           <div className="p-8 rounded-[8px] bg-[#0d0f11] text-[#f5f3ef] flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
             <div>
-              <p className="label-caps text-[#dc2626] mb-1">Custom Route Planning</p>
+              <p className="label-caps text-[#ef4444] mb-1">Custom Route Planning</p>
               <h3 className="font-editorial text-2xl sm:text-3xl">
                 Need a combined Katra, Kashmir &amp; Ladakh itinerary?
               </h3>

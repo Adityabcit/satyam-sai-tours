@@ -16,12 +16,12 @@ export default function BlogIndexPage() {
       <section className="py-16 lg:py-24 border-b border-[#121517]/10 dark:border-white/10">
         <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-16">
           <div className="max-w-3xl space-y-4">
-            <p className="label-caps text-[#b91c1c] dark:text-[#f87171]">
+            <p className="label-caps text-[#b91c1c] dark:text-[#ef4444]">
               Pilgrim &amp; Travel Journal
             </p>
             <h1 className="font-editorial text-4xl sm:text-6xl text-[#121517] dark:text-[#f5f3ef] tracking-tight">
               Yatra Routes, Permits &amp;{" "}
-              <span className="italic text-[#dc2626] dark:text-[#f87171]">Valley Guides</span>
+              <span className="italic text-[#dc2626] dark:text-[#ef4444]">Valley Guides</span>
             </h1>
             <p className="text-sm sm:text-base text-[#44474a] dark:text-[#a9adb5] leading-relaxed">
               Practical local insights by Satyam Sai Tour &amp; Travels (Katra) — from
@@ -54,13 +54,13 @@ export default function BlogIndexPage() {
                       className="object-cover group-hover:scale-105 transition-transform duration-700"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-[#08090a]/75 via-transparent to-transparent" />
-                    <span className="absolute top-4 left-4 px-2.5 py-1 rounded-[4px] bg-[#0d0f11]/90 text-[#f87171] label-caps text-[9px]">
+                    <span className="absolute top-4 left-4 px-2.5 py-1 rounded-[4px] bg-[#dc2626] text-white shadow-[0_4px_14px_rgba(220,38,38,0.3)] label-caps text-[9px]">
                       {post.category}
                     </span>
                   </Link>
                   <div className="p-6 sm:p-8 space-y-3">
                     <div className="flex items-center gap-3 label-caps text-[10px] text-[#75777a] dark:text-[#a9adb5]">
-                      <span className="inline-flex items-center gap-1 text-[#b91c1c] dark:text-[#f87171]">
+                      <span className="inline-flex items-center gap-1 text-[#b91c1c] dark:text-[#ef4444]">
                         <BookOpen className="w-3.5 h-3.5" />
                         {post.readTime}
                       </span>
@@ -70,7 +70,7 @@ export default function BlogIndexPage() {
                     <h2 className="font-editorial text-2xl sm:text-3xl text-[#121517] dark:text-[#f5f3ef]">
                       <Link
                         href={`/blog/${post.slug}`}
-                        className="hover:text-[#dc2626] dark:hover:text-[#f87171] transition-colors"
+                        className="hover:text-[#dc2626] dark:hover:text-[#ef4444] transition-colors"
                       >
                         {post.title}
                       </Link>
@@ -83,7 +83,7 @@ export default function BlogIndexPage() {
                 <div className="px-6 sm:px-8 py-4 border-t border-[#121517]/8 dark:border-[#262c34] flex items-center justify-between">
                   <Link
                     href={`/blog/${post.slug}`}
-                    className="inline-flex items-center gap-2 label-caps text-[10px] font-semibold text-[#b91c1c] dark:text-[#f87171] hover:text-[#121517] dark:hover:text-white transition-colors"
+                    className="inline-flex items-center gap-2 label-caps text-[10px] font-semibold text-[#b91c1c] dark:text-[#ef4444] hover:text-[#121517] dark:hover:text-white transition-colors"
                   >
                     Read Full Guide
                     <ArrowRight className="w-3.5 h-3.5" />
@@ -95,7 +95,7 @@ export default function BlogIndexPage() {
 
           {/* Dedicated Destination Service Pages Directory */}
           <div className="mt-16 pt-12 border-t border-[#121517]/10 dark:border-white/10">
-            <p className="label-caps text-[10px] text-[#b91c1c] dark:text-[#f87171] mb-4">
+            <p className="label-caps text-[10px] text-[#b91c1c] dark:text-[#ef4444] mb-4">
               Destination-Wise Service Pages
             </p>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">

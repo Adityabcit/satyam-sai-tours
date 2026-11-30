@@ -32,7 +32,7 @@ export default async function BlogArticlePage({ params }) {
         <div className="space-y-4">
           <Link
             href="/blog"
-            className="inline-flex items-center gap-2 label-caps text-[10px] text-[#b91c1c] dark:text-[#f87171] hover:text-[#121517] dark:hover:text-white transition-colors"
+            className="inline-flex items-center gap-2 label-caps text-[10px] text-[#b91c1c] dark:text-[#ef4444] hover:text-[#121517] dark:hover:text-white transition-colors"
           >
             <ArrowLeft className="w-3.5 h-3.5" />
             All Travel Guides
@@ -81,7 +81,7 @@ export default async function BlogArticlePage({ params }) {
         {/* Enquiry CTA */}
         <div className="bg-[#f5f3ef] dark:bg-[#171a1e] border border-[#dc2626]/35 rounded-[8px] p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
-            <p className="label-caps text-[10px] text-[#b91c1c] dark:text-[#f87171]">
+            <p className="label-caps text-[10px] text-[#b91c1c] dark:text-[#ef4444]">
               Direct Katra Ground Desk • Best Quote on enquiry
             </p>
             <p className="font-editorial text-2xl text-[#121517] dark:text-[#f5f3ef] mt-1">
@@ -110,7 +110,7 @@ export default async function BlogArticlePage({ params }) {
 
         {/* More Guides */}
         <div className="pt-8 border-t border-[#121517]/10 dark:border-white/10 space-y-4">
-          <p className="label-caps text-[10px] text-[#b91c1c] dark:text-[#f87171]">
+          <p className="label-caps text-[10px] text-[#b91c1c] dark:text-[#ef4444]">
             More Travel Guides
           </p>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
@@ -123,7 +123,7 @@ export default async function BlogArticlePage({ params }) {
                 <span className="font-editorial text-lg text-[#121517] dark:text-[#f5f3ef]">
                   {r.title}
                 </span>
-                <span className="inline-flex items-center gap-1 label-caps text-[9px] text-[#b91c1c] dark:text-[#f87171]">
+                <span className="inline-flex items-center gap-1 label-caps text-[9px] text-[#b91c1c] dark:text-[#ef4444]">
                   Read <ArrowRight className="w-3 h-3" />
                 </span>
               </Link>

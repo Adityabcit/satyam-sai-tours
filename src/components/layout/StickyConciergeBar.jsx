@@ -77,7 +77,7 @@ export default function StickyConciergeBar() {
                 />
               </div>
               <div>
-                <p className="label-caps text-[9px] text-[#dc2626]">
+                <p className="label-caps text-[9px] text-[#ef4444]">
                   Direct Katra Concierge
                 </p>
                 <p className="font-editorial text-lg text-[#f5f3ef] leading-tight">
@@ -154,7 +154,7 @@ export default function StickyConciergeBar() {
           <span className="absolute -top-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-[#25d366] ring-2 ring-[#0d0f11] animate-pulse" />
         </span>
         <span className="hidden sm:block text-left leading-tight">
-          <span className="block label-caps text-[9px] text-[#dc2626]">
+          <span className="block label-caps text-[9px] text-[#ef4444]">
             Katra Desk
           </span>
           <span className="block text-xs font-semibold text-[#f5f3ef] group-hover:text-[#25d366] transition-colors">
