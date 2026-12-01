@@ -56,20 +56,49 @@ function BookingCheckoutInner() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const initialPkg = searchParams.get("package") || "kashmir-divine-yatra";
-  const initialTier = searchParams.get("tier") || "group-coach";
+  const initialTierParam = searchParams.get("tier");
   const initialVehicle = searchParams.get("vehicle") || "";
+  const matchedFleet = useMemo(
+    () => FLEET.find((v) => v.id === initialVehicle) || null,
+    [initialVehicle]
+  );
+
+  const resolvedInitialTier =
+    initialTierParam || matchedFleet?.defaultTierId || "group-coach";
+  const resolvedInitialAdults =
+    matchedFleet?.defaultAdults ||
+    (resolvedInitialTier === "couple-sedan"
+      ? 2
+      : resolvedInitialTier === "family-innova"
+      ? 4
+      : 4);
 
   const [selectedPkgSlug, setSelectedPkgSlug] = useState(
     PACKAGES.some((p) => p.slug === initialPkg) ? initialPkg : "kashmir-divine-yatra"
   );
-  const [selectedTierId, setSelectedTierId] = useState(initialTier);
+  const [selectedTierId, setSelectedTierId] = useState(resolvedInitialTier);
   const [selectedVehicleId, setSelectedVehicleId] = useState(
-    FLEET.some((v) => v.id === initialVehicle) ? initialVehicle : "innova-crysta"
+    matchedFleet ? matchedFleet.id : "innova-crysta"
   );
+  const [vehicleOverrideActive, setVehicleOverrideActive] = useState(Boolean(matchedFleet));
   const [travelDate, setTravelDate] = useState("");
-  const [adults, setAdults] = useState(4);
+  const [adults, setAdults] = useState(resolvedInitialAdults);
   const [children, setChildren] = useState(0);
   const [seniors, setSeniors] = useState(0);
+
+  useEffect(() => {
+    if (matchedFleet) {
+      setSelectedVehicleId(matchedFleet.id);
+      if (!initialTierParam) {
+        setSelectedTierId(matchedFleet.defaultTierId);
+      }
+      setAdults(matchedFleet.defaultAdults);
+      setVehicleOverrideActive(true);
+    } else if (initialTierParam) {
+      setSelectedTierId(initialTierParam);
+      setVehicleOverrideActive(false);
+    }
+  }, [matchedFleet, initialTierParam]);
 
   const [leadName, setLeadName] = useState("");
   const [phone, setPhone] = useState("");
@@ -93,6 +122,28 @@ function BookingCheckoutInner() {
     );
   }, [activePkg, selectedTierId]);
 
+  const syncTierForTravelers = (nextAdults, nextChildren, nextSeniors) => {
+    const total =
+      Number(nextAdults || 0) + Number(nextChildren || 0) + Number(nextSeniors || 0);
+    const autoTierId =
+      total <= 2 ? "couple-sedan" : total <= 7 ? "family-innova" : "group-coach";
+
+    if (activePkg.tiers?.some((t) => t.id === autoTierId)) {
+      setSelectedTierId(autoTierId);
+      setVehicleOverrideActive(
+        Boolean(matchedFleet && matchedFleet.defaultTierId === autoTierId)
+      );
+    } else {
+      const autoVehicleId =
+        total <= 2
+          ? "dzire-etios"
+          : total <= 7
+          ? "innova-crysta"
+          : "tempo-traveller";
+      setSelectedVehicleId(autoVehicleId);
+    }
+  };
+
   const estimatedTotal = useMemo(() => {
     if (!activeTier) return null;
     return activeTier.price * Number(adults || 1);
@@ -104,7 +155,9 @@ function BookingCheckoutInner() {
 
   const targetTierText = activeTier ? activeTier.label : activePkg.category;
   const targetVehicleText =
-    (activeTier
+    (vehicleOverrideActive && matchedFleet
+      ? matchedFleet.name
+      : activeTier
       ? activeTier.vehicle
       : FLEET.find((v) => v.id === selectedVehicleId)?.name) || "";
 
@@ -392,7 +445,10 @@ function BookingCheckoutInner() {
                           <button
                             key={tier.id}
                             type="button"
-                            onClick={() => setSelectedTierId(tier.id)}
+                            onClick={() => {
+                              setSelectedTierId(tier.id);
+                              setVehicleOverrideActive(false);
+                            }}
                             className={`text-left p-4 rounded-[6px] border transition-colors ${
                               active
                                 ? "bg-[#0d0f11] text-[#f5f3ef] border-[#dc2626]"
@@ -447,7 +503,10 @@ function BookingCheckoutInner() {
                       min={1}
                       max={45}
                       value={adults}
-                      onChange={(val) => setAdults(val)}
+                      onChange={(val) => {
+                        setAdults(val);
+                        syncTierForTravelers(val, children, seniors);
+                      }}
                     />
                   </div>
                   <div className="sm:col-span-2">
@@ -460,7 +519,10 @@ function BookingCheckoutInner() {
                       min={0}
                       max={20}
                       value={children}
-                      onChange={(val) => setChildren(val)}
+                      onChange={(val) => {
+                        setChildren(val);
+                        syncTierForTravelers(adults, val, seniors);
+                      }}
                     />
                   </div>
                   <div className="sm:col-span-2">
@@ -473,7 +535,10 @@ function BookingCheckoutInner() {
                       min={0}
                       max={20}
                       value={seniors}
-                      onChange={(val) => setSeniors(val)}
+                      onChange={(val) => {
+                        setSeniors(val);
+                        syncTierForTravelers(adults, children, val);
+                      }}
                     />
                   </div>
                   <div className="sm:col-span-6">

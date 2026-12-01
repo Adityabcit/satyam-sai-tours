@@ -2,6 +2,8 @@ export const FLEET = [
   {
     id: "dzire-etios",
     slug: "dzire-etios",
+    defaultTierId: "family-innova",
+    defaultAdults: 4,
     category: "4 Seater Sedan",
     name: "Dzire / Etios (AC)",
     capacity: "Up to 4 Guests",
@@ -21,6 +23,8 @@ export const FLEET = [
   {
     id: "innova-crysta",
     slug: "innova-crysta",
+    defaultTierId: "family-innova",
+    defaultAdults: 4,
     category: "6–7 Seater Luxury MUV",
     name: "Toyota Innova Crysta",
     capacity: "6–7 Guests",
@@ -41,6 +45,8 @@ export const FLEET = [
   {
     id: "tempo-traveller",
     slug: "tempo-traveller",
+    defaultTierId: "group-coach",
+    defaultAdults: 10,
     category: "12 to 26 Seater",
     name: "Tempo Traveller / 17-Seater Deluxe Coach",
     capacity: "12–26 Guests",
@@ -60,6 +66,8 @@ export const FLEET = [
   {
     id: "deluxe-coach",
     slug: "deluxe-coach",
+    defaultTierId: "group-coach",
+    defaultAdults: 10,
     category: "27 to 45 Seater",
     name: "Deluxe Mountain Coach",
     capacity: "27–45 Guests",
@@ -79,6 +87,8 @@ export const FLEET = [
   {
     id: "force-urbania",
     slug: "force-urbania",
+    defaultTierId: "group-coach",
+    defaultAdults: 10,
     category: "12 to 17 Seater Luxury",
     name: "Force Urbania (Katra & Kashmir)",
     capacity: "12–17 Guests",
@@ -98,6 +108,8 @@ export const FLEET = [
   {
     id: "royal-enfield-bike",
     slug: "royal-enfield-bike",
+    defaultTierId: "couple-sedan",
+    defaultAdults: 2,
     category: "Adventure Two-Wheeler",
     name: "Royal Enfield Bike on Rent",
     capacity: "1–2 Riders",
