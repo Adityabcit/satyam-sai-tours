@@ -21,7 +21,7 @@ export const PACKAGES = [
       {
         id: "group-coach",
         label: "10+ PAX (Group / Big Family)",
-        vehicle: "Dedicated 17-Seater Deluxe Coach",
+        vehicle: "Tempo Traveller / Force Urbania / Coach",
         price: null,
         priceFormatted: "Best Quote on enquiry",
         badge: "BEST VALUE",
@@ -29,7 +29,7 @@ export const PACKAGES = [
       {
         id: "family-innova",
         label: "04 PAX (Family)",
-        vehicle: "Dedicated Luxury AC Innova Crysta",
+        vehicle: "AC Innova Crysta / Dzire / Etios",
         price: null,
         priceFormatted: "Best Quote on enquiry",
         badge: "FAMILY FAVORITE",
@@ -37,7 +37,7 @@ export const PACKAGES = [
       {
         id: "couple-sedan",
         label: "02 PAX (Couple)",
-        vehicle: "Dedicated Sedan / Etios (AC)",
+        vehicle: "Dedicated Sedan (AC) / Royal Enfield Bike",
         price: null,
         priceFormatted: "Best Quote on enquiry",
         badge: "COUPLE TIER",

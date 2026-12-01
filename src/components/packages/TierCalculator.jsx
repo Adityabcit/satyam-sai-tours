@@ -44,22 +44,24 @@ export default function TierCalculator({ pkg }) {
               key={tier.id}
               type="button"
               onClick={() => setSelectedId(tier.id)}
-              className={`text-left p-5 rounded-[6px] border transition-all ${
+              className={`flex flex-col justify-between items-start h-full text-left p-5 rounded-[6px] border transition-all ${
                 isSelected
                   ? "bg-[#0d0f11] dark:bg-[#1d2126] text-[#f5f3ef] border-[#dc2626] shadow-[0_0_20px_rgba(220, 38, 38,0.12)]"
                   : "bg-[#fbf9f5] dark:bg-[#171a1e] text-[#121517] dark:text-[#f5f3ef] border-[#121517]/15 dark:border-[#262c34] hover:border-[#dc2626] dark:hover:border-[#3d444e]"
               }`}
             >
-              <div className="flex items-center justify-between gap-2 mb-2">
-                <span className={`label-caps text-[9px] ${isSelected ? "text-[#dc2626]" : "text-[#b91c1c] dark:text-[#dc2626]"}`}>
-                  {tier.badge}
-                </span>
-                {isSelected && <Check className="w-4 h-4 text-[#dc2626]" />}
+              <div className="w-full">
+                <div className="flex items-center justify-between gap-2 mb-2">
+                  <span className={`label-caps text-[9px] ${isSelected ? "text-[#dc2626]" : "text-[#b91c1c] dark:text-[#dc2626]"}`}>
+                    {tier.badge}
+                  </span>
+                  {isSelected && <Check className="w-4 h-4 text-[#dc2626]" />}
+                </div>
+                <p className="font-semibold text-sm">{tier.label}</p>
+                <p className={`text-xs mt-1 ${isSelected ? "text-[#a9adb5]" : "text-[#44474a] dark:text-[#a9adb5]"}`}>
+                  {tier.vehicle}
+                </p>
               </div>
-              <p className="font-semibold text-sm">{tier.label}</p>
-              <p className={`text-xs mt-1 ${isSelected ? "text-[#a9adb5]" : "text-[#44474a] dark:text-[#a9adb5]"}`}>
-                {tier.vehicle}
-              </p>
               <p className={`font-editorial text-lg mt-3 ${isSelected ? "text-[#ef4444]" : "text-[#121517] dark:text-[#ef4444]"}`}>
                 Best Quote on enquiry
               </p>

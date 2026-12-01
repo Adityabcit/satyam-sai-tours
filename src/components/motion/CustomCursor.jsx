@@ -6,6 +6,7 @@ import gsap from "gsap";
 export default function CustomCursor() {
   const haloRef = useRef(null);
   const pointRef = useRef(null);
+  const visibleRef = useRef(false);
   const [mode, setMode] = useState("default"); // default | text | link | badge
   const [label, setLabel] = useState("");
   const [visible, setVisible] = useState(false);
@@ -21,26 +22,23 @@ export default function CustomCursor() {
     if (!halo || !point) return;
 
     let inspectPaused = false;
-    const isDevToolsOpen = () =>
-      window.outerWidth - window.innerWidth > 160 ||
-      window.outerHeight - window.innerHeight > 160;
+    let manualDisabled = false;
 
     const enableCustomCursor = () => {
       inspectPaused = false;
+      manualDisabled = false;
       document.documentElement.classList.add("custom-cursor-on");
     };
 
-    const disableCustomCursor = () => {
+    const disableCustomCursor = (manual = false) => {
       inspectPaused = true;
+      if (manual) manualDisabled = true;
       document.documentElement.classList.remove("custom-cursor-on");
+      visibleRef.current = false;
       setVisible(false);
     };
 
-    if (isDevToolsOpen()) {
-      disableCustomCursor();
-    } else {
-      enableCustomCursor();
-    }
+    enableCustomCursor();
 
     gsap.set([halo, point], { xPercent: -50, yPercent: -50 });
 
@@ -51,7 +49,10 @@ export default function CustomCursor() {
 
     const onMove = (e) => {
       if (inspectPaused) return;
-      if (!visible) setVisible(true);
+      if (!visibleRef.current) {
+        visibleRef.current = true;
+        setVisible(true);
+      }
       xHalo(e.clientX);
       yHalo(e.clientY);
       xPoint(e.clientX);
@@ -64,25 +65,19 @@ export default function CustomCursor() {
         e.key === "F12" ||
         ((e.ctrlKey || e.metaKey) && e.shiftKey && (key === "c" || key === "i" || key === "j"))
       ) {
-        disableCustomCursor();
+        disableCustomCursor(false);
       } else if (e.altKey && key === "c") {
         if (inspectPaused) enableCustomCursor();
-        else disableCustomCursor();
-      }
-    };
-
-    const onResize = () => {
-      if (isDevToolsOpen()) {
-        disableCustomCursor();
+        else disableCustomCursor(true);
       }
     };
 
     const onBlur = () => {
-      disableCustomCursor();
+      disableCustomCursor(false);
     };
 
     const onPointerDownResume = () => {
-      if (inspectPaused && !isDevToolsOpen()) {
+      if (inspectPaused && !manualDisabled) {
         enableCustomCursor();
       }
     };
@@ -146,7 +141,10 @@ export default function CustomCursor() {
 
     const onDown = () => gsap.to(halo, { scale: 0.88, duration: 0.12 });
     const onUp = () => gsap.to(halo, { scale: 1, duration: 0.22, ease: "back.out(2)" });
-    const onLeave = () => setVisible(false);
+    const onLeave = () => {
+      visibleRef.current = false;
+      setVisible(false);
+    };
 
     window.addEventListener("mousemove", onMove, { passive: true });
     document.addEventListener("mouseover", onOver, { passive: true });
@@ -154,7 +152,6 @@ export default function CustomCursor() {
     window.addEventListener("mousedown", onPointerDownResume);
     window.addEventListener("mouseup", onUp);
     window.addEventListener("keydown", onKeyDown);
-    window.addEventListener("resize", onResize);
     window.addEventListener("blur", onBlur);
     document.addEventListener("mouseleave", onLeave);
 
@@ -166,11 +163,10 @@ export default function CustomCursor() {
       window.removeEventListener("mousedown", onPointerDownResume);
       window.removeEventListener("mouseup", onUp);
       window.removeEventListener("keydown", onKeyDown);
-      window.removeEventListener("resize", onResize);
       window.removeEventListener("blur", onBlur);
       document.removeEventListener("mouseleave", onLeave);
     };
-  }, [visible]);
+  }, []);
 
   return (
     <div
@@ -179,31 +175,31 @@ export default function CustomCursor() {
         visible ? "opacity-100" : "opacity-0"
       }`}
     >
-      {/* Warm Alpine Gold Lens / Editorial Caret */}
+      {/* Dual-Contrast Alpine Lens / Editorial Caret */}
       <div
         ref={haloRef}
         style={{ width: 28, height: 28, borderRadius: 9999 }}
         className={`fixed top-0 left-0 flex items-center justify-center transition-colors duration-200 ${
           mode === "badge"
-            ? "bg-[#0d0f11]/90 backdrop-blur-sm border border-[#dc2626] shadow-[0_8px_24px_rgba(0,0,0,0.3)]"
+            ? "bg-[#dc2626] dark:bg-[#dc2626] backdrop-blur-sm border-[1.5px] border-white/90 shadow-[0_8px_24px_rgba(0,0,0,0.45)]"
             : mode === "text"
-            ? "bg-[#dc2626] dark:bg-[#dc2626]"
+            ? "bg-[#dc2626] dark:bg-[#ef4444] shadow-[0_0_0_1px_rgba(255,255,255,0.65)] dark:shadow-[0_0_0_1px_rgba(255,255,255,0.8),0_0_10px_rgba(239,68,68,0.6)]"
             : mode === "link"
-            ? "border border-[#dc2626] bg-[#dc2626]/12"
-            : "border border-[#dc2626]/55"
+            ? "border-[1.5px] border-[#dc2626] bg-[#dc2626]/15 shadow-[0_0_0_1px_rgba(255,255,255,0.45)] dark:border-[#ef4444] dark:bg-[#ef4444]/22 dark:shadow-[0_0_0_1px_rgba(255,255,255,0.55),0_0_14px_rgba(239,68,68,0.35)]"
+            : "border-[1.5px] border-[#dc2626]/70 shadow-[0_0_0_1px_rgba(255,255,255,0.42)] dark:border-[#ef4444]/90 dark:shadow-[0_0_0_1px_rgba(255,255,255,0.5),0_0_12px_rgba(239,68,68,0.3)]"
         }`}
       >
         {mode === "badge" && label && (
-          <span className="font-mono text-[9px] font-semibold tracking-[0.16em] uppercase text-[#ef4444] select-none">
+          <span className="font-mono text-[9px] font-semibold tracking-[0.16em] uppercase text-white select-none">
             {label}
           </span>
         )}
       </div>
 
-      {/* Crisp Gold Center Point */}
+      {/* Dual-Contrast Center Point (crimson core + white hairline for black/dark surfaces) */}
       <div
         ref={pointRef}
-        className="fixed top-0 left-0 w-1.5 h-1.5 rounded-full bg-[#dc2626] dark:bg-[#dc2626]"
+        className="fixed top-0 left-0 w-2 h-2 rounded-full bg-[#dc2626] dark:bg-[#ef4444] ring-[1.5px] ring-white/90 dark:ring-white shadow-[0_0_8px_rgba(220,38,38,0.5)] dark:shadow-[0_0_10px_rgba(239,68,68,0.85)]"
       />
     </div>
   );

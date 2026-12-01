@@ -449,20 +449,22 @@ function BookingCheckoutInner() {
                               setSelectedTierId(tier.id);
                               setVehicleOverrideActive(false);
                             }}
-                            className={`text-left p-4 rounded-[6px] border transition-colors ${
+                            className={`flex flex-col justify-between items-start h-full text-left p-4 rounded-[6px] border transition-colors ${
                               active
                                 ? "bg-[#0d0f11] text-[#f5f3ef] border-[#dc2626]"
                                 : "bg-[#fbf9f5] text-[#121517] border-[#121517]/15 hover:border-[#dc2626]"
                             }`}
                           >
-                            <p className={`label-caps text-[9px] ${active ? "text-[#ef4444]" : "text-[#b91c1c] dark:text-[#ef4444]"}`}>
-                              {tier.badge}
-                            </p>
-                            <p className="text-xs font-semibold mt-1">{tier.label}</p>
-                            <p className={`text-[11px] mt-0.5 ${active ? "text-[#a9adb5]" : "text-[#75777a]"}`}>
-                              {tier.vehicle}
-                            </p>
-                            <div className={`mt-2 ${active ? "text-[#ef4444]" : "text-[#b91c1c] dark:text-[#ef4444]"}`}>
+                            <div className="w-full">
+                              <p className={`label-caps text-[9px] ${active ? "text-[#ef4444]" : "text-[#b91c1c] dark:text-[#ef4444]"}`}>
+                                {tier.badge}
+                              </p>
+                              <p className="text-xs font-semibold mt-1">{tier.label}</p>
+                              <p className={`text-[11px] mt-0.5 ${active ? "text-[#a9adb5]" : "text-[#75777a]"}`}>
+                                {tier.vehicle}
+                              </p>
+                            </div>
+                            <div className={`mt-3 ${active ? "text-[#ef4444]" : "text-[#b91c1c] dark:text-[#ef4444]"}`}>
                               <span className="block font-editorial text-lg leading-tight">
                                 Best Quote
                               </span>
