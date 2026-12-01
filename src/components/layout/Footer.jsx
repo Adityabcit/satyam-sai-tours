@@ -37,21 +37,30 @@ export default function Footer() {
               oversight by <strong className="text-[#f5f3ef] font-medium">{SITE.proprietor}</strong>.
             </p>
 
-            <div className="space-y-2.5 pt-2 text-sm">
-              <a
-                href={SITE.telHref}
-                className="flex items-center gap-2.5 text-[#f5f3ef] hover:text-[#dc2626] transition-colors"
-              >
-                <Phone className="w-4 h-4 text-[#dc2626]" />
-                <span>Direct Phone: {SITE.phone}</span>
-              </a>
-              <a
-                href={SITE.mailtoHref}
-                className="flex items-center gap-2.5 text-[#a9adb5] hover:text-[#dc2626] transition-colors"
-              >
-                <Mail className="w-4 h-4 text-[#dc2626]" />
-                <span>{SITE.email}</span>
-              </a>
+            <div className="space-y-2 pt-2 text-sm">
+              {SITE.phones.map((ph) => (
+                <a
+                  key={ph}
+                  href={`tel:${ph.replace(/\s+/g, "")}`}
+                  className="flex items-center gap-2.5 text-[#f5f3ef] hover:text-[#dc2626] transition-colors"
+                >
+                  <Phone className="w-3.5 h-3.5 text-[#dc2626]" />
+                  <span>{ph}</span>
+                </a>
+              ))}
+              {SITE.emails.map((em) => (
+                <a
+                  key={em}
+                  href={`mailto:${em}`}
+                  className="flex items-center gap-2.5 text-[#a9adb5] hover:text-[#dc2626] transition-colors"
+                >
+                  <Mail className="w-3.5 h-3.5 text-[#dc2626]" />
+                  <span>{em}</span>
+                </a>
+              ))}
+              <p className="text-xs text-[#a9adb5] pt-1">
+                {SITE.certification} • {SITE.branchNetwork}
+              </p>
               <a
                 href={getWhatsAppUrl()}
                 target="_blank"

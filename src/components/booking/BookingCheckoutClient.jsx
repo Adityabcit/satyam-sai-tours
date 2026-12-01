@@ -556,6 +556,9 @@ function BookingCheckoutInner() {
                         "Jammu Airport (IXJ)",
                         "Jammu Tawi Station (JAT)",
                         "Srinagar Airport (SXR)",
+                        "Delhi Airport / Railway Station (DEL)",
+                        "Chandigarh / Pathankot Station",
+                        "Amritsar Railway Station / Airport (ATQ)",
                         "Leh Airport (IXL)",
                       ]}
                     />

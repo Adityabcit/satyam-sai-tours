@@ -31,26 +31,35 @@ export default function ContactPage() {
 
             <div className="lg:col-span-4 p-6 rounded-[8px] bg-[#f5f3ef] border border-[#121517]/10 space-y-3">
               <p className="label-caps text-[10px] text-[#b91c1c]">
-                Proprietor Direct Desk
+                {SITE.certification}
               </p>
               <p className="font-editorial text-2xl text-[#121517]">
                 {SITE.proprietor}
               </p>
-              <div className="space-y-2 text-sm">
-                <a
-                  href={SITE.telHref}
-                  className="flex items-center gap-2 text-[#121517] hover:text-[#b91c1c] font-medium"
-                >
-                  <Phone className="w-4 h-4 text-[#b91c1c]" />
-                  {SITE.phone}
-                </a>
-                <a
-                  href={SITE.mailtoHref}
-                  className="flex items-center gap-2 text-[#44474a] hover:text-[#b91c1c]"
-                >
-                  <Mail className="w-4 h-4 text-[#b91c1c]" />
-                  {SITE.email}
-                </a>
+              <p className="text-xs text-[#44474a]">
+                Branch Network: {SITE.branchNetwork}
+              </p>
+              <div className="space-y-1.5 text-sm">
+                {SITE.phones.map((ph) => (
+                  <a
+                    key={ph}
+                    href={`tel:${ph.replace(/\s+/g, "")}`}
+                    className="flex items-center gap-2 text-[#121517] hover:text-[#b91c1c] font-medium"
+                  >
+                    <Phone className="w-3.5 h-3.5 text-[#b91c1c]" />
+                    {ph}
+                  </a>
+                ))}
+                {SITE.emails.map((em) => (
+                  <a
+                    key={em}
+                    href={`mailto:${em}`}
+                    className="flex items-center gap-2 text-[#44474a] hover:text-[#b91c1c]"
+                  >
+                    <Mail className="w-3.5 h-3.5 text-[#b91c1c]" />
+                    {em}
+                  </a>
+                ))}
               </div>
               <a
                 href={getWhatsAppUrl()}

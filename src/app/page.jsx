@@ -64,8 +64,8 @@ export default function HomePage() {
               },
               {
                 score: "4.9 ★",
-                label: "24/7 Proprietor Oversight",
-                detail: "Direct WhatsApp & phone support with Amit Thakur (+91 96972 90062).",
+                label: "ISO-Certified 24×7 Protocol",
+                detail: "Direct helpline with Amit Thakur (+91 96972 90062 / +91 60052 33022).",
               },
             ].map((item) => (
               <div

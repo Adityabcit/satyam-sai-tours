@@ -1,3 +1,5 @@
+import { CATALOG_PACKAGES } from "./catalogPackages";
+
 export const PACKAGES = [
   {
     slug: "kashmir-divine-yatra",
@@ -659,6 +661,7 @@ export const PACKAGES = [
     whatsappMsg:
       "Jai Mata Di! I would like to enquire about the Patnitop & Sanasar Pine Retreat (2N/3D) package.",
   },
+  ...CATALOG_PACKAGES,
 ];
 
 export const PACKAGE_CATEGORIES = [

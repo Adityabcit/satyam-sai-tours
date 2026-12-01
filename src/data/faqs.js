@@ -1,26 +1,26 @@
 export const FAQS = [
   {
-    q: "How far is Mata Vaishno Devi Bhawan from Katra Base?",
-    a: "The trek from Banganga (Katra) to Mata Vaishno Devi Bhawan is approximately 13 km. Pilgrims can ascend on foot, by Shrine Board battery car (from Adhkuwari to Bhawan), by registered pony/palki, or via the 8-minute Katra–Sanjichhat helicopter flight. Our Katra ground team guides you through all options and RFID registration.",
+    q: "How far is Mata Vaishno Devi Bhawan from Katra Base and what yatra modes are available?",
+    a: "The round-trip trek from Banganga (Katra) to Mata Vaishno Devi Bhawan is approx. 26 km. Pilgrims can perform the yatra on foot, by Helicopter (Katra ⇄ Sanjichhat), E-Rickshaw / Battery Car (on eligible routes), registered Horse / Pony, Palki, or Bhawan–Bhairon Gondola Cable Car. Mandatory RFID Yatra Access Card registration is assisted by our Katra desk.",
   },
   {
-    q: "Can Satyam Sai arrange Helicopter tickets, VIP Darshan, and Attka Aarti passes?",
-    a: "Yes. Amit Thakur's Katra ground desk provides complete guidance and coordination for Katra ⇄ Sanjichhat helicopter slot booking, mandatory RFID Yatra Pass registration, VIP Darshan queue assistance, Battery Car / Pony / Palki arrangements for elders, and Attka Aarti slots.",
+    q: "Which SIM cards work in Jammu, Katra, and Kashmir?",
+    a: "Important Travel Advisory: Only postpaid mobile connections (or locally issued J&K prepaid SIM cards) function in Jammu & Kashmir; out-of-state prepaid SIM cards do not work in the region.",
   },
   {
-    q: "What is included in the Kashmir & Divine Yatra (6N/7D) package?",
-    a: "The Kashmir & Divine Yatra (available for 2 PAX couples, 4 PAX families, and 10+ PAX groups with Best Quote on enquiry) includes 6 Nights / 7 Days transport from Katra pickup to Srinagar drop, clean 3-Star category rooms across Katra & Srinagar, daily breakfast and evening dinner, 1-hour Dal Lake Shikara cruise, RFID/Darshan guidance, and all highway tolls, state road taxes, parking, and driver allowances.",
+    q: "What hotel categories and meal plans can be customized?",
+    a: "We arrange verified, hygienic properties across every budget—starting from ₹1,000/- economy stays up to 2-Star, 3-Star, 4-Star, and 5-Star Luxury Hotels & Resorts (such as Hotel Vidya Residency, Hotel JMK International, The White Hotels or similar in Katra), plus Dal Lake Houseboats. Choose EP (Room Only), CP (Breakfast), or MAP (Breakfast & Dinner).",
   },
   {
-    q: "Are your vehicles commercial yellow-plate permitted for mountain highways?",
-    a: "Yes. 100% of our fleet—Dzire/Etios sedans, Toyota Innova Crysta, 12–26 seater Tempo Travellers, and 27–45 seater Deluxe Coaches—are commercial yellow-plate permitted vehicles driven by experienced, route-verified mountain chauffeurs.",
+    q: "What fleet sizes do you offer for families, groups, and Corporate MICE?",
+    a: "Our 100% commercial yellow-plate fleet covers 2–4 PAX AC Sedans (Swift Dzire / Toyota Etios), 4–7 PAX SUVs (Innova Crysta / Ertiga), 7–26 PAX Force Tempo Travellers & Force Urbania (12, 14, 17, 20 & 26-seater), plus 27-Seater Mini Buses, 35-Seater (2×2) Push-Back Buses, and Luxury Volvo Coaches.",
   },
   {
-    q: "What happens if bad weather suspends Katra helicopter flights?",
-    a: "Mountain weather in the Trikuta range can occasionally pause helicopter operations. When flights are suspended, our Katra desk immediately coordinates alternative transit via Banganga, registered pony/palki, or battery car so your darshan schedule stays on track.",
+    q: "Are Gulmarg Gondola tickets, Pahalgam ABC Valley cabs, and Helicopter tickets included?",
+    a: "Local union-operated zones (Pahalgam Aru/Betaab/Chandanwari cabs, Sonamarg Thajiwas/Zero Point, Gulmarg Gondola Phase 1 & 2, and Katra–Sanjichhat Helicopter tickets) are governed by local union/Shrine Board norms and are either payable directly or customized as add-ons as per your confirmed itinerary.",
   },
   {
-    q: "How do I enquire or lock my travel dates with Satyam Sai Tour & Travels?",
-    a: "You can submit a Booking Request / Custom Itinerary Enquiry directly on this website, call Proprietor Amit Thakur on +91 96972 90062, or message directly on WhatsApp for instant availability, vehicle allocation, and transparent tariff confirmation.",
+    q: "How do I confirm a booking with Satyam Sai Tour & Travels?",
+    a: "Share your travel dates, total guests, trip duration, and pickup/drop location via our Booking Request form or call our 24×7 helpline (+91 96972 90062, +91 60052 33022, +91 70068 22285). Reservations are initiated upon package approval and a 30% suggested advance, followed by a written Booking Confirmation Voucher.",
   },
 ];
