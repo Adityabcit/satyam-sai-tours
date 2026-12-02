@@ -25,9 +25,9 @@ export default function PackagesPage() {
               className="font-editorial text-4xl sm:text-6xl text-[#121517] leading-[1.1] tracking-tight"
             />
             <p className="text-base sm:text-lg text-[#44474a] leading-relaxed">
-              Every itinerary is orchestrated directly from our Katra, Srinagar, and Leh
-              desks with commercial yellow-plate mountain vehicles and transparent
-              all-inclusive highway tolls.
+              Every itinerary is orchestrated directly from our Jammu, Katra, Srinagar,
+              Bhaderwah, Manali, and Amritsar desks with commercial yellow-plate mountain
+              vehicles and transparent all-inclusive highway tolls.
             </p>
           </Reveal>
         </div>

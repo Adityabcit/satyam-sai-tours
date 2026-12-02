@@ -4,10 +4,12 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import gsap from "gsap";
-import { ArrowRight, Clock, MapPin, MessageCircle } from "lucide-react";
+import { ArrowLeft, ArrowRight, Clock, MapPin, MessageCircle } from "lucide-react";
 import { PACKAGES, PACKAGE_CATEGORIES } from "@/data/packages";
 import { getWhatsAppUrl } from "@/data/site";
 import TiltCard from "@/components/motion/TiltCard";
+
+const ITEMS_PER_PAGE = 18;
 
 const PRIORITY_ALL_ORDER = [
   "mata-vaishno-devi-special",
@@ -18,6 +20,7 @@ const PRIORITY_ALL_ORDER = [
 
 export default function PackagesFilterGrid({ maxItems = null }) {
   const [selectedCategory, setSelectedCategory] = useState("All");
+  const [currentPage, setCurrentPage] = useState(1);
   const gridRef = useRef(null);
   const tabBarRef = useRef(null);
   const pillRef = useRef(null);
@@ -38,7 +41,23 @@ export default function PackagesFilterGrid({ maxItems = null }) {
             (pkg.categories && pkg.categories.includes(selectedCategory))
         );
 
-  const filtered = maxItems ? allFiltered.slice(0, maxItems) : allFiltered;
+  const totalPages = maxItems ? 1 : Math.max(1, Math.ceil(allFiltered.length / ITEMS_PER_PAGE));
+  const safePage = Math.min(currentPage, totalPages);
+  const startIdx = (safePage - 1) * ITEMS_PER_PAGE;
+  const filtered = maxItems
+    ? allFiltered.slice(0, maxItems)
+    : allFiltered.slice(startIdx, startIdx + ITEMS_PER_PAGE);
+
+  const handleCategorySelect = (cat) => {
+    setSelectedCategory(cat);
+    setCurrentPage(1);
+  };
+
+  const handlePageChange = (page) => {
+    if (page < 1 || page > totalPages || page === safePage) return;
+    setCurrentPage(page);
+    tabBarRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+  };
 
   useEffect(() => {
     const bar = tabBarRef.current;
@@ -48,6 +67,7 @@ export default function PackagesFilterGrid({ maxItems = null }) {
       if (activeBtn) {
         gsap.to(pill, {
           x: activeBtn.offsetLeft,
+          y: activeBtn.offsetTop,
           width: activeBtn.offsetWidth,
           height: activeBtn.offsetHeight,
           duration: 0.42,
@@ -76,19 +96,19 @@ export default function PackagesFilterGrid({ maxItems = null }) {
         scale: 1,
         filter: "blur(0px)",
         duration: 0.6,
-        stagger: 0.065,
+        stagger: 0.045,
         ease: "back.out(1.2)",
         clearProps: "transform,opacity,filter",
       }
     );
-  }, [selectedCategory]);
+  }, [selectedCategory, safePage]);
 
   return (
     <div className="space-y-10">
       {/* Category Filter Bar with GSAP Sliding Pill */}
       <div
         ref={tabBarRef}
-        className="relative flex flex-wrap items-center gap-2.5 pb-6 border-b border-[#121517]/10"
+        className="scroll-mt-28 relative flex flex-wrap items-center gap-2.5 pb-6 border-b border-[#121517]/10"
       >
         <span
           ref={pillRef}
@@ -102,7 +122,7 @@ export default function PackagesFilterGrid({ maxItems = null }) {
               key={cat}
               type="button"
               data-tab={cat}
-              onClick={() => setSelectedCategory(cat)}
+              onClick={() => handleCategorySelect(cat)}
               className={`relative z-10 px-4 py-2 rounded-full label-caps text-[10px] transition-colors duration-300 ${
                 active
                   ? "text-white dark:text-white font-semibold"
@@ -115,8 +135,8 @@ export default function PackagesFilterGrid({ maxItems = null }) {
         })}
       </div>
 
-      {/* Equal-Height Packages Grid */}
-      <div ref={gridRef} className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+      {/* Equal-Height Packages Grid (1-col Mobile, 2-col Tablet, 3-col Desktop) */}
+      <div ref={gridRef} className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-8">
         {filtered.map((pkg) => (
           <TiltCard key={pkg.slug} className="h-full">
             <article
@@ -207,6 +227,54 @@ export default function PackagesFilterGrid({ maxItems = null }) {
           </TiltCard>
         ))}
       </div>
+
+      {/* GSAP-Animated Pagination Bar (18 cards per page) */}
+      {!maxItems && totalPages > 1 && (
+        <div className="pt-8 border-t border-[#121517]/10 dark:border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4">
+          <p className="label-caps text-[10px] text-[#75777a] dark:text-[#a9adb5]">
+            Showing {startIdx + 1}–{Math.min(startIdx + ITEMS_PER_PAGE, allFiltered.length)} of{" "}
+            {allFiltered.length} Packages
+          </p>
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={() => handlePageChange(safePage - 1)}
+              disabled={safePage === 1}
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full border border-[#121517]/15 dark:border-white/15 label-caps text-[10px] text-[#121517] dark:text-[#f5f3ef] hover:border-[#dc2626] disabled:opacity-40 disabled:pointer-events-none transition-colors"
+            >
+              <ArrowLeft className="w-3.5 h-3.5" />
+              Prev
+            </button>
+            {Array.from({ length: totalPages }, (_, i) => i + 1).map((page) => {
+              const active = page === safePage;
+              return (
+                <button
+                  key={page}
+                  type="button"
+                  onClick={() => handlePageChange(page)}
+                  aria-current={active ? "page" : undefined}
+                  className={`w-9 h-9 rounded-full label-caps text-[11px] font-semibold transition-colors ${
+                    active
+                      ? "bg-[#121517] dark:bg-[#dc2626] text-white shadow-sm"
+                      : "border border-[#121517]/15 dark:border-white/15 text-[#44474a] dark:text-[#a9adb5] hover:border-[#dc2626] hover:text-[#121517] dark:hover:text-white"
+                  }`}
+                >
+                  {page}
+                </button>
+              );
+            })}
+            <button
+              type="button"
+              onClick={() => handlePageChange(safePage + 1)}
+              disabled={safePage === totalPages}
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full border border-[#121517]/15 dark:border-white/15 label-caps text-[10px] text-[#121517] dark:text-[#f5f3ef] hover:border-[#dc2626] disabled:opacity-40 disabled:pointer-events-none transition-colors"
+            >
+              Next
+              <ArrowRight className="w-3.5 h-3.5" />
+            </button>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

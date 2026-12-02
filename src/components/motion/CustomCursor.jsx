@@ -21,10 +21,13 @@ export default function CustomCursor() {
     const point = pointRef.current;
     if (!halo || !point) return;
 
-    let inspectPaused = false;
+    const isDesktopViewport = () => window.innerWidth > 1024;
+
+    let inspectPaused = !isDesktopViewport();
     let manualDisabled = false;
 
     const enableCustomCursor = () => {
+      if (!isDesktopViewport()) return;
       inspectPaused = false;
       manualDisabled = false;
       document.documentElement.classList.add("custom-cursor-on");
@@ -38,7 +41,20 @@ export default function CustomCursor() {
       setVisible(false);
     };
 
-    enableCustomCursor();
+    if (isDesktopViewport()) {
+      enableCustomCursor();
+    } else {
+      disableCustomCursor(false);
+    }
+
+    const onResize = () => {
+      if (!isDesktopViewport()) {
+        disableCustomCursor(false);
+      } else if (!manualDisabled) {
+        enableCustomCursor();
+      }
+    };
+    window.addEventListener("resize", onResize, { passive: true });
 
     gsap.set([halo, point], { xPercent: -50, yPercent: -50 });
 
@@ -164,6 +180,7 @@ export default function CustomCursor() {
       window.removeEventListener("mouseup", onUp);
       window.removeEventListener("keydown", onKeyDown);
       window.removeEventListener("blur", onBlur);
+      window.removeEventListener("resize", onResize);
       document.removeEventListener("mouseleave", onLeave);
     };
   }, []);
@@ -171,7 +188,7 @@ export default function CustomCursor() {
   return (
     <div
       aria-hidden="true"
-      className={`pointer-events-none fixed inset-0 z-[10002] hidden lg:block transition-opacity duration-200 ${
+      className={`pointer-events-none fixed inset-0 z-[10002] hidden xl:block transition-opacity duration-200 ${
         visible ? "opacity-100" : "opacity-0"
       }`}
     >

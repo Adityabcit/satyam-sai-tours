@@ -43,7 +43,20 @@ for (let i = 1; i < CABLE_PATH.length; i++) {
 }
 const VISIBLE_FRAC = (TOTAL_LEN - SEGMENTS[SEGMENTS.length - 1]) / TOTAL_LEN;
 
-const SHOWCASE_PACKAGES = PACKAGES;
+const HOMEPAGE_SLUGS = [
+  "mata-vaishno-devi-special",
+  "patnitop-sanasar-retreat",
+  "leh-ladakh-adventure",
+  "kashmir-divine-yatra",
+  "himachal-grand-valley",
+  "vaishno-devi-char-devi-dharamshala-amritsar",
+  "delhi-shimla-manali-dharamshala",
+  "delhi-manali-shimla-chandigarh-honeymoon",
+];
+
+const SHOWCASE_PACKAGES = HOMEPAGE_SLUGS.map((slug) =>
+  PACKAGES.find((p) => p.slug === slug)
+).filter(Boolean);
 
 function pointOnCable(u) {
   let d = u * TOTAL_LEN;
@@ -187,6 +200,7 @@ export default function CinematicHero() {
     let boost = 0;
     let lastP = 0;
     let smoothP = 0;
+    let smoothRotPhase = 0;
     let prevTime = performance.now();
     let rafId = 0;
 
@@ -263,7 +277,15 @@ export default function CinematicHero() {
       const fanIn = prefersReduced ? heroExit : smoothstep(0.26, 0.36, p);
       const N = SHOWCASE_PACKAGES.length;
       const rotProgress = prefersReduced ? 0 : smoothstep(0.36, 0.99, p);
-      const rotPhase = rotProgress * (N - 1);
+      const rawRotPhase = rotProgress * (N - 1);
+      const targetRotPhase =
+        prefersReduced || fanIn <= 0.85 ? rawRotPhase : Math.round(rawRotPhase);
+      if (Math.abs(targetRotPhase - smoothRotPhase) < 0.001 || prefersReduced) {
+        smoothRotPhase = targetRotPhase;
+      } else {
+        smoothRotPhase += (targetRotPhase - smoothRotPhase) * Math.min(1, dt * 11);
+      }
+      const rotPhase = smoothRotPhase;
 
       if (heroLayerRef.current) {
         heroLayerRef.current.style.transform = `translate3d(0, ${-heroExit * H * 1.04}px, 0)`;
@@ -287,11 +309,11 @@ export default function CinematicHero() {
       const heroRightX = isDesktopView ? Math.min(containerW * 0.255, 370) : W * 0.85;
       const heroRightY = isDesktopView ? -14 : 0;
       const radiusX = isDesktopView
-        ? Math.min(W * 0.41, 560)
+        ? Math.min(Math.max(W * 0.39, 495), 545)
         : W >= 640
-        ? W * 0.44
-        : Math.max(W * 0.58, 220);
-      const radiusZ = isDesktopView ? 270 : W >= 640 ? 210 : 160;
+        ? 430
+        : 355;
+      const radiusZ = isDesktopView ? 260 : W >= 640 ? 215 : 170;
 
       for (let i = 0; i < N; i++) {
         const cardEl = cardRefs.current[i];
@@ -378,7 +400,7 @@ export default function CinematicHero() {
   return (
     <section
       ref={heroRef}
-      className="relative h-[520vh] bg-[#0d0f11] text-[#f5f3ef]"
+      className="relative h-[340vh] bg-[#0d0f11] text-[#f5f3ef]"
     >
       {/* Unified Sticky Stage on ALL screens (Hero Banner -> 20-Package 360° 3D Turntable) */}
       <div
@@ -596,47 +618,47 @@ export default function CinematicHero() {
                       : "translate3d(0, 36px, -260px) scale(0.76)",
                   transformStyle: "preserve-3d",
                 }}
-                className="group absolute w-[250px] h-[365px] sm:w-[295px] sm:h-[415px] lg:w-[355px] lg:h-[475px] rounded-[20px] overflow-hidden bg-[#121518] text-[#f5f3ef] border border-white/15 hover:border-[#dc2626] shadow-[0_32px_70px_-15px_rgba(0,0,0,0.62)] flex flex-col justify-between will-change-transform transition-[border-color] duration-300"
+                className="group absolute w-[250px] h-[365px] sm:w-[295px] sm:h-[415px] lg:w-[355px] lg:h-[475px] rounded-[20px] overflow-hidden bg-white dark:bg-[#121518] text-[#121517] dark:text-[#f5f3ef] border border-[#121517]/12 dark:border-white/15 hover:border-[#dc2626] shadow-[0_24px_60px_-15px_rgba(18,21,23,0.2)] dark:shadow-[0_32px_70px_-15px_rgba(0,0,0,0.62)] flex flex-col justify-between will-change-transform transition-[border-color,background-color,color] duration-300"
               >
-                <div className="relative h-[46%] w-full overflow-hidden bg-[#0d0f11]">
+                <div className="relative shrink-0 h-[155px] sm:h-[185px] lg:h-[215px] w-full overflow-hidden bg-[#eae8e4] dark:bg-[#0d0f11]">
                   <Image
                     src={pkg.heroImage}
                     alt={pkg.title}
                     fill
-                    sizes="300px"
+                    sizes="355px"
                     className="object-cover group-hover:scale-105 transition-transform duration-700"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#121518] via-[#121518]/25 to-transparent" />
-                  <span className="absolute top-3.5 left-3.5 px-2.5 py-1 rounded-[4px] bg-[#dc2626] text-white shadow-[0_4px_14px_rgba(220,38,38,0.35)] label-caps text-[9px]">
+                  <div className="absolute inset-0 bg-gradient-to-t from-white via-white/15 to-transparent dark:from-[#121518] dark:via-[#121518]/25 dark:to-transparent" />
+                  <span className="absolute top-3 left-3 sm:top-3.5 sm:left-3.5 px-2.5 py-1 rounded-[4px] bg-[#dc2626] text-white shadow-[0_4px_14px_rgba(220,38,38,0.35)] label-caps text-[8px] sm:text-[9px]">
                     {pkg.badge}
                   </span>
                 </div>
 
-                <div className="p-5 flex-1 flex flex-col justify-between">
+                <div className="p-3.5 sm:p-4 lg:p-5 flex-1 flex flex-col justify-between min-h-0">
                   <div>
-                    <p className="label-caps text-[9px] text-[#ef4444] flex items-center gap-1.5 mb-1.5">
-                      <Clock className="w-3 h-3" />
+                    <p className="label-caps text-[8px] sm:text-[9px] text-[#b91c1c] dark:text-[#ef4444] flex items-center gap-1.5 mb-1">
+                      <Clock className="w-3 h-3 shrink-0" />
                       {pkg.duration}
                     </p>
-                    <h3 className="font-editorial text-2xl text-[#f5f3ef] leading-snug mb-1.5">
+                    <h3 className="font-editorial text-[17px] sm:text-xl lg:text-[22px] text-[#121517] dark:text-[#f5f3ef] leading-[1.2] line-clamp-2 min-h-[2.4em] mb-1.5">
                       {pkg.title}
                     </h3>
-                    <p className="text-xs text-[#a9adb5] flex items-start gap-1.5 line-clamp-2 leading-relaxed">
-                      <MapPin className="w-3.5 h-3.5 text-[#ef4444] shrink-0 mt-0.5" />
+                    <p className="text-[11px] sm:text-xs text-[#44474a] dark:text-[#a9adb5] flex items-start gap-1.5 line-clamp-2 leading-snug">
+                      <MapPin className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-[#b91c1c] dark:text-[#ef4444] shrink-0 mt-0.5" />
                       <span>{pkg.route}</span>
                     </p>
                   </div>
 
-                  <div className="pt-3 border-t border-white/10 flex items-end justify-between gap-2">
+                  <div className="pt-2.5 sm:pt-3 border-t border-[#121517]/10 dark:border-white/10 flex items-end justify-between gap-2 shrink-0">
                     <div>
-                      <span className="block font-editorial text-base text-[#ef4444] leading-tight">
+                      <span className="block font-editorial text-sm sm:text-base text-[#b91c1c] dark:text-[#ef4444] leading-tight">
                         Best Quote
                       </span>
-                      <span className="block text-[10px] text-[#a9adb5]">
+                      <span className="block text-[9px] sm:text-[10px] text-[#75777a] dark:text-[#a9adb5]">
                         on enquiry
                       </span>
                     </div>
-                    <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[4px] bg-[#dc2626] group-hover:bg-[#b91c1c] text-white label-caps text-[9px] font-semibold transition-colors">
+                    <span className="inline-flex items-center gap-1.5 px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-[4px] bg-[#121517] group-hover:bg-[#dc2626] dark:bg-[#dc2626] dark:group-hover:bg-[#b91c1c] text-white label-caps text-[8px] sm:text-[9px] font-semibold transition-colors">
                       View
                       <ArrowRight className="w-3 h-3" />
                     </span>
@@ -646,7 +668,7 @@ export default function CinematicHero() {
             ))}
           </div>
 
-          {/* Centered CTA below 20-Package 3D Showcase (appears on scroll) */}
+          {/* Centered CTA below 8-Package 3D Showcase (appears on scroll) */}
           <div
             ref={showcaseCtaRef}
             style={{ opacity: 0, pointerEvents: "none" }}
@@ -657,7 +679,7 @@ export default function CinematicHero() {
               data-cursor="EXPLORE"
               className="inline-flex items-center gap-2 px-6 py-3 rounded-[6px] bg-[#121517] dark:bg-[#dc2626] hover:bg-[#dc2626] dark:hover:bg-[#b91c1c] text-white label-caps text-[11px] font-semibold shadow-lg transition-colors"
             >
-              Explore All {SHOWCASE_PACKAGES.length} Packages
+              Explore All {PACKAGES.length} Packages
               <ArrowRight className="w-4 h-4" />
             </Link>
           </div>
