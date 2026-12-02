@@ -71,7 +71,7 @@ export const SERVICES = [
       "Katra, Patnitop, Bhaderwah, Srinagar, Gulmarg, Pahalgam & Himachal stays",
       "Authentic Dal Lake Houseboats & pure vegetarian dining options",
     ],
-    image: "/images/sattvic-thali.jpg",
+    image: "/images/dal-lake-houseboat.jpg",
     whatsappMsg: "Jai Mata Di! I would like guidance on Katra, Kashmir & Himachal hotel bookings.",
   },
   {
@@ -86,7 +86,7 @@ export const SERVICES = [
       "Pahalgam ABC Valley & Sonamarg local union cab planning",
       "Corporate MICE, school/college groups & large sangh logistics",
     ],
-    image: "/images/shiv-khori-cave.jpg",
+    image: "/images/gulmarg-gondola.jpg",
     whatsappMsg: "Jai Mata Di! I would like assistance with Kashmir activities / Corporate MICE group planning.",
   },
 ];

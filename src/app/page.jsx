@@ -11,12 +11,12 @@ import TiltCard from "@/components/motion/TiltCard";
 import PackagesFilterGrid from "@/components/packages/PackagesFilterGrid";
 import VisualStoriesSection from "@/components/home/VisualStoriesSection";
 import QuickEnquirySection from "@/components/home/QuickEnquirySection";
+import KatraServicesShowcase from "@/components/home/KatraServicesShowcase";
+import MountainFleetShowcase from "@/components/home/MountainFleetShowcase";
 import FaqAccordion from "@/components/home/FaqAccordion";
 import { SITE, getWhatsAppUrl } from "@/data/site";
 import { PACKAGES } from "@/data/packages";
 import { DESTINATIONS } from "@/data/destinations";
-import { SERVICES } from "@/data/services";
-import { FLEET } from "@/data/fleet";
 import { SERVICE_PAGE_LIST } from "@/data/servicePages";
 import { BLOG_POSTS } from "@/data/blogs";
 
@@ -86,6 +86,12 @@ export default function HomePage() {
           </div>
         </div>
       </section>
+
+      {/* 2B. Katra Special Services (GSAP Showcase) */}
+      <KatraServicesShowcase />
+
+      {/* 2C. The Satyam Sai Mountain Fleet (GSAP Filterable Showcase) */}
+      <MountainFleetShowcase />
 
       {/* 3. Featured Signature Package: Kashmir & Divine Yatra (6N/7D) */}
       <section className="py-20 lg:py-28 bg-[#fbf9f5]">
@@ -355,135 +361,6 @@ export default function HomePage() {
 
       {/* 6. Nocturne Visual Stories Showcase */}
       <VisualStoriesSection />
-
-      {/* 7. Katra VIP Concierge Services & Mountain Fleet Preview */}
-      <section className="py-20 lg:py-28 bg-[#fbf9f5]">
-        <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-16 space-y-20">
-          {/* Services Grid */}
-          <div>
-            <Reveal className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
-              <div>
-                <p className="label-caps text-[#b91c1c] mb-3">
-                  Pilgrim VIP Concierge
-                </p>
-                <h2 className="font-editorial text-3xl sm:text-5xl text-[#121517] tracking-tight">
-                  Katra Special Services
-                </h2>
-              </div>
-              <Link
-                href="/services"
-                className="inline-flex items-center gap-2 label-caps text-[#121517] hover:text-[#b91c1c] border-b border-[#121517]/30 pb-1 transition-colors self-start md:self-auto"
-              >
-                All Services
-                <ArrowRight className="w-3.5 h-3.5" />
-              </Link>
-            </Reveal>
-
-            <Reveal
-              stagger={0.07}
-              className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
-            >
-              {SERVICES.map((srv) => (
-                <div
-                  key={srv.id}
-                  className="p-6 sm:p-7 rounded-[8px] bg-white border border-[#121517]/10 shadow-atelier atelier-card flex flex-col justify-between gap-5"
-                >
-                  <div>
-                    <p className="label-caps text-[10px] text-[#b91c1c] mb-2">
-                      {srv.code}
-                    </p>
-                    <h3 className="font-editorial text-2xl text-[#121517] mb-1.5">
-                      {srv.title}
-                    </h3>
-                    <p className="text-xs font-medium text-[#b91c1c] mb-3">
-                      {srv.subtitle}
-                    </p>
-                    <p className="text-sm text-[#44474a] leading-relaxed">
-                      {srv.description}
-                    </p>
-                  </div>
-                  <a
-                    href={getWhatsAppUrl(srv.whatsappMsg)}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 label-caps text-[10px] text-[#121517] hover:text-[#b91c1c] pt-3 border-t border-[#121517]/8 transition-colors"
-                  >
-                    Enquire on WhatsApp <ArrowRight className="w-3.5 h-3.5" />
-                  </a>
-                </div>
-              ))}
-            </Reveal>
-          </div>
-
-          {/* Fleet Strip */}
-          <div>
-            <Reveal className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
-              <div>
-                <p className="label-caps text-[#b91c1c] mb-3">
-                  Verified Commercial Vehicles
-                </p>
-                <h2 className="font-editorial text-3xl sm:text-5xl text-[#121517] tracking-tight">
-                  The Satyam Sai Mountain Fleet
-                </h2>
-              </div>
-              <Link
-                href="/fleet"
-                className="inline-flex items-center gap-2 label-caps text-[#121517] hover:text-[#b91c1c] border-b border-[#121517]/30 pb-1 transition-colors self-start md:self-auto whitespace-nowrap shrink-0"
-              >
-                Inspect Full Fleet
-                <ArrowRight className="w-3.5 h-3.5" />
-              </Link>
-            </Reveal>
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-              {FLEET.map((vehicle) => (
-                <TiltCard key={vehicle.id}>
-                  <div
-                    data-cursor="BOOK"
-                    className="h-full bg-white border border-[#121517]/10 rounded-[8px] overflow-hidden shadow-atelier atelier-card group flex flex-col justify-between"
-                  >
-                    <div>
-                      <div className="relative aspect-[16/10] w-full bg-[#eae8e4] overflow-hidden">
-                        <Image
-                          src={vehicle.image}
-                          alt={vehicle.name}
-                          fill
-                          sizes="(max-width: 768px) 100vw, 25vw"
-                          className="object-cover group-hover:scale-105 transition-transform duration-700"
-                        />
-                      </div>
-                      <div className="p-5 space-y-2">
-                        <p className="label-caps text-[10px] text-[#b91c1c]">
-                          {vehicle.category}
-                        </p>
-                        <h3 className="font-editorial text-xl text-[#121517]">
-                          {vehicle.name}
-                        </h3>
-                        <p className="text-xs text-[#44474a] leading-relaxed">
-                          {vehicle.idealFor}
-                        </p>
-                      </div>
-                    </div>
-                    <div className="px-5 pb-5 pt-3 border-t border-[#121517]/8 flex items-center justify-between">
-                      <span className="label-caps text-[10px] text-[#121517]">
-                        {vehicle.capacity}
-                      </span>
-                      <a
-                        href={getWhatsAppUrl(vehicle.whatsappMsg)}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="label-caps text-[10px] text-[#b91c1c] hover:text-[#121517]"
-                      >
-                        Book →
-                      </a>
-                    </div>
-                  </div>
-                </TiltCard>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
 
       {/* 8. Why Choose Us — Editorial Seva Band */}
       <section className="py-16 lg:py-20 bg-[#f0eeea] border-y border-[#121517]/10">

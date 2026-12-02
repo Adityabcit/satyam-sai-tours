@@ -123,7 +123,7 @@ export const FLEET = [
       "Flexible pickup coordination from Katra, Srinagar & Leh",
     ],
     benchmarkNote: "Katra, Srinagar & Leh Ladakh bike tours — Best Quote on enquiry",
-    image: "/images/leh-ladakh-pass.jpg",
+    image: "/images/royal-enfield-himalayan.jpg",
     whatsappMsg: "Jai Mata Di! I would like to enquire about Royal Enfield bike rental for Katra / Srinagar / Leh-Ladakh.",
   },
 ];

@@ -201,6 +201,8 @@ export default function CinematicHero() {
     let lastP = 0;
     let smoothP = 0;
     let smoothRotPhase = 0;
+    let snappedIdx = 0;
+    let lastStepTime = 0;
     let prevTime = performance.now();
     let rafId = 0;
 
@@ -276,14 +278,25 @@ export default function CinematicHero() {
       const showcaseFade = prefersReduced ? heroExit : smoothstep(0.24, 0.34, p);
       const fanIn = prefersReduced ? heroExit : smoothstep(0.26, 0.36, p);
       const N = SHOWCASE_PACKAGES.length;
-      const rotProgress = prefersReduced ? 0 : smoothstep(0.36, 0.99, p);
+      const rotProgress = prefersReduced
+        ? 0
+        : Math.max(0, Math.min(1, (p - 0.34) / (0.99 - 0.34)));
       const rawRotPhase = rotProgress * (N - 1);
+      const desiredIdx = Math.round(rawRotPhase);
+      if (fanIn > 0.85) {
+        if (desiredIdx !== snappedIdx && now - lastStepTime > 120) {
+          snappedIdx += Math.sign(desiredIdx - snappedIdx);
+          lastStepTime = now;
+        }
+      } else {
+        snappedIdx = desiredIdx;
+      }
       const targetRotPhase =
-        prefersReduced || fanIn <= 0.85 ? rawRotPhase : Math.round(rawRotPhase);
+        prefersReduced || fanIn <= 0.85 ? rawRotPhase : snappedIdx;
       if (Math.abs(targetRotPhase - smoothRotPhase) < 0.001 || prefersReduced) {
         smoothRotPhase = targetRotPhase;
       } else {
-        smoothRotPhase += (targetRotPhase - smoothRotPhase) * Math.min(1, dt * 11);
+        smoothRotPhase += (targetRotPhase - smoothRotPhase) * Math.min(1, dt * 12);
       }
       const rotPhase = smoothRotPhase;
 
