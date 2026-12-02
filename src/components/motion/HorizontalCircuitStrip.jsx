@@ -145,12 +145,12 @@ export default function HorizontalCircuitStrip() {
             </h2>
           </div>
 
-          <div className="flex items-center gap-4 self-start sm:self-auto">
+          <div className="flex items-center gap-4 self-start sm:self-auto shrink-0">
             <Link
               href="/kashmir-yatra"
-              className="inline-flex items-center gap-2 label-caps text-[10px] text-[#b91c1c] hover:text-[#121517] dark:text-[#dc2626] dark:hover:text-white border-b border-[#b91c1c]/40 dark:border-[#dc2626]/40 pb-1 transition-colors"
+              className="inline-flex items-center gap-2 label-caps text-[10px] text-[#b91c1c] hover:text-[#121517] dark:text-[#dc2626] dark:hover:text-white border-b border-[#b91c1c]/40 dark:border-[#dc2626]/40 pb-1 whitespace-nowrap shrink-0 transition-colors"
             >
-              Full 7-Day Stepper <ArrowRight className="w-3.5 h-3.5" />
+              Full 7-Day Stepper <ArrowRight className="w-3.5 h-3.5 shrink-0" />
             </Link>
             <div className="flex items-center gap-2">
               <button
