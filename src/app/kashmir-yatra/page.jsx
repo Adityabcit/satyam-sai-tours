@@ -5,6 +5,7 @@ import { PACKAGES } from "@/data/packages";
 import { SITE, getWhatsAppUrl } from "@/data/site";
 import TierCalculator from "@/components/packages/TierCalculator";
 import ItineraryTimeline from "@/components/packages/ItineraryTimeline";
+import HeroFeatureDeck from "@/components/motion/HeroFeatureDeck";
 
 export const metadata = {
   title: "Kashmir & Divine Yatra (6N/7D) — Best Quote on Enquiry",
@@ -12,13 +13,52 @@ export const metadata = {
     "Official 6 Nights / 7 Days Kashmir & Divine Yatra circuit: Mata Vaishno Devi, Holy Shiv Khori, Peeda Rajma Halt, Srinagar Dal Lake, Gulmarg Gondola & Pahalgam.",
 };
 
+const HERO_YATRA_SLIDES = [
+  {
+    badge: "DAY 01–02 • KATRA",
+    title: "Mata Vaishno Devi Bhawan",
+    subtitle: "Railway Road arrival, SMVDSB RFID card & Holy Pindies darshan",
+    meta: "5,200 FT",
+    image: "/images/vaishno-devi-bhawan.jpg",
+    href: "#quick-yatra-timeline",
+    ctaLabel: "Timeline",
+  },
+  {
+    badge: "DAY 03 • REASI",
+    title: "Shiv Khori & Baba Dhansar",
+    subtitle: "Natural Swayambhu Shivling cave & emerald Karua Jheel springs",
+    meta: "Reasi",
+    image: "/images/shiv-khori-cave.jpg",
+    href: "#quick-yatra-timeline",
+    ctaLabel: "Timeline",
+  },
+  {
+    badge: "DAY 05 • GULMARG",
+    title: "Gulmarg Gondola & Apharwat",
+    subtitle: "Asia's highest operating cable car across Kongdoori snowfields",
+    meta: "13,780 FT",
+    image: "/images/gulmarg-gondola.jpg",
+    href: "#quick-yatra-timeline",
+    ctaLabel: "Timeline",
+  },
+  {
+    badge: "DAY 06 • SRINAGAR",
+    title: "Mughal Gardens & Dal Lake",
+    subtitle: "Shankaracharya Temple, Nishat Bagh & sunset wooden Shikara cruise",
+    meta: "Srinagar",
+    image: "/images/dal-lake-sunset.jpg",
+    href: "#quick-yatra-timeline",
+    ctaLabel: "Timeline",
+  },
+];
+
 export default function KashmirYatraPage() {
   const pkg = PACKAGES.find((p) => p.slug === "kashmir-divine-yatra");
 
   return (
     <div className="bg-[#fbf9f5]">
       {/* Cinematic Hero */}
-      <section className="relative bg-[#0d0f11] text-[#f5f3ef] py-20 lg:py-28 overflow-hidden">
+      <section className="relative bg-[#0d0f11] text-[#f5f3ef] py-16 lg:py-24 overflow-hidden">
         <div className="absolute inset-0 opacity-45">
           <Image
             src="/images/gulmarg-gondola.jpg"
@@ -31,8 +71,8 @@ export default function KashmirYatraPage() {
           <div className="absolute inset-0 bg-gradient-to-t from-[#08090a] via-[#0d0f11]/65 to-[#0d0f11]/85" />
         </div>
 
-        <div className="relative z-10 max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-16">
-          <div className="max-w-3xl space-y-5">
+        <div className="relative z-10 max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-16 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          <div className="lg:col-span-7 space-y-5">
             <span className="inline-block px-3 py-1 rounded-full bg-[#dc2626] text-white shadow-sm label-caps text-[10px]">
               Official 6 Nights / 7 Days Benchmark Package
             </span>
@@ -71,16 +111,33 @@ export default function KashmirYatraPage() {
               </a>
             </div>
           </div>
+
+          <div className="lg:col-span-5">
+            <HeroFeatureDeck
+              slides={HERO_YATRA_SLIDES}
+              eyebrow="7-Day Highlights"
+              darkGlass
+            />
+          </div>
         </div>
       </section>
 
       {/* Tier Calculator + Inclusions + 7-Day Stepper */}
-      <section className="py-16 lg:py-24">
+      <section className="py-16 lg:py-24 overflow-x-clip">
         <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-16 space-y-16">
           <TierCalculator pkg={pkg} />
 
           {/* Core Inclusions Grid */}
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div className="space-y-6">
+            <div>
+              <p className="label-caps text-[#b91c1c] mb-2">
+                Included Across Every Tier
+              </p>
+              <h2 className="font-editorial text-3xl sm:text-4xl text-[#121517]">
+                Core Pilgrimage &amp; Valley Inclusions
+              </h2>
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {pkg.highlights.map((item, idx) => (
               <div
                 key={item}
@@ -99,10 +156,11 @@ export default function KashmirYatraPage() {
                 </div>
               </div>
             ))}
+            </div>
           </div>
 
           {/* 7-Day Expedition Stepper */}
-          <div className="space-y-8">
+          <div id="quick-yatra-timeline" className="scroll-mt-24 space-y-8">
             <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
               <div>
                 <p className="label-caps text-[#b91c1c] mb-2">

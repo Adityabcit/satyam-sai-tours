@@ -1,23 +1,43 @@
 import DestinationsGuideClient from "@/components/destinations/DestinationsGuideClient";
 import SplitHeading from "@/components/motion/SplitHeading";
 import Reveal from "@/components/motion/Reveal";
-import { ROUTE_MATRIX, YATRA_DIRECTIVES } from "@/data/destinations";
+import HeroFeatureDeck from "@/components/motion/HeroFeatureDeck";
+import { DESTINATIONS, ROUTE_MATRIX, YATRA_DIRECTIVES } from "@/data/destinations";
 import { SITE, getWhatsAppUrl } from "@/data/site";
 import { MessageCircle } from "lucide-react";
 
 export const metadata = {
   title: "Destinations & Himalayan Circuit Guide",
   description:
-    "Explore Mata Vaishno Devi, Srinagar Dal Lake, Gulmarg, Pahalgam, Shiv Khori, and Leh-Ladakh with route distances, elevations, and yatra directives.",
+    "Explore Mata Vaishno Devi, Patnitop, Bhaderwah, Srinagar, Gulmarg, Sonamarg, Pahalgam, Leh-Ladakh, Shimla, Manali, Dharamshala, Amritsar & Delhi gateways.",
 };
+
+const HERO_DESTINATION_SLIDES = [
+  "mata-vaishno-devi-katra",
+  "srinagar-dal-lake",
+  "bhaderwah-mini-kashmir",
+  "shimla-manali-rohtang-himachal",
+  "amritsar-golden-temple-char-devi",
+]
+  .map((slug) => DESTINATIONS.find((d) => d.slug === slug))
+  .filter(Boolean)
+  .map((dest) => ({
+    badge: dest.category,
+    title: dest.name,
+    subtitle: dest.region,
+    meta: dest.elevation,
+    image: dest.image,
+    href: `/destinations/${dest.slug}`,
+    ctaLabel: "Explore",
+  }));
 
 export default function DestinationsPage() {
   return (
     <div className="bg-[#fbf9f5]">
       {/* Header */}
-      <section className="py-16 lg:py-24 bg-white border-b border-[#121517]/10">
-        <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-16">
-          <div className="max-w-3xl space-y-4">
+      <section className="py-14 lg:py-20 bg-white border-b border-[#121517]/10">
+        <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-16 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          <div className="lg:col-span-7 space-y-4">
             <p className="label-caps text-[#b91c1c]">
               Alpine Destinations &amp; Circuit Dossier
             </p>
@@ -27,18 +47,34 @@ export default function DestinationsPage() {
               highlightWord="Celestial"
               className="font-editorial text-4xl sm:text-6xl text-[#121517] leading-[1.08] tracking-tight"
             />
-            <p className="text-base sm:text-lg text-[#44474a] leading-relaxed">
-              An editorial curation of sanctified shrines, high-altitude meadows, and
-              timeless passes across Mata Vaishno Devi, Jammu, the Kashmir Basin, and
-              Ladakh—orchestrated directly by Proprietor {SITE.proprietor}.
+            <p className="text-base sm:text-lg text-[#44474a] leading-relaxed max-w-2xl">
+              An ISO-Certified curation of sacred shrines, mountain ridges, and alpine
+              valleys across Katra, Jammu, Patnitop, Bhaderwah, Kashmir, Ladakh,
+              Himachal (Shimla, Manali, Dharamshala), Amritsar &amp; Delhi—orchestrated
+              directly by Proprietor {SITE.proprietor}.
             </p>
+          </div>
+
+          <div className="lg:col-span-5">
+            <HeroFeatureDeck
+              slides={HERO_DESTINATION_SLIDES}
+              eyebrow="Regional Highlights"
+            />
           </div>
         </div>
       </section>
 
       {/* Destinations Filter & Dossiers */}
       <section className="py-16 lg:py-20">
-        <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-16">
+        <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-16 space-y-8">
+          <div>
+            <p className="label-caps text-[#b91c1c] mb-2">
+              13 Regional Destination Dossiers
+            </p>
+            <h2 className="font-editorial text-3xl sm:text-4xl text-[#121517]">
+              Explore Circuits Across Jammu, Kashmir, Himachal, Ladakh &amp; Punjab
+            </h2>
+          </div>
           <DestinationsGuideClient />
         </div>
       </section>
@@ -111,7 +147,7 @@ export default function DestinationsPage() {
             <div>
               <p className="label-caps text-[#ef4444] mb-1">Custom Route Planning</p>
               <h3 className="font-editorial text-2xl sm:text-3xl">
-                Need a combined Katra, Kashmir &amp; Ladakh itinerary?
+                Need a combined Katra, Kashmir, Himachal, Ladakh or Amritsar itinerary?
               </h3>
             </div>
             <a

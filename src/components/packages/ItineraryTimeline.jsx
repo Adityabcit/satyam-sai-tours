@@ -83,14 +83,14 @@ export default function ItineraryTimeline({ itinerary }) {
       {/* Static Hairline Stem (starts cleanly at Day 01 circle center & ends at last circle center) */}
       <div
         aria-hidden="true"
-        className="absolute left-[11px] sm:left-[19px] top-9 bottom-9 w-[2px] bg-[#c4c7c9]/50"
+        className="absolute left-[12px] sm:left-[20px] top-9 bottom-9 w-[2px] bg-[#c4c7c9]/50"
       />
       {/* GSAP Scrubbed Gold Progress Stem */}
       <div
         ref={progressStemRef}
         aria-hidden="true"
         style={{ transform: "scaleY(0)" }}
-        className="absolute left-[11px] sm:left-[19px] top-9 bottom-9 w-[2px] bg-gradient-to-b from-[#dc2626] via-[#dc2626] to-[#bc2c2c] origin-top"
+        className="absolute left-[12px] sm:left-[20px] top-9 bottom-9 w-[2px] bg-gradient-to-b from-[#dc2626] via-[#dc2626] to-[#bc2c2c] origin-top"
       />
 
       {itinerary.map((item) => (
@@ -103,7 +103,7 @@ export default function ItineraryTimeline({ itinerary }) {
           <span
             data-day-node
             aria-hidden="true"
-            className="absolute -left-[27px] sm:-left-[35px] top-7 w-4 h-4 rounded-full bg-[#fbf9f5] border-2 border-[#dc2626] shadow-[0_0_10px_rgba(220, 38, 38,0.35)] z-10"
+            className="absolute -left-[28px] sm:-left-[36px] top-7 w-4 h-4 rounded-full bg-[#fbf9f5] border-2 border-[#dc2626] shadow-[0_0_10px_rgba(220, 38, 38,0.35)] z-10"
           />
 
           <div className="flex flex-wrap items-center justify-between gap-2 mb-3">

@@ -5,6 +5,7 @@ import { SERVICES } from "@/data/services";
 import { SITE, getWhatsAppUrl } from "@/data/site";
 import SplitHeading from "@/components/motion/SplitHeading";
 import Reveal from "@/components/motion/Reveal";
+import HeroFeatureDeck from "@/components/motion/HeroFeatureDeck";
 
 export const metadata = {
   title: "Katra VIP & Pilgrim Services",
@@ -12,13 +13,23 @@ export const metadata = {
     "Katra–Sanjichhat helicopter booking guidance, VIP Darshan assistance, RFID Yatra Pass registration, Pony/Palki/Battery Car coordination, Bhawan stays, and Attka Aarti.",
 };
 
+const HERO_SERVICE_SLIDES = SERVICES.map((srv) => ({
+  badge: srv.code,
+  title: srv.title,
+  subtitle: srv.subtitle,
+  meta: "Katra Desk",
+  image: srv.image,
+  href: "/contact",
+  ctaLabel: "Enquire",
+}));
+
 export default function ServicesPage() {
   return (
     <div className="bg-[#fbf9f5]">
       {/* Header */}
-      <section className="py-16 lg:py-24 bg-white border-b border-[#121517]/10">
-        <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-16">
-          <div className="max-w-3xl space-y-4">
+      <section className="py-14 lg:py-20 bg-white border-b border-[#121517]/10">
+        <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-16 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          <div className="lg:col-span-7 space-y-4">
             <p className="label-caps text-[#b91c1c]">
               Pilgrim VIP Concierge • Railway Road, Katra
             </p>
@@ -28,18 +39,33 @@ export default function ServicesPage() {
               highlightWord="Pilgrimage"
               className="font-editorial text-4xl sm:text-6xl text-[#121517] leading-[1.08] tracking-tight"
             />
-            <p className="text-base sm:text-lg text-[#44474a] leading-relaxed">
+            <p className="text-base sm:text-lg text-[#44474a] leading-relaxed max-w-2xl">
               Eliminate confusion and long queues. Amit Thakur&apos;s on-ground Katra
               desk coordinates every step of your Mata Vaishno Devi darshan—from
-              mandatory RFID cards to helicopter and senior-citizen mobility guidance.
+              mandatory RFID cards to helicopter, hotels, and Corporate MICE guidance.
             </p>
+          </div>
+
+          <div className="lg:col-span-5">
+            <HeroFeatureDeck
+              slides={HERO_SERVICE_SLIDES}
+              eyebrow="Ground Protocol"
+            />
           </div>
         </div>
       </section>
 
       {/* Services Grid */}
       <section className="py-16 lg:py-20">
-        <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-16">
+        <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-16 space-y-10">
+          <div>
+            <p className="label-caps text-[#b91c1c] mb-2">
+              Direct Katra Ground Coordination
+            </p>
+            <h2 className="font-editorial text-3xl sm:text-4xl text-[#121517]">
+              Complete Yatra, Hotel, Transport &amp; Corporate MICE Services
+            </h2>
+          </div>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             {SERVICES.map((srv) => (
               <article

@@ -275,13 +275,13 @@ export default function KatraServicesShowcase() {
                 type="button"
                 data-srv-thumb
                 onClick={() => selectService(idx)}
-                className={`group text-left rounded-[10px] overflow-hidden border transition-all duration-300 ${
+                className={`group flex flex-col justify-start text-left rounded-[10px] overflow-hidden border transition-all duration-300 ${
                   isActive
                     ? "border-[#dc2626] ring-2 ring-[#dc2626]/25 bg-[#121517] dark:bg-[#dc2626] text-white -translate-y-1 shadow-lg"
                     : "border-[#121517]/10 dark:border-white/10 bg-white dark:bg-[#171a1e] text-[#121517] dark:text-[#f5f3ef] hover:border-[#dc2626]/50 hover:-translate-y-0.5"
                 }`}
               >
-                <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#eae8e4] dark:bg-[#0d0f11]">
+                <div className="relative shrink-0 aspect-[16/10] w-full overflow-hidden bg-[#eae8e4] dark:bg-[#0d0f11]">
                   <Image
                     src={srv.image}
                     alt={srv.title}

@@ -4,22 +4,48 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import gsap from "gsap";
-import { ArrowRight, MessageCircle, Mountain } from "lucide-react";
+import { ArrowLeft, ArrowRight, MessageCircle, Mountain } from "lucide-react";
 import { DESTINATIONS } from "@/data/destinations";
 import { getWhatsAppUrl } from "@/data/site";
 
-const CATEGORIES = ["All Circuits", "Sacred Shrines", "Kashmir Valley", "Ladakh & Adventure"];
+const ITEMS_PER_PAGE = 8;
+
+const CATEGORIES = [
+  "All Destinations",
+  "Jammu & Katra",
+  "Kashmir Valley",
+  "Himachal & Manali",
+  "Ladakh & Adventure",
+  "Amritsar & Delhi",
+];
 
 export default function DestinationsGuideClient() {
-  const [activeCategory, setActiveCategory] = useState("All Circuits");
+  const [activeCategory, setActiveCategory] = useState("All Destinations");
+  const [currentPage, setCurrentPage] = useState(1);
   const listRef = useRef(null);
   const tabBarRef = useRef(null);
   const pillRef = useRef(null);
 
-  const filtered =
-    activeCategory === "All Circuits"
+  const allFiltered =
+    activeCategory === "All Destinations"
       ? DESTINATIONS
       : DESTINATIONS.filter((d) => d.category === activeCategory);
+
+  const totalPages = Math.max(1, Math.ceil(allFiltered.length / ITEMS_PER_PAGE));
+  const safePage = Math.min(currentPage, totalPages);
+  const startIdx = (safePage - 1) * ITEMS_PER_PAGE;
+  const filtered = allFiltered.slice(startIdx, startIdx + ITEMS_PER_PAGE);
+
+  const handleCategorySelect = (cat) => {
+    setActiveCategory(cat);
+    setCurrentPage(1);
+  };
+
+  const handlePageChange = (page) => {
+    if (page < 1 || page > totalPages || page === safePage) return;
+    setCurrentPage(page);
+    tabBarRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+  };
 
   useEffect(() => {
     const bar = tabBarRef.current;
@@ -29,6 +55,7 @@ export default function DestinationsGuideClient() {
       if (activeBtn) {
         gsap.to(pill, {
           x: activeBtn.offsetLeft,
+          y: activeBtn.offsetTop,
           width: activeBtn.offsetWidth,
           height: activeBtn.offsetHeight,
           duration: 0.42,
@@ -51,14 +78,14 @@ export default function DestinationsGuideClient() {
       { y: 28, opacity: 0, filter: "blur(4px)" },
       { y: 0, opacity: 1, filter: "blur(0px)", duration: 0.55, stagger: 0.08, ease: "power3.out", clearProps: "transform,opacity,filter" }
     );
-  }, [activeCategory]);
+  }, [activeCategory, safePage]);
 
   return (
     <div className="space-y-12">
       {/* Category Pill Strip with GSAP Sliding Indicator */}
       <div
         ref={tabBarRef}
-        className="relative flex flex-wrap items-center gap-2.5 pb-6 border-b border-[#121517]/10"
+        className="scroll-mt-28 relative flex flex-wrap items-center gap-2.5 pb-6 border-b border-[#121517]/10"
       >
         <span
           ref={pillRef}
@@ -72,7 +99,7 @@ export default function DestinationsGuideClient() {
               key={cat}
               type="button"
               data-tab={cat}
-              onClick={() => setActiveCategory(cat)}
+              onClick={() => handleCategorySelect(cat)}
               className={`relative z-10 px-4 py-2 rounded-[4px] label-caps text-[10px] transition-colors duration-300 ${
                 isActive
                   ? "text-[#ef4444] dark:text-white font-semibold"
@@ -178,6 +205,54 @@ export default function DestinationsGuideClient() {
           </article>
         ))}
       </div>
+
+      {/* GSAP-Animated Pagination Bar (8 destinations per page) */}
+      {totalPages > 1 && (
+        <div className="pt-8 border-t border-[#121517]/10 dark:border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4">
+          <p className="label-caps text-[10px] text-[#75777a] dark:text-[#a9adb5]">
+            Showing {startIdx + 1}–{Math.min(startIdx + ITEMS_PER_PAGE, allFiltered.length)} of{" "}
+            {allFiltered.length} Destinations
+          </p>
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={() => handlePageChange(safePage - 1)}
+              disabled={safePage === 1}
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full border border-[#121517]/15 dark:border-white/15 label-caps text-[10px] text-[#121517] dark:text-[#f5f3ef] hover:border-[#dc2626] disabled:opacity-40 disabled:pointer-events-none transition-colors"
+            >
+              <ArrowLeft className="w-3.5 h-3.5" />
+              Prev
+            </button>
+            {Array.from({ length: totalPages }, (_, i) => i + 1).map((page) => {
+              const active = page === safePage;
+              return (
+                <button
+                  key={page}
+                  type="button"
+                  onClick={() => handlePageChange(page)}
+                  aria-current={active ? "page" : undefined}
+                  className={`w-9 h-9 rounded-full label-caps text-[11px] font-semibold transition-colors ${
+                    active
+                      ? "bg-[#121517] dark:bg-[#dc2626] text-white shadow-sm"
+                      : "border border-[#121517]/15 dark:border-white/15 text-[#44474a] dark:text-[#a9adb5] hover:border-[#dc2626] hover:text-[#121517] dark:hover:text-white"
+                  }`}
+                >
+                  {page}
+                </button>
+              );
+            })}
+            <button
+              type="button"
+              onClick={() => handlePageChange(safePage + 1)}
+              disabled={safePage === totalPages}
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full border border-[#121517]/15 dark:border-white/15 label-caps text-[10px] text-[#121517] dark:text-[#f5f3ef] hover:border-[#dc2626] disabled:opacity-40 disabled:pointer-events-none transition-colors"
+            >
+              Next
+              <ArrowRight className="w-3.5 h-3.5" />
+            </button>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
