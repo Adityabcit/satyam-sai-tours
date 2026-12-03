@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight, MessageCircle, Phone } from "lucide-react";
 import { BLOG_POSTS } from "@/data/blogs";
 import { SITE, getWhatsAppUrl } from "@/data/site";
+import ResponsiveButtonGroup from "@/components/ui/ResponsiveButtonGroup";
 
 export function generateStaticParams() {
   return BLOG_POSTS.map((post) => ({ slug: post.slug }));
@@ -88,7 +89,7 @@ export default async function BlogArticlePage({ params }) {
               Need a private cab or custom family package?
             </p>
           </div>
-          <div className="flex flex-wrap gap-3">
+          <ResponsiveButtonGroup className="flex flex-wrap gap-3 shrink-0">
             <a
               href={getWhatsAppUrl(`Jai Mata Di! I read "${post.title}" and would like the Best Quote on enquiry.`)}
               target="_blank"
@@ -105,7 +106,7 @@ export default async function BlogArticlePage({ params }) {
               <Phone className="w-4 h-4" />
               {SITE.phone}
             </a>
-          </div>
+          </ResponsiveButtonGroup>
         </div>
 
         {/* More Guides */}

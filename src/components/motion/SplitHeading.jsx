@@ -81,7 +81,7 @@ export default function SplitHeading({
         return (
           <span
             key={`${word}-${wIdx}`}
-            className="inline-block overflow-hidden align-bottom mr-[0.26em] last:mr-0"
+            className="inline-block overflow-hidden align-bottom pb-[0.14em] -mb-[0.14em] pr-[0.06em] mr-[0.20em] last:mr-0"
           >
             <span
               data-split-word

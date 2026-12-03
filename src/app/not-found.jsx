@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowLeft, Compass, MessageCircle } from "lucide-react";
 import { getWhatsAppUrl } from "@/data/site";
+import ResponsiveButtonGroup from "@/components/ui/ResponsiveButtonGroup";
 
 export default function NotFound() {
   return (
@@ -17,7 +18,7 @@ export default function NotFound() {
           The page or itinerary you are looking for may have moved. Return to our
           homepage or speak directly with Amit Thakur&apos;s Katra concierge desk.
         </p>
-        <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
+        <ResponsiveButtonGroup className="flex flex-wrap items-center justify-center gap-3 pt-2 mx-auto">
           <Link
             href="/"
             className="inline-flex items-center gap-2 px-6 py-3 rounded-[4px] bg-[#121517] text-white label-caps hover:bg-[#1e2328] transition-colors"
@@ -34,7 +35,7 @@ export default function NotFound() {
             <MessageCircle className="w-4 h-4" />
             WhatsApp Desk
           </a>
-        </div>
+        </ResponsiveButtonGroup>
       </div>
     </section>
   );

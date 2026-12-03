@@ -29,8 +29,8 @@ const HERO_FLEET_SLIDES = FLEET.filter((v) =>
   subtitle: v.idealFor,
   meta: v.capacity,
   image: HERO_FLEET_IMAGES[v.id] || v.image,
-  href: `/booking?vehicle=${v.id}`,
-  ctaLabel: "Book Cab",
+  href: `#vehicle-${v.id}`,
+  ctaLabel: "View Vehicle",
 }));
 
 export default function FleetPage() {

@@ -6,6 +6,7 @@ import { SITE, getWhatsAppUrl } from "@/data/site";
 import TierCalculator from "@/components/packages/TierCalculator";
 import ItineraryTimeline from "@/components/packages/ItineraryTimeline";
 import HeroFeatureDeck from "@/components/motion/HeroFeatureDeck";
+import ResponsiveButtonGroup from "@/components/ui/ResponsiveButtonGroup";
 
 export const metadata = {
   title: "Kashmir & Divine Yatra (6N/7D) — Best Quote on Enquiry",
@@ -85,7 +86,7 @@ export default function KashmirYatraPage() {
               Gondola &amp; Pahalgam —{" "}
               <strong className="text-[#ef4444] font-semibold">Best Quote on enquiry</strong>.
             </p>
-            <div className="flex flex-wrap items-center gap-3.5 pt-2">
+            <ResponsiveButtonGroup className="flex flex-wrap items-center gap-3.5 pt-2">
               <Link
                 href="/booking?package=kashmir-divine-yatra"
                 className="inline-flex items-center gap-2 px-6 py-3.5 rounded-[4px] bg-[#dc2626] hover:bg-[#b91c1c] text-white label-caps font-semibold transition-colors"
@@ -109,7 +110,7 @@ export default function KashmirYatraPage() {
                 <Phone className="w-4 h-4 text-[#dc2626]" />
                 {SITE.phone}
               </a>
-            </div>
+            </ResponsiveButtonGroup>
           </div>
 
           <div className="lg:col-span-5">

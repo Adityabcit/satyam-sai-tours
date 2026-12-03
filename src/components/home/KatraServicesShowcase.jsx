@@ -6,6 +6,7 @@ import Image from "next/image";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
+import ResponsiveButtonGroup from "@/components/ui/ResponsiveButtonGroup";
 import {
   ArrowRight,
   Check,
@@ -244,7 +245,7 @@ export default function KatraServicesShowcase() {
               </ul>
             </div>
 
-            <div className="pt-5 border-t border-[#121517]/10 dark:border-white/10 flex flex-wrap items-center justify-between gap-3">
+            <ResponsiveButtonGroup className="pt-5 border-t border-[#121517]/10 dark:border-white/10 flex flex-wrap items-center justify-between gap-3">
               <a
                 href={getWhatsAppUrl(active.whatsappMsg)}
                 target="_blank"
@@ -261,7 +262,7 @@ export default function KatraServicesShowcase() {
                 Full Service Dossier
                 <ArrowRight className="w-3.5 h-3.5" />
               </Link>
-            </div>
+            </ResponsiveButtonGroup>
           </div>
         </div>
 

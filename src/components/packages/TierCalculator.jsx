@@ -70,13 +70,17 @@ export default function TierCalculator({ pkg }) {
         })}
       </div>
 
-      {pkg.groupBenchmark && (
+      {activeTier && (
         <div className="p-4 rounded-[6px] bg-[#f5f3ef] dark:bg-[#171a1e] border border-[#121517]/10 dark:border-[#262c34] flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
           <span className="text-[#121517] dark:text-[#f5f3ef]">
-            <strong className="text-[#b91c1c] dark:text-[#dc2626]">Official Group Benchmark:</strong>{" "}
-            {pkg.groupBenchmark.summary}
+            <strong className="text-[#b91c1c] dark:text-[#dc2626]">
+              Selected Tier ({activeTier.label}):
+            </strong>{" "}
+            {activeTier.vehicle} — Best Quote on enquiry
           </span>
-          <span className="text-[#44474a] dark:text-[#a9adb5]">{pkg.groupBenchmark.rooms}</span>
+          {pkg.groupBenchmark?.rooms && (
+            <span className="text-[#44474a] dark:text-[#a9adb5]">{pkg.groupBenchmark.rooms}</span>
+          )}
         </div>
       )}
 

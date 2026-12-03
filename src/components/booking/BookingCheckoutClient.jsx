@@ -673,27 +673,27 @@ function BookingCheckoutInner() {
                     return (
                       <label
                         key={addon.id}
-                        className={`flex items-start justify-between gap-4 p-4 rounded-[6px] border cursor-pointer transition-colors ${
+                        className={`flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2.5 sm:gap-4 p-3.5 sm:p-4 rounded-[6px] border cursor-pointer transition-colors ${
                           checked
                             ? "bg-[#f5f3ef] border-[#dc2626]"
                             : "bg-[#fbf9f5] border-[#121517]/10 hover:border-[#dc2626]/60"
                         }`}
                       >
-                        <div className="flex items-start gap-3">
+                        <div className="flex items-start gap-3 min-w-0">
                           <input
                             type="checkbox"
                             checked={checked}
                             onChange={() => toggleAddOn(addon.id)}
-                            className="mt-1 w-4 h-4 accent-[#121517]"
+                            className="mt-1 w-4 h-4 accent-[#121517] shrink-0"
                           />
-                          <div>
+                          <div className="min-w-0">
                             <p className="text-sm font-semibold text-[#121517]">
                               {addon.label}
                             </p>
                             <p className="text-xs text-[#44474a] mt-0.5">{addon.note}</p>
                           </div>
                         </div>
-                        <span className="px-2.5 py-0.5 rounded-[4px] bg-[#fee2e2] dark:bg-[#2a0b0e] text-[#991b1b] dark:text-[#fecaca] label-caps text-[9px] shrink-0">
+                        <span className="self-start px-2.5 py-0.5 rounded-[4px] bg-[#fee2e2] dark:bg-[#2a0b0e] text-[#991b1b] dark:text-[#fecaca] label-caps text-[9px] shrink-0">
                           {addon.tag}
                         </span>
                       </label>

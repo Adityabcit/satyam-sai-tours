@@ -6,6 +6,7 @@ import { SITE, getWhatsAppUrl } from "@/data/site";
 import SplitHeading from "@/components/motion/SplitHeading";
 import Reveal from "@/components/motion/Reveal";
 import HeroFeatureDeck from "@/components/motion/HeroFeatureDeck";
+import ResponsiveButtonGroup from "@/components/ui/ResponsiveButtonGroup";
 
 export const metadata = {
   title: "Katra VIP & Pilgrim Services",
@@ -19,8 +20,8 @@ const HERO_SERVICE_SLIDES = SERVICES.map((srv) => ({
   subtitle: srv.subtitle,
   meta: "Katra Desk",
   image: srv.image,
-  href: "/contact",
-  ctaLabel: "Enquire",
+  href: `#service-${srv.id}`,
+  ctaLabel: "View Service",
 }));
 
 export default function ServicesPage() {
@@ -70,7 +71,8 @@ export default function ServicesPage() {
             {SERVICES.map((srv) => (
               <article
                 key={srv.id}
-                className="bg-white border border-[#121517]/10 rounded-[8px] overflow-hidden shadow-atelier flex flex-col justify-between"
+                id={`service-${srv.id}`}
+                className="scroll-mt-28 bg-white border border-[#121517]/10 rounded-[8px] overflow-hidden shadow-atelier flex flex-col justify-between"
               >
                 <div>
                   <div className="relative aspect-[16/10] w-full bg-[#eae8e4]">
@@ -127,7 +129,7 @@ export default function ServicesPage() {
                 tickets so we can align your RFID, battery car, or helicopter window.
               </p>
             </div>
-            <div className="flex flex-wrap gap-3 shrink-0">
+            <ResponsiveButtonGroup className="flex flex-wrap gap-3 shrink-0">
               <a
                 href={SITE.telHref}
                 className="inline-flex items-center gap-2 px-5 py-3.5 rounded-[4px] bg-[#dc2626] text-white label-caps font-semibold hover:bg-[#b91c1c] transition-colors"
@@ -142,7 +144,7 @@ export default function ServicesPage() {
                 Contact Desk
                 <ArrowRight className="w-4 h-4" />
               </Link>
-            </div>
+            </ResponsiveButtonGroup>
           </div>
         </div>
       </section>

@@ -7,6 +7,7 @@ import gsap from "gsap";
 import { ArrowLeft, ArrowRight, MessageCircle, Mountain } from "lucide-react";
 import { DESTINATIONS } from "@/data/destinations";
 import { getWhatsAppUrl } from "@/data/site";
+import ResponsiveButtonGroup from "@/components/ui/ResponsiveButtonGroup";
 
 const ITEMS_PER_PAGE = 8;
 
@@ -123,7 +124,7 @@ export default function DestinationsGuideClient() {
             {/* Left 5-Col Photography */}
             <Link
               href={`/destinations/${dest.slug}`}
-              className="lg:col-span-5 relative min-h-[260px] lg:min-h-[340px] bg-[#0d0f11] block group overflow-hidden"
+              className="lg:col-span-5 relative aspect-[16/10] lg:aspect-auto lg:min-h-[340px] bg-[#0d0f11] block group overflow-hidden"
             >
               <Image
                 src={dest.image}
@@ -183,7 +184,7 @@ export default function DestinationsGuideClient() {
                 </div>
               </div>
 
-              <div className="flex flex-wrap items-center justify-between gap-4 pt-4 border-t border-[#121517]/8">
+              <ResponsiveButtonGroup className="flex flex-wrap items-center justify-between gap-4 pt-4 border-t border-[#121517]/8">
                 <a
                   href={getWhatsAppUrl(`Jai Mata Di! I would like to plan a visit to ${dest.name} with Satyam Sai Tour & Travels.`)}
                   target="_blank"
@@ -200,7 +201,7 @@ export default function DestinationsGuideClient() {
                   Explore Circuit
                   <ArrowRight className="w-3.5 h-3.5" />
                 </Link>
-              </div>
+              </ResponsiveButtonGroup>
             </div>
           </article>
         ))}

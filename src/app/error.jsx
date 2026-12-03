@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { RefreshCw, ArrowLeft } from "lucide-react";
+import ResponsiveButtonGroup from "@/components/ui/ResponsiveButtonGroup";
 
 export default function GlobalError({ error, reset }) {
   return (
@@ -14,7 +15,7 @@ export default function GlobalError({ error, reset }) {
         <p className="text-sm text-[#44474a]">
           {error?.message || "An unexpected client error occurred while rendering this page."}
         </p>
-        <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
+        <ResponsiveButtonGroup className="flex flex-wrap items-center justify-center gap-3 pt-2 mx-auto">
           <button
             type="button"
             onClick={() => reset()}
@@ -30,7 +31,7 @@ export default function GlobalError({ error, reset }) {
             <ArrowLeft className="w-4 h-4" />
             Home
           </Link>
-        </div>
+        </ResponsiveButtonGroup>
       </div>
     </section>
   );

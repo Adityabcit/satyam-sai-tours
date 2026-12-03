@@ -4,6 +4,7 @@ import { ArrowRight, Check, MessageCircle, Phone, MapPin } from "lucide-react";
 import { SERVICE_PAGE_LIST } from "@/data/servicePages";
 import { BLOG_POSTS } from "@/data/blogs";
 import { SITE, getWhatsAppUrl } from "@/data/site";
+import ResponsiveButtonGroup from "@/components/ui/ResponsiveButtonGroup";
 
 export default function ServiceLandingTemplate({ page }) {
   const otherServices = SERVICE_PAGE_LIST.filter((s) => s.slug !== page.slug);
@@ -35,7 +36,7 @@ export default function ServiceLandingTemplate({ page }) {
             <p className="text-sm sm:text-base text-[#f5f3ef]/85 leading-relaxed">
               {page.intro}
             </p>
-            <div className="flex flex-wrap items-center gap-3.5 pt-2">
+            <ResponsiveButtonGroup className="flex flex-wrap items-center gap-3.5 pt-2">
               <Link
                 href={`/booking?package=${page.relatedPackageSlug}`}
                 className="inline-flex items-center gap-2 px-6 py-3.5 rounded-[4px] bg-[#dc2626] hover:bg-[#b91c1c] text-white label-caps font-semibold transition-colors"
@@ -59,7 +60,7 @@ export default function ServiceLandingTemplate({ page }) {
                 <Phone className="w-4 h-4 text-[#ef4444]" />
                 {SITE.phone}
               </a>
-            </div>
+            </ResponsiveButtonGroup>
           </div>
         </div>
       </section>

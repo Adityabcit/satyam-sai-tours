@@ -31,10 +31,10 @@ export default function Footer() {
             </Link>
 
             <p className="text-sm text-[#44474a] dark:text-[#a9adb5] leading-relaxed">
-              Registered Katra Destination Management Company (DMC) &amp; commercial
-              yellow-plate ground operator. Orchestrating Mata Vaishno Devi darshans,
-              Kashmir Valley holidays, and Leh-Ladakh expeditions under direct proprietor
-              oversight by{" "}
+              Registered Katra Destination Management Company (DMC) &amp;
+              commercial yellow-plate ground operator. Orchestrating Mata
+              Vaishno Devi darshans, Kashmir Valley holidays, and Leh-Ladakh
+              expeditions under direct proprietor oversight by{" "}
               <strong className="text-[#121517] dark:text-[#f5f3ef] font-medium">
                 {SITE.proprietor}
               </strong>
@@ -69,9 +69,9 @@ export default function Footer() {
                 href={getWhatsAppUrl()}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 mt-2 px-4 py-2 rounded-[4px] bg-[#25d366]/15 border border-[#25d366]/50 text-[#121517] dark:text-[#25d366] hover:bg-[#25d366] hover:text-white dark:hover:text-[#121517] label-caps text-[10px] font-semibold transition-colors"
+                className="group inline-flex items-center gap-2 mt-2 px-4 py-2 rounded-[4px] bg-[#25d366]/15 border border-[#25d366]/50 text-[#121517] dark:text-[#25d366] hover:bg-[#25d366] hover:text-white dark:hover:text-[#121517] label-caps text-[10px] font-semibold transition-colors"
               >
-                <MessageCircle className="w-3.5 h-3.5 text-[#15803d] dark:text-[#25d366]" />
+                <MessageCircle className="w-3.5 h-3.5 stroke-[#15803d] group-hover:stroke-white dark:stroke-[#25d366] dark:group-hover:stroke-[#121517] transition-colors" />
                 Speak Directly With Amit Thakur
               </a>
             </div>
@@ -79,45 +79,71 @@ export default function Footer() {
 
           {/* Quick Links */}
           <div className="lg:col-span-2 space-y-4">
-            <p className="label-caps text-[#b91c1c] dark:text-[#dc2626]">Explore</p>
+            <p className="label-caps text-[#b91c1c] dark:text-[#dc2626]">
+              Explore
+            </p>
             <ul className="space-y-2.5 text-sm text-[#44474a] dark:text-[#a9adb5]">
               <li>
-                <Link href="/packages" className="hover:text-[#121517] dark:hover:text-[#f5f3ef] transition-colors">
+                <Link
+                  href="/packages"
+                  className="hover:text-[#121517] dark:hover:text-[#f5f3ef] transition-colors"
+                >
                   All Tour Packages
                 </Link>
               </li>
               <li>
-                <Link href="/kashmir-yatra" className="hover:text-[#121517] dark:hover:text-[#f5f3ef] transition-colors">
+                <Link
+                  href="/kashmir-yatra"
+                  className="hover:text-[#121517] dark:hover:text-[#f5f3ef] transition-colors"
+                >
                   Kashmir &amp; Divine Yatra
                 </Link>
               </li>
               <li>
-                <Link href="/destinations" className="hover:text-[#121517] dark:hover:text-[#f5f3ef] transition-colors">
+                <Link
+                  href="/destinations"
+                  className="hover:text-[#121517] dark:hover:text-[#f5f3ef] transition-colors"
+                >
                   Destinations Guide
                 </Link>
               </li>
               <li>
-                <Link href="/fleet" className="hover:text-[#121517] dark:hover:text-[#f5f3ef] transition-colors">
+                <Link
+                  href="/fleet"
+                  className="hover:text-[#121517] dark:hover:text-[#f5f3ef] transition-colors"
+                >
                   Mountain Fleet
                 </Link>
               </li>
               <li>
-                <Link href="/services" className="hover:text-[#121517] dark:hover:text-[#f5f3ef] transition-colors">
+                <Link
+                  href="/services"
+                  className="hover:text-[#121517] dark:hover:text-[#f5f3ef] transition-colors"
+                >
                   Katra VIP Services
                 </Link>
               </li>
               <li>
-                <Link href="/blog" className="hover:text-[#121517] dark:hover:text-[#f5f3ef] transition-colors">
+                <Link
+                  href="/blog"
+                  className="hover:text-[#121517] dark:hover:text-[#f5f3ef] transition-colors"
+                >
                   Travel Guides (Blog)
                 </Link>
               </li>
               <li>
-                <Link href="/about" className="hover:text-[#121517] dark:hover:text-[#f5f3ef] transition-colors">
+                <Link
+                  href="/about"
+                  className="hover:text-[#121517] dark:hover:text-[#f5f3ef] transition-colors"
+                >
                   About Us
                 </Link>
               </li>
               <li>
-                <Link href="/contact" className="hover:text-[#121517] dark:hover:text-[#f5f3ef] transition-colors">
+                <Link
+                  href="/contact"
+                  className="hover:text-[#121517] dark:hover:text-[#f5f3ef] transition-colors"
+                >
                   Contact Concierge
                 </Link>
               </li>
@@ -206,10 +232,12 @@ export default function Footer() {
         <div className="pt-8 space-y-3 text-xs text-[#44474a] dark:text-[#6c727d]">
           <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
             <p>
-              © {new Date().getFullYear()} {SITE.name}. Proprietor: {SITE.proprietor}. All Rights Reserved.
+              © {new Date().getFullYear()} {SITE.name}. Proprietor:{" "}
+              {SITE.proprietor}. All Rights Reserved.
             </p>
             <p className="label-caps text-[10px] text-[#44474a] dark:text-[#a9adb5]">
-              Regd. Katra DMC • Commercial Yellow-Plate Permitted Fleet • Jai Mata Di
+              Regd. Katra DMC • Commercial Yellow-Plate Permitted Fleet • Jai
+              Mata Di
             </p>
           </div>
           <p className="text-center sm:text-right text-[11px] text-[#44474a] dark:text-[#8a909b]">

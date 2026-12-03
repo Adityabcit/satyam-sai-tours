@@ -9,6 +9,7 @@ import { ArrowRight, MapPin, Phone, Clock } from "lucide-react";
 import { SITE, getWhatsAppUrl } from "@/data/site";
 import { PACKAGES } from "@/data/packages";
 import WhatsAppIcon from "@/components/ui/WhatsAppIcon";
+import ResponsiveButtonGroup from "@/components/ui/ResponsiveButtonGroup";
 
 gsap.registerPlugin(useGSAP);
 
@@ -519,7 +520,7 @@ export default function CinematicHero() {
                 circuits orchestrated directly from Katra by Amit Thakur.
               </p>
 
-              <div data-hero-reveal className="flex flex-wrap items-center gap-3 mb-5">
+              <ResponsiveButtonGroup data-hero-reveal className="flex flex-wrap items-center gap-3 mb-5">
                 <Link
                   href="/kashmir-yatra"
                   data-cursor="EXPLORE"
@@ -549,7 +550,7 @@ export default function CinematicHero() {
                   <Phone className="w-3.5 h-3.5 text-[#ef4444]" />
                   {SITE.phone}
                 </a>
-              </div>
+              </ResponsiveButtonGroup>
 
               {/* Scroll-Linked Gulmarg Ascent Card (Moved to Left Side) */}
               <div

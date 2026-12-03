@@ -111,9 +111,9 @@ export default function Navbar() {
     <header className="sticky top-0 z-50 no-print">
       {/* Top Nocturne Utility Strip */}
       <div className="bg-[#0d0f11] text-[#f5f3ef] border-b border-[#262c34]">
-        <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 xl:px-16 py-2 flex flex-wrap items-center justify-between gap-2 text-xs">
+        <div className="max-w-[1440px] mx-auto px-3.5 sm:px-8 lg:px-12 xl:px-16 py-2 flex flex-wrap items-center justify-between gap-2 text-xs">
           <div className="flex items-center gap-4 text-[#a9adb5]">
-            <span className="label-caps text-[10px] text-[#ef4444]">
+            <span className="label-caps text-[9.5px] sm:text-[10px] text-[#ef4444]">
               {SITE.tagline}
             </span>
             <span className="hidden md:inline-flex items-center gap-1.5 label-caps text-[10px]">
@@ -127,7 +127,7 @@ export default function Navbar() {
             </span>
             <a
               href={SITE.telHref}
-              className="inline-flex items-center gap-1.5 label-caps text-[10px] text-[#f5f3ef] hover:text-[#ef4444] transition-colors"
+              className="inline-flex items-center gap-1.5 label-caps text-[9.5px] sm:text-[10px] text-[#f5f3ef] hover:text-[#ef4444] transition-colors"
             >
               <Phone className="w-3 h-3 text-[#ef4444]" />
               {SITE.phone}
@@ -138,10 +138,10 @@ export default function Navbar() {
 
       {/* Main Navigation Bar */}
       <div className="bg-[#fbf9f5]/95 dark:bg-[#0d0f11]/95 backdrop-blur-md border-b border-[#121517]/10 dark:border-white/10 transition-colors">
-        <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 xl:px-16 h-[76px] flex items-center justify-between gap-3">
+        <div className="max-w-[1440px] mx-auto px-3.5 sm:px-8 lg:px-12 xl:px-16 h-[72px] sm:h-[76px] flex items-center justify-between gap-2 sm:gap-3">
           {/* Brand Mark */}
-          <Link href="/" className="flex items-center gap-2.5 shrink-0 group">
-            <div className="relative w-11 h-11 rounded-full overflow-hidden border border-[#dc2626]/60 bg-white shadow-sm group-hover:scale-105 transition-transform duration-300">
+          <Link href="/" className="flex items-center gap-2 sm:gap-2.5 min-w-0 group">
+            <div className="relative w-9 h-9 min-[380px]:w-11 min-[380px]:h-11 rounded-full overflow-hidden border border-[#dc2626]/60 bg-white shadow-sm group-hover:scale-105 transition-transform duration-300 shrink-0">
               <Image
                 src="/images/logo.png"
                 alt="Satyam Sai Tour & Travels Emblem"
@@ -151,11 +151,11 @@ export default function Navbar() {
                 priority
               />
             </div>
-            <div className="leading-tight">
-              <span className="block font-editorial text-lg sm:text-xl text-[#121517] dark:text-[#f5f3ef] tracking-tight">
+            <div className="leading-tight min-w-0">
+              <span className="block font-editorial text-base min-[380px]:text-lg sm:text-xl text-[#121517] dark:text-[#f5f3ef] tracking-tight">
                 Satyam Sai
               </span>
-              <span className="block label-caps text-[9px] text-[#b91c1c] dark:text-[#dc2626] tracking-[0.16em]">
+              <span className="block uppercase font-semibold text-[7.5px] min-[380px]:text-[9px] text-[#b91c1c] dark:text-[#dc2626] tracking-[0.04em] min-[380px]:tracking-[0.16em] whitespace-nowrap">
                 Tour &amp; Travels • Katra
               </span>
             </div>
@@ -203,7 +203,7 @@ export default function Navbar() {
           </nav>
 
           {/* Right Actions: Smart Single-Line WhatsApp Pill + Theme + CTA */}
-          <div className="flex items-center gap-2 shrink-0">
+          <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
             <ThemeToggleButton />
 
             <a
@@ -236,7 +236,7 @@ export default function Navbar() {
               onClick={() => setMobileOpen((prev) => !prev)}
               aria-label={mobileOpen ? "Close menu" : "Open menu"}
               aria-expanded={mobileOpen}
-              className="xl:hidden w-10 h-10 flex items-center justify-center rounded-[4px] border border-[#121517]/15 dark:border-[#3d444e] bg-white dark:bg-[#171a1e] text-[#121517] dark:text-[#f5f3ef] hover:bg-[#f0eeea] dark:hover:bg-[#242930] transition-colors shrink-0"
+              className="xl:hidden w-9 h-9 min-[380px]:w-10 min-[380px]:h-10 flex items-center justify-center rounded-[4px] border border-[#121517]/15 dark:border-[#3d444e] bg-white dark:bg-[#171a1e] text-[#121517] dark:text-[#f5f3ef] hover:bg-[#f0eeea] dark:hover:bg-[#242930] transition-colors shrink-0"
             >
               {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
             </button>
@@ -251,7 +251,7 @@ export default function Navbar() {
         aria-hidden={!mobileOpen}
         className="xl:hidden fixed inset-0 top-[109px] z-40 bg-[#fbf9f5] dark:bg-[#0d0f11] border-t border-[#121517]/10 dark:border-white/10 overflow-y-auto"
       >
-        <nav className="px-6 py-7 flex flex-col gap-1.5" aria-label="Mobile Navigation">
+        <nav className="px-5 sm:px-6 py-4 sm:py-6 flex flex-col gap-1" aria-label="Mobile Navigation">
           {NAV_LINKS.map((link, idx) => {
             const isActive =
               link.href === "/"
@@ -265,17 +265,17 @@ export default function Navbar() {
                   linkRefs.current[idx] = el;
                 }}
                 onClick={() => setMobileOpen(false)}
-                className={`group flex items-center justify-between py-3.5 px-4 rounded-[6px] border-b border-[#121517]/8 dark:border-white/8 transition-colors ${
+                className={`group flex items-center justify-between py-2.5 px-3.5 rounded-[6px] border-b border-[#121517]/8 dark:border-white/8 transition-colors ${
                   isActive
                     ? "bg-[#f0eeea] dark:bg-[#171a1e] text-[#121517] dark:text-[#f5f3ef] border-l-2 border-l-[#dc2626] dark:border-l-[#dc2626]"
                     : "text-[#44474a] dark:text-[#a9adb5] hover:bg-[#f5f3ef] dark:hover:bg-[#171a1e] hover:text-[#121517] dark:hover:text-[#f5f3ef]"
                 }`}
               >
-                <span className="flex items-center gap-3.5">
+                <span className="flex items-center gap-3">
                   <span className="label-caps text-[10px] text-[#b91c1c] dark:text-[#dc2626] tabular-nums">
                     {String(idx + 1).padStart(2, "0")}
                   </span>
-                  <span className="font-editorial text-xl">{link.label}</span>
+                  <span className="font-editorial text-lg sm:text-xl">{link.label}</span>
                 </span>
                 <ArrowUpRight className="w-4 h-4 opacity-50 group-hover:opacity-100 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all text-[#b91c1c] dark:text-[#dc2626]" />
               </Link>
@@ -284,12 +284,12 @@ export default function Navbar() {
 
           <div
             ref={ctaRef}
-            className="mt-6 pt-6 border-t border-[#121517]/10 dark:border-white/10 flex flex-col gap-3"
+            className="mt-3 pt-3.5 border-t border-[#121517]/10 dark:border-white/10 flex flex-col gap-2"
           >
             <Link
               href="/booking"
               onClick={() => setMobileOpen(false)}
-              className="w-full text-center py-3.5 rounded-[4px] bg-[#121517] dark:bg-[#dc2626] text-white dark:text-white label-caps font-semibold"
+              className="w-full text-center py-2.5 sm:py-3 rounded-[4px] bg-[#121517] dark:bg-[#dc2626] text-white dark:text-white label-caps font-semibold"
             >
               Start Booking Request
             </Link>
@@ -297,14 +297,14 @@ export default function Navbar() {
               href={getWhatsAppUrl()}
               target="_blank"
               rel="noopener noreferrer"
-              className="w-full inline-flex items-center justify-center gap-2 py-3.5 rounded-[4px] bg-[#25d366] text-[#121517] label-caps font-semibold"
+              className="w-full inline-flex items-center justify-center gap-2 py-2.5 sm:py-3 rounded-[4px] bg-[#25d366] text-[#121517] label-caps font-semibold"
             >
               <WhatsAppIcon className="w-4 h-4" />
               WhatsApp Amit Thakur
             </a>
             <a
               href={SITE.telHref}
-              className="w-full inline-flex items-center justify-center gap-2 py-3.5 rounded-[4px] border border-[#121517]/20 dark:border-[#3d444e] text-[#121517] dark:text-[#f5f3ef] label-caps font-semibold"
+              className="w-full inline-flex items-center justify-center gap-2 py-2.5 sm:py-3 rounded-[4px] border border-[#121517]/20 dark:border-[#3d444e] text-[#121517] dark:text-[#f5f3ef] label-caps font-semibold"
             >
               <Phone className="w-4 h-4 text-[#b91c1c] dark:text-[#dc2626]" />
               Call {SITE.phone}

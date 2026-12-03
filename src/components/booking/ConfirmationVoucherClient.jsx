@@ -13,6 +13,7 @@ import {
   CheckCircle2,
 } from "lucide-react";
 import { SITE, getWhatsAppUrl } from "@/data/site";
+import ResponsiveButtonGroup from "@/components/ui/ResponsiveButtonGroup";
 
 const FALLBACK_DEMO_DATA = {
   referenceCode: "DEMO-PREVIEW",
@@ -85,7 +86,7 @@ export default function ConfirmationVoucherClient() {
             </p>
           </div>
 
-          <div className="flex flex-wrap gap-2.5 no-print">
+          <ResponsiveButtonGroup className="flex flex-wrap gap-2.5 no-print">
             <button
               type="button"
               onClick={() => window.print()}
@@ -103,7 +104,7 @@ export default function ConfirmationVoucherClient() {
               <MessageCircle className="w-3.5 h-3.5" />
               Send to WhatsApp
             </a>
-          </div>
+          </ResponsiveButtonGroup>
         </div>
 
         {/* Main Voucher Card */}
@@ -111,7 +112,7 @@ export default function ConfirmationVoucherClient() {
           <div className="lg:col-span-8 bg-white border border-[#121517]/15 rounded-[8px] p-6 sm:p-10 shadow-atelier space-y-8">
             <div className="flex flex-wrap items-start justify-between gap-4 pb-6 border-b border-[#121517]/10">
               <div className="flex items-center gap-3.5">
-                <div className="relative w-12 h-12 rounded-full overflow-hidden border border-[#dc2626]">
+                <div className="relative w-12 h-12 rounded-full overflow-hidden border border-[#dc2626] shrink-0">
                   <Image
                     src="/images/logo.png"
                     alt="Satyam Sai Tour & Travels"

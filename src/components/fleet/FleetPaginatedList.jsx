@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import gsap from "gsap";
+import ResponsiveButtonGroup from "@/components/ui/ResponsiveButtonGroup";
 import {
   ArrowLeft,
   ArrowRight,
@@ -65,10 +66,11 @@ export default function FleetPaginatedList() {
         {displayed.map((vehicle) => (
           <article
             key={vehicle.id}
+            id={`vehicle-${vehicle.id}`}
             data-fleet-item
-            className="grid grid-cols-1 lg:grid-cols-12 bg-white border border-[#121517]/10 rounded-[8px] overflow-hidden shadow-atelier"
+            className="scroll-mt-28 grid grid-cols-1 lg:grid-cols-12 bg-white border border-[#121517]/10 rounded-[8px] overflow-hidden shadow-atelier"
           >
-            <div className="lg:col-span-5 relative min-h-[260px] bg-[#eae8e4]">
+            <div className="lg:col-span-5 relative aspect-[16/10] lg:aspect-auto lg:min-h-[340px] bg-[#eae8e4]">
               <Image
                 src={vehicle.image}
                 alt={vehicle.name}
@@ -138,7 +140,7 @@ export default function FleetPaginatedList() {
                 </p>
               </div>
 
-              <div className="flex flex-wrap items-center gap-3 pt-4 border-t border-[#121517]/8">
+              <ResponsiveButtonGroup className="flex flex-wrap items-center gap-3 pt-4 border-t border-[#121517]/8">
                 <a
                   href={getWhatsAppUrl(vehicle.whatsappMsg)}
                   target="_blank"
@@ -155,7 +157,7 @@ export default function FleetPaginatedList() {
                   Request Vehicle
                   <ArrowRight className="w-3.5 h-3.5" />
                 </Link>
-              </div>
+              </ResponsiveButtonGroup>
             </div>
           </article>
         ))}
