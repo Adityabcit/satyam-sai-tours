@@ -10,6 +10,7 @@ import {
   Check,
   Compass,
   ChevronDown,
+  X,
 } from "lucide-react";
 import { SITE, getWhatsAppUrl } from "@/data/site";
 import { PACKAGES } from "@/data/packages";
@@ -47,12 +48,14 @@ export default function QuickEnquirySection() {
     packageSlugs: ["kashmir-divine-yatra"],
     travelDate: "",
     travellers: "4 Guests (Family Innova)",
-    message: "",
+    requirements: [],
   });
+  const [reqDraft, setReqDraft] = useState("");
   const [errors, setErrors] = useState({});
   const [submitted, setSubmitted] = useState(false);
   const [reqDropdownOpen, setReqDropdownOpen] = useState(false);
   const reqBoxRef = useRef(null);
+  const reqInputRef = useRef(null);
 
   useEffect(() => {
     const onOutsideClick = (e) => {
@@ -84,21 +87,69 @@ export default function QuickEnquirySection() {
     });
   };
 
-  const selectedReqTokens = parseRequirementTokens(form.message);
+  const addRequirementPills = (items) => {
+    const cleaned = items.map((s) => s.trim()).filter(Boolean);
+    if (!cleaned.length) return;
+    setForm((prev) => {
+      const next = [...prev.requirements];
+      cleaned.forEach((item) => {
+        if (!next.some((r) => r.toLowerCase() === item.toLowerCase())) {
+          next.push(item);
+        }
+      });
+      return { ...prev, requirements: next };
+    });
+  };
+
+  const removeRequirementPill = (item) => {
+    setForm((prev) => ({
+      ...prev,
+      requirements: prev.requirements.filter(
+        (r) => r.toLowerCase() !== item.toLowerCase()
+      ),
+    }));
+  };
 
   const toggleRequirementOption = (option) => {
     setForm((prev) => {
-      const tokens = parseRequirementTokens(prev.message);
-      const idx = tokens.findIndex(
-        (t) => t.toLowerCase() === option.toLowerCase()
+      const exists = prev.requirements.some(
+        (r) => r.toLowerCase() === option.toLowerCase()
       );
-      const nextTokens =
-        idx !== -1 ? tokens.filter((_, i) => i !== idx) : [...tokens, option];
       return {
         ...prev,
-        message: nextTokens.join(", "),
+        requirements: exists
+          ? prev.requirements.filter(
+              (r) => r.toLowerCase() !== option.toLowerCase()
+            )
+          : [...prev.requirements, option],
       };
     });
+  };
+
+  const handleReqInputChange = (e) => {
+    const val = e.target.value;
+    if (val.includes(",")) {
+      const parts = val.split(",");
+      const trailing = parts.pop() ?? "";
+      addRequirementPills(parts);
+      setReqDraft(trailing.trimStart());
+    } else {
+      setReqDraft(val);
+    }
+  };
+
+  const handleReqKeyDown = (e) => {
+    if (e.key === "Enter" && reqDraft.trim()) {
+      e.preventDefault();
+      addRequirementPills([reqDraft]);
+      setReqDraft("");
+    } else if (e.key === "Backspace" && !reqDraft && form.requirements.length) {
+      e.preventDefault();
+      setForm((prev) => ({
+        ...prev,
+        requirements: prev.requirements.slice(0, -1),
+      }));
+    }
   };
 
   const validate = () => {
@@ -117,7 +168,11 @@ export default function QuickEnquirySection() {
     const circuitsText = activePkgs
       .map((p) => `${p.title} (${p.duration})`)
       .join(", ");
-    return `Jai Mata Di! Custom Expedition Request for Satyam Sai Tour & Travels:\n• Circuits (${activePkgs.length}): ${circuitsText}\n• Name: ${form.name}\n• Phone: ${form.phone}\n• Email: ${form.email || "Not provided"}\n• Travel Date: ${form.travelDate}\n• Party / Tier: ${form.travellers}\n• Special Requirements: ${form.message || "None"}`;
+    const allReqs = [
+      ...form.requirements,
+      ...(reqDraft.trim() ? [reqDraft.trim()] : []),
+    ].join(", ");
+    return `Jai Mata Di! Custom Expedition Request for Satyam Sai Tour & Travels:\n• Circuits (${activePkgs.length}): ${circuitsText}\n• Name: ${form.name}\n• Phone: ${form.phone}\n• Email: ${form.email || "Not provided"}\n• Travel Date: ${form.travelDate}\n• Party / Tier: ${form.travellers}\n• Special Requirements: ${allReqs || "None"}`;
   };
 
   const handleSubmit = (e) => {
@@ -391,26 +446,42 @@ export default function QuickEnquirySection() {
                   />
                 </div>
 
-                {/* Hybrid Multi-Select Dropdown + Comma-Separated Free-Text Input */}
+                {/* Hybrid Multi-Select Search/Type Input + Dropdown */}
                 <div ref={reqBoxRef} className="relative">
                   <label htmlFor="qe-msg" className="block label-caps text-[10px] text-[#44474a] dark:text-[#a9adb5] mb-2">
                     Special Requirements (Select or Type with ,)
                   </label>
-                  <div className="relative">
+                  <div
+                    onClick={() => {
+                      setReqDropdownOpen(true);
+                      reqInputRef.current?.focus();
+                    }}
+                    className="relative h-12 flex items-center pl-4 pr-10 rounded-[4px] bg-[#fbf9f5] dark:bg-[#121518] border border-[#121517]/20 dark:border-[#3d444e] focus-within:border-[#dc2626] dark:focus-within:border-[#dc2626] cursor-text"
+                  >
                     <input
+                      ref={reqInputRef}
                       id="qe-msg"
                       type="text"
-                      value={form.message}
+                      data-pill-input
+                      value={reqDraft}
                       onFocus={() => setReqDropdownOpen(true)}
-                      onChange={(e) => setForm({ ...form, message: e.target.value })}
-                      placeholder="Select options or type: Elders, Helicopter..."
-                      className="w-full h-12 pl-4 pr-10 rounded-[4px] bg-[#fbf9f5] dark:bg-[#171a1e] border border-[#121517]/20 dark:border-[#3d444e] focus:border-[#dc2626] dark:focus:border-[#dc2626] focus:outline-none text-sm text-[#121517] dark:text-[#f5f3ef] placeholder:text-[#75777a] dark:placeholder:text-[#6c727d]"
+                      onChange={handleReqInputChange}
+                      onKeyDown={handleReqKeyDown}
+                      placeholder={
+                        form.requirements.length
+                          ? `${form.requirements.length} selected — type or pick more...`
+                          : "Select options or type: Elders, Helicopter..."
+                      }
+                      className="w-full bg-transparent focus:outline-none text-sm text-[#121517] dark:text-[#f5f3ef] placeholder:text-[#75777a] dark:placeholder:text-[#6c727d]"
                     />
                     <button
                       type="button"
                       aria-label="Toggle special requirements options"
                       aria-expanded={reqDropdownOpen}
-                      onClick={() => setReqDropdownOpen((o) => !o)}
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        setReqDropdownOpen((o) => !o);
+                      }}
                       className="absolute right-0 top-0 h-12 w-10 flex items-center justify-center text-[#44474a] dark:text-[#a9adb5] hover:text-[#dc2626]"
                     >
                       <ChevronDown
@@ -425,11 +496,32 @@ export default function QuickEnquirySection() {
                     <div
                       role="listbox"
                       aria-multiselectable="true"
-                      className="absolute left-0 right-0 top-full mt-1.5 z-40 max-h-60 overflow-y-auto rounded-[6px] bg-white dark:bg-[#171a1e] border border-[#121517]/15 dark:border-[#3d444e] shadow-xl p-1.5 space-y-0.5"
+                      className="absolute left-0 right-0 top-full mt-1.5 z-40 max-h-64 overflow-y-auto rounded-[6px] bg-white dark:bg-[#171a1e] border border-[#121517]/15 dark:border-[#3d444e] shadow-xl p-1.5 space-y-0.5"
                     >
-                      {SPECIAL_REQUIREMENT_OPTIONS.map((option) => {
-                        const checked = selectedReqTokens.some(
-                          (t) => t.toLowerCase() === option.toLowerCase()
+                      {reqDraft.trim() &&
+                        !SPECIAL_REQUIREMENT_OPTIONS.some(
+                          (o) => o.toLowerCase() === reqDraft.trim().toLowerCase()
+                        ) && (
+                          <button
+                            type="button"
+                            onClick={() => {
+                              addRequirementPills([reqDraft]);
+                              setReqDraft("");
+                              reqInputRef.current?.focus();
+                            }}
+                            className="w-full text-left px-3 py-2 rounded-[4px] text-xs font-medium text-[#b91c1c] dark:text-[#ef4444] bg-[#dc2626]/8 hover:bg-[#dc2626]/15 flex items-center justify-between transition-colors"
+                          >
+                            <span>+ Add &ldquo;{reqDraft.trim()}&rdquo;</span>
+                            <span className="label-caps text-[9px] opacity-75">Enter / ,</span>
+                          </button>
+                        )}
+                      {SPECIAL_REQUIREMENT_OPTIONS.filter(
+                        (option) =>
+                          !reqDraft.trim() ||
+                          option.toLowerCase().includes(reqDraft.trim().toLowerCase())
+                      ).map((option) => {
+                        const checked = form.requirements.some(
+                          (r) => r.toLowerCase() === option.toLowerCase()
                         );
                         return (
                           <button
@@ -461,6 +553,42 @@ export default function QuickEnquirySection() {
                   )}
                 </div>
               </div>
+
+              {/* Full-Width Selected Special Requirements Pill Bar */}
+              {form.requirements.length > 0 && (
+                <div className="flex flex-wrap items-center gap-2 px-4 py-3 rounded-[6px] bg-[#fbf9f5] dark:bg-[#121518] border border-[#121517]/10 dark:border-[#262c34]">
+                  <span className="label-caps text-[9px] text-[#75777a] dark:text-[#a9adb5] mr-1">
+                    Requirements ({form.requirements.length}):
+                  </span>
+                  {form.requirements.map((req) => (
+                    <span
+                      key={req}
+                      className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#dc2626]/12 text-[#b91c1c] dark:text-[#ef4444] border border-[#dc2626]/25 text-xs font-medium"
+                    >
+                      <span>{req}</span>
+                      <button
+                        type="button"
+                        aria-label={`Remove ${req}`}
+                        onClick={() => removeRequirementPill(req)}
+                        className="p-0.5 rounded-full hover:bg-[#dc2626] hover:text-white transition-colors shrink-0"
+                      >
+                        <X className="w-3 h-3" />
+                      </button>
+                    </span>
+                  ))}
+                  {form.requirements.length > 1 && (
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setForm((prev) => ({ ...prev, requirements: [] }))
+                      }
+                      className="ml-auto label-caps text-[9px] text-[#75777a] hover:text-[#dc2626] dark:text-[#a9adb5] dark:hover:text-[#ef4444] transition-colors"
+                    >
+                      Clear all
+                    </button>
+                  )}
+                </div>
+              )}
 
               {/* Bottom Live Summary Action Bar */}
               <div className="pt-6 border-t border-[#121517]/10 dark:border-[#262c34] flex flex-col md:flex-row md:items-center justify-between gap-4">

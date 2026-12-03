@@ -157,6 +157,10 @@ html.dark textarea {
   color: #f5f3ef !important;
   border-color: #3d444e !important;
 }
+html.dark input[data-pill-input] {
+  background-color: transparent !important;
+  border-color: transparent !important;
+}
 
 input,
 textarea {
