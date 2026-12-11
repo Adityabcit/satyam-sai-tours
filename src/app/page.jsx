@@ -222,21 +222,27 @@ export default function HomePage() {
                 </ul>
               </div>
 
-              <div className="flex flex-col sm:flex-row gap-3 pt-4 border-t border-[#121517]/10">
-                <MagneticWrapper className="flex-1">
+              <div className="flex flex-wrap items-center gap-3 pt-4 border-t border-[#121517]/10">
+                <MagneticWrapper className="flex-1 min-w-[160px]">
                   <Link
-                    href="/kashmir-yatra"
+                    href="/packages/kashmir-divine-yatra"
                     className="w-full inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-[4px] bg-[#121517] hover:bg-[#1e2328] text-white border-b-2 border-[#dc2626] label-caps font-semibold transition-colors"
                   >
                     7-Day Itinerary
                     <ArrowRight className="w-4 h-4" />
                   </Link>
                 </MagneticWrapper>
+                <Link
+                  href="/kashmir-yatra"
+                  className="inline-flex items-center justify-center gap-2 px-4 py-3.5 rounded-[4px] border border-[#121517]/20 dark:border-white/20 text-[#121517] dark:text-[#f5f3ef] hover:border-[#dc2626] label-caps font-semibold transition-colors"
+                >
+                  All Kashmir Packages
+                </Link>
                 <a
                   href={getWhatsAppUrl(signaturePkg.whatsappMsg)}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-[4px] border border-[#25d366] text-[#121517] hover:bg-[#25d366] label-caps font-semibold transition-colors"
+                  className="inline-flex items-center justify-center gap-2 px-4 py-3.5 rounded-[4px] border border-[#25d366] text-[#121517] hover:bg-[#25d366] label-caps font-semibold transition-colors"
                 >
                   <MessageCircle className="w-4 h-4" />
                   WhatsApp

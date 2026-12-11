@@ -342,9 +342,9 @@ export const CATALOG_PACKAGES = [
     priceLabel: "Best Quote on enquiry",
     priceUnit: "",
     priceNote: "Customizable Budget to 5-Star stay (Katra 3N + Srinagar 4N + Pahalgam/Srinagar 1N) — Best Quote on enquiry",
-    heroImage: "/images/gulmarg-meadow.jpg",
+    heroImage: "/images/gulmarg-apharwat.jpg",
     gallery: [
-      "/images/gulmarg-meadow.jpg",
+      "/images/gulmarg-apharwat.jpg",
       "/images/vaishno-devi-bhawan.jpg",
       "/images/shiv-khori-cave.jpg",
       "/images/dal-lake-sunset.jpg",
@@ -580,8 +580,8 @@ export const CATALOG_PACKAGES = [
     priceLabel: "Best Quote on enquiry",
     priceUnit: "",
     priceNote: "Customizable Budget to 5-Star stay & private cab from Delhi — Best Quote on enquiry",
-    heroImage: "/images/gulmarg-meadow.jpg",
-    gallery: ["/images/gulmarg-meadow.jpg", "/images/pahalgam-betaab.jpg", "/images/trikuta-mist.jpg"],
+    heroImage: "/images/gulmarg-apharwat.jpg",
+    gallery: ["/images/gulmarg-apharwat.jpg", "/images/pahalgam-betaab.jpg", "/images/trikuta-mist.jpg"],
     highlights: [
       "Shimla Mall Road, Ridge, Christ Church, Kufri & Naldhera Golf Course",
       "Manali Rohtang Pass & Solang Valley (Skiing, Paragliding & ATV rides)",
@@ -659,7 +659,7 @@ export const CATALOG_PACKAGES = [
     priceUnit: "",
     priceNote: "Includes honeymoon room decor, Kalka–Shimla Toy Train sector & private cab — Best Quote on enquiry",
     heroImage: "/images/dal-lake-sunset.jpg",
-    gallery: ["/images/dal-lake-sunset.jpg", "/images/gulmarg-meadow.jpg", "/images/pahalgam-betaab.jpg"],
+    gallery: ["/images/dal-lake-sunset.jpg", "/images/gulmarg-apharwat.jpg", "/images/pahalgam-betaab.jpg"],
     highlights: [
       "Manali Hadimba Temple, Manu Temple, Vashisht Hot Springs & Tibetan Monastery",
       "Solang Valley & Rohtang Pass snow excursion",
@@ -737,7 +737,7 @@ export const CATALOG_PACKAGES = [
     priceUnit: "",
     priceNote: "Includes Inner Line Permits, Oxygen-assisted SUV/Tempo Traveller & curated stays — Best Quote on enquiry",
     heroImage: "/images/leh-ladakh-pass.jpg",
-    gallery: ["/images/leh-ladakh-pass.jpg", "/images/dal-lake-sunset.jpg", "/images/gulmarg-meadow.jpg"],
+    gallery: ["/images/leh-ladakh-pass.jpg", "/images/dal-lake-sunset.jpg", "/images/gulmarg-apharwat.jpg"],
     highlights: [
       "Srinagar Dal Lake Shikara, Mughal Gardens, Gulmarg & Pahalgam valleys",
       "Overland crossing via Sonamarg, Zoji La Pass & Kargil War Memorial",

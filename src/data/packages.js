@@ -404,7 +404,7 @@ export const PACKAGES = [
     heroImage: "/images/pahalgam-betaab.jpg",
     gallery: [
       "/images/pahalgam-betaab.jpg",
-      "/images/gulmarg-meadow.jpg",
+      "/images/gulmarg-apharwat.jpg",
       "/images/innova-crysta.jpg",
     ],
     highlights: [

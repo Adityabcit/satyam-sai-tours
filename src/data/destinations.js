@@ -166,7 +166,7 @@ export const DESTINATIONS = [
     gallery: [
       "/images/gulmarg-apharwat.jpg",
       "/images/gulmarg-gondola.jpg",
-      "/images/gulmarg-meadow.jpg",
+      "/images/pahalgam-betaab.jpg",
     ],
     relatedPackageSlug: "vaishno-devi-grand-kashmir-8n9d",
   },
@@ -191,8 +191,8 @@ export const DESTINATIONS = [
       "Local union pony & Zero Point transport guidance",
       "Overland transition toward Kargil & Leh-Ladakh",
     ],
-    image: "/images/gulmarg-meadow.jpg",
-    gallery: ["/images/gulmarg-meadow.jpg", "/images/gulmarg-gondola.jpg"],
+    image: "/images/gulmarg-apharwat.jpg",
+    gallery: ["/images/gulmarg-apharwat.jpg", "/images/gulmarg-gondola.jpg"],
     relatedPackageSlug: "vaishno-devi-grand-kashmir-8n9d",
   },
   {
@@ -278,7 +278,7 @@ export const DESTINATIONS = [
       "Private Sedans, Innova Crysta & Force Urbania",
     ],
     image: "/images/gulmarg-gondola.jpg",
-    gallery: ["/images/gulmarg-gondola.jpg", "/images/gulmarg-meadow.jpg"],
+    gallery: ["/images/gulmarg-gondola.jpg", "/images/gulmarg-apharwat.jpg"],
     relatedPackageSlug: "delhi-shimla-manali-dharamshala",
   },
   {
