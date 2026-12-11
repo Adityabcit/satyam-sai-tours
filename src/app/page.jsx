@@ -13,6 +13,7 @@ import VisualStoriesSection from "@/components/home/VisualStoriesSection";
 import QuickEnquirySection from "@/components/home/QuickEnquirySection";
 import KatraServicesShowcase from "@/components/home/KatraServicesShowcase";
 import MountainFleetShowcase from "@/components/home/MountainFleetShowcase";
+import KashmirExcursionsShowcase from "@/components/home/KashmirExcursionsShowcase";
 import FaqAccordion from "@/components/home/FaqAccordion";
 import { SITE, getWhatsAppUrl } from "@/data/site";
 import { PACKAGES } from "@/data/packages";
@@ -21,7 +22,6 @@ import { SERVICE_PAGE_LIST } from "@/data/servicePages";
 import { BLOG_POSTS } from "@/data/blogs";
 
 export default function HomePage() {
-  const signaturePkg = PACKAGES.find((p) => p.slug === "kashmir-divine-yatra");
   const primaryDestinations = DESTINATIONS.slice(0, 2);
   const secondaryDestinations = DESTINATIONS.slice(2, 5);
 
@@ -93,165 +93,8 @@ export default function HomePage() {
       {/* 2C. The Satyam Sai Mountain Fleet (GSAP Filterable Showcase) */}
       <MountainFleetShowcase />
 
-      {/* 3. Featured Signature Package: Kashmir & Divine Yatra (6N/7D) */}
-      <section className="py-20 lg:py-28 bg-[#fbf9f5]">
-        <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-16">
-          <Reveal className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
-            <div>
-              <p className="label-caps text-[#b91c1c] mb-3">
-                Official Benchmark Package • {signaturePkg.duration}
-              </p>
-              <SplitHeading
-                text={signaturePkg.title}
-                highlightWord="Divine"
-                variant="scrub"
-                className="font-editorial text-3xl sm:text-5xl text-[#121517] tracking-tight"
-              />
-            </div>
-            <ScrubText
-              text={`${signaturePkg.subtitle} — private mountain transport from Katra pickup to Srinagar Airport drop.`}
-              className="text-sm sm:text-base text-[#44474a] max-w-md"
-            />
-          </Reveal>
-
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-stretch">
-            {/* Left 7-Col Image & Route Frame */}
-            <Reveal variant="clip" className="lg:col-span-7 flex flex-col justify-between bg-white dark:bg-[#0d0f11] text-[#121517] dark:text-[#f5f3ef] rounded-[8px] overflow-hidden border border-[#121517]/10 dark:border-[#262c34] shadow-atelier atelier-card">
-              <div className="relative aspect-[16/10] w-full overflow-hidden">
-                <Image
-                  src={signaturePkg.heroImage}
-                  alt={signaturePkg.title}
-                  fill
-                  sizes="(max-width: 1024px) 100vw, 58vw"
-                  className="object-cover"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#0d0f11]/75 via-[#0d0f11]/15 to-transparent" />
-                <span className="absolute top-4 left-4 px-3 py-1 rounded-[4px] bg-[#dc2626] text-white shadow-sm label-caps text-[10px]">
-                  {signaturePkg.badge}
-                </span>
-              </div>
-
-              <div className="p-6 sm:p-8 space-y-5">
-                <div>
-                  <p className="label-caps text-[10px] text-[#b91c1c] dark:text-[#dc2626] mb-2">
-                    Scenic Circuit Route
-                  </p>
-                  <p className="font-editorial text-xl sm:text-2xl text-[#121517] dark:text-[#f5f3ef]">
-                    {signaturePkg.route}
-                  </p>
-                </div>
-
-                <div className="flex flex-wrap gap-2 pt-2">
-                  {[
-                    "Katra Arrival & RFID",
-                    "Mata Vaishno Devi",
-                    "Shiv Khori Cave",
-                    "Peeda Rajma Halt",
-                    "Gulmarg Gondola",
-                    "Dal Lake Shikara",
-                  ].map((tag) => (
-                    <span
-                      key={tag}
-                      className="px-3 py-1 rounded-[4px] bg-[#f5f3ef] dark:bg-[#171a1e] border border-[#121517]/10 dark:border-[#262c34] text-[#44474a] dark:text-[#a9adb5] label-caps text-[10px]"
-                    >
-                      {tag}
-                    </span>
-                  ))}
-                </div>
-              </div>
-            </Reveal>
-
-            {/* Right 5-Col Tariff & Inclusions Dossier */}
-            <Reveal
-              delay={0.1}
-              className="lg:col-span-5 bg-white border border-[#121517]/10 rounded-[8px] p-6 sm:p-8 shadow-atelier flex flex-col justify-between gap-6"
-            >
-              <div className="space-y-5">
-                <div className="flex items-start justify-between gap-4 pb-5 border-b border-[#121517]/10">
-                  <div>
-                    <p className="label-caps text-[10px] text-[#b91c1c]">Duration</p>
-                    <p className="font-editorial text-2xl text-[#121517] mt-1">
-                      {signaturePkg.duration}
-                    </p>
-                  </div>
-                  <div className="text-right">
-                    <p className="label-caps text-[10px] text-[#75777a]">
-                      Tariff
-                    </p>
-                    <p className="font-editorial text-2xl sm:text-3xl text-[#121517] leading-tight">
-                      Best Quote
-                    </p>
-                    <p className="text-[11px] text-[#75777a]">on enquiry</p>
-                  </div>
-                </div>
-
-                {/* Tier Breakdown */}
-                <div className="space-y-2.5">
-                  <p className="label-caps text-[10px] text-[#b91c1c]">
-                    Transparent Vehicle Tiers
-                  </p>
-                  {signaturePkg.tiers.map((tier) => (
-                    <div
-                      key={tier.id}
-                      className="flex items-center justify-between gap-3 p-3 rounded-[4px] bg-[#f5f3ef] border border-[#121517]/8"
-                    >
-                      <div>
-                        <p className="text-xs font-semibold text-[#121517]">
-                          {tier.label}
-                        </p>
-                        <p className="text-[11px] text-[#44474a]">{tier.vehicle}</p>
-                      </div>
-                      <span className="font-editorial text-sm sm:text-base text-[#b91c1c] shrink-0">
-                        Best Quote on enquiry
-                      </span>
-                    </div>
-                  ))}
-                </div>
-
-                {/* Key Inclusions */}
-                <ul className="space-y-2 pt-1">
-                  {signaturePkg.highlights.slice(0, 4).map((item) => (
-                    <li
-                      key={item}
-                      className="flex items-start gap-2.5 text-sm text-[#44474a]"
-                    >
-                      <Check className="w-4 h-4 text-[#b91c1c] shrink-0 mt-0.5" />
-                      <span>{item}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-
-              <div className="flex flex-wrap items-center gap-3 pt-4 border-t border-[#121517]/10">
-                <MagneticWrapper className="flex-1 min-w-[160px]">
-                  <Link
-                    href="/packages/kashmir-divine-yatra"
-                    className="w-full inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-[4px] bg-[#121517] hover:bg-[#1e2328] text-white border-b-2 border-[#dc2626] label-caps font-semibold transition-colors"
-                  >
-                    7-Day Itinerary
-                    <ArrowRight className="w-4 h-4" />
-                  </Link>
-                </MagneticWrapper>
-                <Link
-                  href="/kashmir-yatra"
-                  className="inline-flex items-center justify-center gap-2 px-4 py-3.5 rounded-[4px] border border-[#121517]/20 dark:border-white/20 text-[#121517] dark:text-[#f5f3ef] hover:border-[#dc2626] label-caps font-semibold transition-colors"
-                >
-                  All Kashmir Packages
-                </Link>
-                <a
-                  href={getWhatsAppUrl(signaturePkg.whatsappMsg)}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-2 px-4 py-3.5 rounded-[4px] border border-[#25d366] text-[#121517] hover:bg-[#25d366] label-caps font-semibold transition-colors"
-                >
-                  <MessageCircle className="w-4 h-4" />
-                  WhatsApp
-                </a>
-              </div>
-            </Reveal>
-          </div>
-        </div>
-      </section>
+      {/* 3. Kashmir Valley Excursions Interactive Showcase (2N/3D to 6N/7D) */}
+      <KashmirExcursionsShowcase />
 
       {/* 3.5 Pinned Horizontal 7-Day Circuit Storytelling Strip (GSAP ScrollTrigger) */}
       <HorizontalCircuitStrip />
