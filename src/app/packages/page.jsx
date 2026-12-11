@@ -66,7 +66,7 @@ export default function PackagesPage() {
         <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-16 space-y-8">
           <div>
             <p className="label-caps text-[#b91c1c] mb-2">
-              24 Curated Pilgrimage &amp; Holiday Circuits
+              {PACKAGES.length} Curated Pilgrimage &amp; Holiday Circuits
             </p>
             <h2 className="font-editorial text-3xl sm:text-4xl text-[#121517]">
               Browse All Tour Packages by Region &amp; Travel Style

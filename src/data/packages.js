@@ -1,4 +1,5 @@
 import { CATALOG_PACKAGES } from "./catalogPackages";
+import { KASHMIR_EXCURSION_PACKAGES } from "./kashmirPackages";
 
 export const PACKAGES = [
   {
@@ -661,6 +662,7 @@ export const PACKAGES = [
     whatsappMsg:
       "Jai Mata Di! I would like to enquire about the Patnitop & Sanasar Pine Retreat (2N/3D) package.",
   },
+  ...KASHMIR_EXCURSION_PACKAGES,
   ...CATALOG_PACKAGES,
 ];
 

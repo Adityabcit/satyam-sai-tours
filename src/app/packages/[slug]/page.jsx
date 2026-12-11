@@ -169,6 +169,42 @@ export default async function PackageDetailPage({ params }) {
             <ItineraryTimeline itinerary={pkg.itinerary} />
           </div>
 
+          {/* Illustrated Excursion Route Map (when provided) */}
+          {pkg.routeMap && (
+            <div className="space-y-6">
+              <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+                <div>
+                  <p className="label-caps text-[#b91c1c] mb-2">
+                    Visual Circuit Overview
+                  </p>
+                  <h2 className="font-editorial text-3xl sm:text-4xl text-[#121517]">
+                    Illustrated Excursion Route Map
+                  </h2>
+                </div>
+                <a
+                  href={pkg.routeMap}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-[4px] border border-[#121517]/15 hover:border-[#dc2626] label-caps text-[10px] text-[#121517] transition-colors self-start sm:self-auto"
+                >
+                  Open Full Route Map
+                  <ArrowRight className="w-3.5 h-3.5" />
+                </a>
+              </div>
+              <div className="bg-white border border-[#121517]/10 rounded-[10px] p-4 sm:p-6 shadow-atelier">
+                <div className="relative w-full max-w-4xl mx-auto aspect-[3/4]">
+                  <Image
+                    src={pkg.routeMap}
+                    alt={`${pkg.title} Illustrated Excursion Route Map`}
+                    fill
+                    sizes="(max-width: 1024px) 100vw, 896px"
+                    className="object-contain rounded-[6px]"
+                  />
+                </div>
+              </div>
+            </div>
+          )}
+
           {/* Inclusions & Exclusions */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
             <div className="bg-white border border-[#121517]/10 rounded-[8px] p-6 sm:p-8 shadow-atelier">
